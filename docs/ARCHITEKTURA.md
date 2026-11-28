@@ -58,8 +58,11 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - `navZoomSteps(c, z)` przyjmuje `[szer, dł]` albo `LatLng` (v140: bez zamiany na `LatLng` kamera stała od v134 – błąd
   połykał `try/catch`; teraz wpis „nawigacja: kamera…” w Diagnostyce). Test: 04-nawigacja „kamera nawigacji podąża…”.
 - Wybór trasy: `body.rtpick` (ekran „Trasa”) i `body.navpick` (karta wariantów) chowają `trkP`, `trkW`, `.lyrP`, `cluP`.
-- Kompas `#compb` (v140): w krawędziach widoczny tylko przy obróconej mapie (`.on`) i w nawigacji; miejsce liczy
-  `compPos()` (pod kroplą „poz”/„szuk”), stary `btnLayout` go pomija.
+- Kompas (v141): w krawędziach część kropli „poz” – `.pozn` (strzałka N, `compPos()`), dotknięcie `pozTap()`; `#compb` schowany.
+- Nawigacja v141: `navOvHide` zdejmuje nakładki OV i etykiety GDOŚ, CSS `body.navon` chowa ślady, zdjęcia, obrazy, kropkę GPS;
+  na przygaszonym ekranie (`navDim.on`) `navCam`/`navRotLoop` stoją, po wybudzeniu `navCam(true)`.
+- Bateria v141: `ORI` (jeden nasłuch kompasu, `oriOn/oriOff`), `DOT`/`dotSync`/`dotFeed` (kropka bez własnego GPS przy
+  nagrywaniu i nawigacji w aplikacji), `visIv` (zegary wyglądu tylko przy włączonym ekranie), `recDraw.dirty` (w tle bez rysowania).
 
 ## Odporność
 - Dziennik `diag()`; „Wyślij raport”. Zamknięcie silnika strony przez Androida: `MainActivity.onRenderProcessGone`

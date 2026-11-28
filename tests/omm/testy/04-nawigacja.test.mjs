@@ -50,7 +50,7 @@ export const testy = {
       };
       await jedz(0, 9);
       const a = stan(),
-        kompas = getComputedStyle($('compb')).display !== 'none';
+        kompas = !!document.querySelector('#sklchips .sklchip[data-id="poz"] .pozn.on'); // v141 (pkt 480): strzałka N w „Moja pozycja”
       map.fire('dragstart');
       map.panBy([250, -350], {animate: false});
       const b = stan();
@@ -62,7 +62,7 @@ export const testy = {
     sprawdz(r.a.w && r.a.d < 250 && r.a.z >= 15, `kamera nie jedzie za Tobą po starcie: ${JSON.stringify(r.a)}`);
     sprawdz(r.b.d > 250, `test nie przesunął mapy: ${JSON.stringify(r.b)}`);
     sprawdz(r.c.w && r.c.d < 250, `mapa nie wróciła sama po przesunięciu: ${JSON.stringify(r.c)}`);
-    sprawdz(r.kompas, 'w nawigacji nie widać kompasu');
+    sprawdz(r.kompas, 'w nawigacji „Moja pozycja” nie ma strzałki N');
     sprawdz(!r.polnoc, 'kropla „Północ u góry” wróciła do układu');
   }
 };
