@@ -18,14 +18,20 @@ export const testy = {
       navStart(P[2], 'Cel', P, {prof: 'auto'});
       for (let k = 0; k < 5; k++) (window.__off += 1000), navPos({latitude: 50.06, longitude: 19.93 + k * 0.0003, accuracy: 4, speed: 14, heading: 90});
       o.on = document.body.classList.contains('navon');
+      // v142 (pkt 483): karta nawigacji u góry – strzałka z odległością, czas przyjazdu, przyciski w dolnym wierszu
+      const c = document.querySelector('.navcard');
+      o.karta = !!(c && c.querySelector('.ncr1 .navtop') && c.querySelector('.netv') && c.querySelectorAll('.ncr2 button').length >= 4);
       for (let k = 0; k < 14; k++) (window.__off += 1000), navPos({latitude: 50.058, longitude: 19.932 + k * 0.0002, accuracy: 4, speed: 14, heading: 90});
       await new Promise(r => setTimeout(r, 1500));
       navStop(true);
       o.off = !NAV && !document.body.classList.contains('navon');
+      o.kartaZnika = !document.querySelector('.navcard');
       return o;
     });
     sprawdz(r.on, 'nawigacja się nie włączyła');
     sprawdz(r.off, 'nawigacja się nie wyłączyła');
+    sprawdz(r.karta, 'brak karty nawigacji (strzałka, czas przyjazdu, przyciski)');
+    sprawdz(r.kartaZnika, 'karta nawigacji została po zakończeniu');
   },
   // v140 (pkt 474): kamera jedzie za Tobą – przybliżenie po starcie, a po przesunięciu mapy palcem wraca sama po ok. 5 s
   async 'kamera nawigacji podąża i wraca po przesunięciu'({page, url}) {
