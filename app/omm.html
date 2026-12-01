@@ -9296,7 +9296,27 @@ html.sk-krawedzie .navtop, html.sk-krawedzie .navbot { background: none !importa
 .usepyt { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 2px 0 8px; border: 1px dashed var(--acc); border-radius: 12px; }
 .usepyt b { flex: 1; font-weight: 600; }
 .usepyt .usex { background: none; border: 0; color: var(--txt); font-size: 16px; padding: 4px 6px; }
-/* v143 (pkt 492): Pętla w okolicy */
+/* v144 (pkt 493): wyniki wzdłuż trasy na mapie */
+.algm-w { background: none; border: 0; }
+.algm { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 2px 8px 2px 3px; border-radius: 14px; background: rgba(var(--kfog), 0.92); border: 1.5px solid #c2410c; color: var(--txt); font: 600 12.5px/1.2 var(--ff), sans-serif; box-shadow: 0 1px 4px #0003; }
+.algm i { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 50%; background: #c2410c; color: #fff; font-style: normal; }
+.algm i svg { stroke: #fff; }
+.algm.dot { padding: 2px; }
+.algm.on { border-color: #2e7d32; }
+.algm.on i { background: #2e7d32; }
+.algbar { position: fixed; z-index: 1170; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 18px; background: rgba(var(--kfog), 0.92); box-shadow: 0 2px 8px #0003; }
+.algbar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.algbar span { font-weight: 700; color: #c2410c; }
+.algbar button { min-height: 36px; }
+body.navon .algbar { display: none; }
+/* v143 (pkt 492), v144 (pkt 497): Pętla w okolicy */
+.lpbar { flex-wrap: wrap; }
+.lpbar .lphint { flex-basis: 100%; color: var(--txt2); font-size: 12.5px; }
+.lpbar .lphint:empty { display: none; }
+.algm.lpm { border-color: #8a5a00; }
+.algm.lpm i { background: #8a5a00; }
+.algm.lpm.on { border-color: #2e7d32; }
+.algm.lpm.on i { background: #2e7d32; }
 .lpbox { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
 .lplab { font-weight: 700; margin-top: 6px; }
 .lpseg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -9914,6 +9934,7 @@ html.dark #plcard .plr { background: rgba(255, 255, 255, 0.06); }
 #plcard .placts .plsp { flex: 1; }
 #plcard .placts .plun:disabled { opacity: 0.35; }
 #plcard .plelv { margin: 0; }
+#plcard .plup { min-height: 40px; padding-left: 12px; padding-right: 14px; } /* v144 (pkt 498) */
 .prln { display: grid; gap: 6px; margin: 4px 0 10px; }
 .prln .szr button { height: 34px; }
 .sklfr .sklfi { display: grid; place-items: center; width: 22px; height: 22px; flex: none; color: var(--txt2); }
@@ -10202,7 +10223,8 @@ html.sk-krawedzie #sheet #sa button small, html.sk-krawedzie #sheet #tsa button 
 .mhint b { display: block; margin-bottom: 4px; color: var(--txt); font-size: 14px; font-weight: 500; }
 /* napis u góry mapy w jednym wierszu (pkt 466): „PRYWATNY ▾  Moja mapa – Warstwa 1” */
 html.sk-krawedzie #sktl { display: flex !important; align-items: baseline; gap: 8px; max-width: 78% !important; padding: 5px 12px !important; }
-html.sk-krawedzie #sktl .sktmode { flex: none; font-size: 10.5px !important; letter-spacing: 0.09em !important; padding: 0 !important; margin: 0 !important; }
+html.sk-krawedzie #sktl .sktmode { flex: none; font-size: 10.5px !important; letter-spacing: 0.09em !important; padding: 14px 10px 14px 14px !important; margin: -14px -4px -14px -14px !important; } /* v144 (pkt 496): duże pole dotyku trybu */
+html.sk-krawedzie #sktl .sktlv { font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--txt2); font-weight: 400; }
 html.sk-krawedzie #sktl b { display: inline !important; min-width: 0; font-size: 14px !important; font-weight: 500 !important; }
 /* v137 (pkt 467): automatyczne zdjęcia z folderów */
 .toast.afbar { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 6px; pointer-events: auto !important; }
@@ -10437,6 +10459,40 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  "Dotknij ciekawe miejsce (★) – pętla pójdzie przez nie.": "Tap an interesting place (★) – the loop will go through it.",
+  "Inna propozycja": "Another suggestion",
+  "Nie udało się pobrać ciekawych miejsc – sama pętla.": "Could not fetch interesting places – loop only.",
+  "Nie udało się poprowadzić pętli – spróbuj za chwilę": "Could not route the loop – try again shortly",
+  "Nie udało się ułożyć pętli – serwer tras nie odpowiedział. Spróbuj za chwilę.": "Could not make a loop – the routing server did not respond. Try again shortly.",
+  "Pokaż ciekawe miejsca w okolicy (punkty widokowe, zamki, ruiny, szczyty, jeziora…) – dotknięciem poprowadzisz przez nie pętlę": "Show interesting places nearby (viewpoints, castles, ruins, peaks, lakes…) – tap one to route the loop through it",
+  "Prowadzę pętlę przez wybrane miejsca…": "Routing the loop through the chosen places…",
+  "Pętla stąd": "Loop from here",
+  "Układam inną pętlę…": "Making another loop…",
+  "Układam pętlę…": "Making a loop…",
+  "Ułóż pętlę": "Make a loop",
+  "W okolicy pętli brak ciekawych miejsc w OpenStreetMap.": "No interesting places in OpenStreetMap around the loop.",
+  "Zamknij pasek pętli": "Close the loop bar",
+  "krótsza o ": "shorter by ",
+  "Szlaki i ścieżki": "Trails and paths",
+  "Turystyka – szlaki rowerowe": "Touring – cycle routes",
+  "Szutrowy": "Gravel",
+  "Dodaj do trasy": "Add to route",
+  "Liczę objazd…": "Calculating the detour…",
+  "Lista": "List",
+  "Objazd ok. ": "Detour approx. ",
+  "Objazd: ": "Detour: ",
+  "Schowaj wyniki": "Hide results",
+  "Tę trasę już zmieniono – dotknij miejsca po starcie nawigacji („Zajedź tutaj”) albo wyszukaj ponownie": "This route has already changed – tap the place after starting navigation (“Stop here”) or search again",
+  "Zajedź tutaj (przystanek)": "Stop here (stopover)",
+  "Stacja paliw": "Fuel station",
+  "Kawiarnia": "Café",
+  "Sklep": "Shop",
+  "Toaleta": "Toilet",
+  "Parking": "Parking",
+  "Bankomat": "ATM",
+  "Ładowarka": "Charger",
+  "Nocleg": "Accommodation",
+  "Apteka": "Pharmacy",
   " dn.": " d.",
   " dni z OMM": " days with OMM",
   "Do czego najczęściej używasz OMM?": "What do you use OMM for most?",
@@ -13953,7 +14009,7 @@ const EN = {
   "Koniec multiballa": "Multiball over",
   "Kulka uratowana!": "Ball saved!",
   "L-A-S! Mnożnik ×": "L-A-S! Multiplier ×",
-  "Lewy górny róg: nazwa trybu ▾ – dotknij, by przełączyć Prywatny / Praca. Niżej nazwa mapy albo grupy śladów – dotknięcie otwiera Mapy lub Ślady.": "Top-left corner: the mode name ▾ – tap to switch Private / Work. Below it the map or track group name – a tap opens Maps or Tracks.",
+  "Lewy górny róg: nazwa trybu ▾ – dotknij, by przełączyć Prywatny / Praca. Obok nazwa mapy albo grupy śladów – dotknięcie otwiera Mapy lub Ślady.": "Top-left corner: the mode name ▾ – tap to switch Private / Work. Below it the map or track group name – a tap opens Maps or Tracks.",
   "Leśny stół: muchomory odbijają, borowiki zbijasz, pniem kulka przejeżdża nad stołem, a dziupla ją łapie i wyrzuca. Przytrzymaj „Wystrzel” (albo prawą połowę ekranu) i puść – im dłużej trzymasz, tym mocniej. Flipery: przyciski na dole albo lewa i prawa połowa ekranu; każde naciśnięcie przesuwa zapalone tory L-A-S – zapal wszystkie, a mnożnik rośnie. Misje koszyka: borowiki, pień, dziupla – po wszystkich trzech dostajesz dodatkową kulkę i multiball. Na końcu kulki bonus za zebrane grzyby. Przez kilka sekund po wystrzale kulka jest chroniona, a lewy tor boczny raz ją odbija (dziupla włącza to znowu). Gdy kulka jest w grze, środkowy przycisk szturcha stół – za często i będzie TILT.": "A forest table: fly agarics bounce, you knock down boletes, the log carries the ball over the table, and the tree hollow catches it and kicks it out. Hold “Launch” (or the right half of the screen) and let go – the longer you hold, the harder. Flippers: the buttons at the bottom or the left and right half of the screen; every press shifts the lit L-A-S lanes – light them all and the multiplier grows. Basket missions: boletes, log, hollow – after all three you get an extra ball and multiball. At the end of a ball a bonus for the mushrooms collected. For a few seconds after launch the ball is protected, and the left outlane kicks it back once (the hollow turns it on again). While the ball is in play the middle button nudges the table – too often and it is TILT.",
   "Mapa na Tobie – dotknij, aby wyłączyć GPS": "The map is on you – tap to turn GPS off",
   "Mapa zajmuje cały ekran, a zamiast przycisków są napisy i krople prosto na mapie. Na dole języczek Panelu Dziś.": "The map fills the screen, and instead of buttons there are words and drops right on the map. At the bottom the Today panel tab.",
@@ -14365,7 +14421,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v143';
+const APP_VER = 'v144';
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -24465,7 +24521,7 @@ function skBuild() {
   const bc = skT('skbc', '', () => gpsInfoDlg());
   bc.title = _t('Informacje GPS');
   // v115 (pkt 316): Nagraj – pierścień z kropką, napis po lewej
-  const nb = skT('skbl', '<span class="skrt">' + esc(_t('Nagraj')) + '</span><span class="skring"><i></i></span>', () => $('recb').onclick());
+  const nb = skT('skbl', '<span class="skrt">REC</span><span class="skring"><i></i></span>', () => $('recb').onclick());
   nb.title = _t('Nagrywanie śladu GPS');
   H.append(tl, nb, bc, gb); // v127 (pkt 405): lupa jest kroplą „Szukaj” (sklCmds), nie stałym przyciskiem
   $('sktlm').onclick = e => (e.stopPropagation(), modeSwitch($('sktlm')));
@@ -24494,13 +24550,14 @@ function skUpd() {
     if (P && trkUsable()) {
       const k = viewKind(),
         md = isW() ? _t('Praca') : _t('Prywatny');
-      $('sktlm').innerHTML = esc(md) + ' ▾' + (k === 'trk' || P.plan ? '<span class="sktlv"> · ' + esc(_t('Ślady')) + '</span>' : ''); // v119: zaplanowane trasy są w Śladach
+      $('sktlm').innerHTML = esc(md) + ' ▾'; // v144 (pkt 496): nazwa trybu = wybór trybu; „Ślady · …” po prawej = menedżer
       // v115 (pkt 310): po myślniku aktywna warstwa (tam trafiają nowe punkty) – dotknięcie: wybór innej
       const al = k !== 'trk' && !P.plan ? findL(P.active) : null,
-        tx = (k === 'trk' ? trkCur().name : P.plan ? _t('Zaplanowane trasy') : P.name) + '\u0001' + (al ? al.l.name : '');
+        tx = (k === 'trk' || P.plan ? '\u0002' : '') + (k === 'trk' ? trkCur().name : P.plan ? _t('Zaplanowane trasy') : P.name) + '\u0001' + (al ? al.l.name : '');
       if ($('sktln').dataset.v !== tx) {
         $('sktln').dataset.v = tx;
-        $('sktln').innerHTML = esc(tx.split('\u0001')[0]) + (al ? '<span class="sktly" id="sktly"> – ' + esc(al.l.name) + '</span>' : '');
+        const t0 = tx.split('\u0001')[0];
+        $('sktln').innerHTML = (t0[0] === '\u0002' ? '<span class="sktlv">' + esc(_t('Ślady')) + ' · </span>' : '') + esc(t0.replace('\u0002', '')) + (al ? '<span class="sktly" id="sktly"> – ' + esc(al.l.name) + '</span>' : '');
         const ly = $('sktly');
         if (ly)
           ly.onclick = e => {
@@ -30691,7 +30748,7 @@ const ABOUT_START = () => `<p><b>OMM to Twój prywatny notes na mapie.</b> Zazna
 <li><b>Tryby</b> – w Obecnym wyglądzie przycisk trybu w panelu (u góry po lewej), w „Mapa i krawędzie” nazwa trybu ▾ w lewym górnym rogu ekranu: <b>Prywatny</b> i <b>Praca</b> (osobne mapy, ślady i narzędzia do szkiców). Od v119 Sport nie jest trybem – zastąpiło go polecenie <b>Trening</b>.</li>
 <li><b>Trening</b> – Menu → <b>Trening</b> (w wyglądzie „Mapa i krawędzie” możesz je też wyjąć na mapę jako kroplę). Na mapie pojawiają się <b>kafelki</b> ostatnio trenowanej dyscypliny – każdy na własnym półprzezroczystym tle, a między nimi widać mapę i siebie. U góry ikona dyscypliny – dotknięcie zmienia sport (zapamiętany na następny raz; w trakcie treningu cały trening i ślad przechodzą do nowej dyscypliny), tam też narzędzia dyscypliny: interwały i cel tempa (bieg), dzienny cel kroków (marsz), okrążenie (rolki). Na dole <b>Start</b>, a nad nim wybór: <b>z zapisem śladu</b> albo <b>tylko licznik</b> (jak licznik rowerowy – bez śladu); to samo w Ustawieniach → Trening. W obu przypadkach licznik liczy także przy zgaszonym ekranie. W trakcie pasek: <b>Pauza</b>, <b>Zdjęcie</b> (gdy zapisuje ślad), <b>Ukryj</b> – kafelki znikają na chwilę, żeby obejrzeć mapę (wracają tym samym przyciskiem albo same po 20 s), <b>Ekran</b> – przygaszany (dotknięcie rozjaśnia na chwilę; przytrzymanie – co ma go rozjaśniać), stale jasny albo jak w telefonie – i <b>Zakończ</b>. <b>Koniec nagrywania to koniec treningu</b> – także „Zakończ” w powiadomieniu. Obok nazwy dyscypliny ⚙ (ustawienia treningu: dane do kalorii – waga, wiek, wzrost, płeć – kafelki, zapis śladu i warstwa, do której trafiają ślady każdej dyscypliny) i wykres (statystyki). <b>Kafelki</b>: przytrzymaj i przeciągnij – przeniesiesz kafelek po siatce; przytrzymaj bez ruchu – rozmiar (mały, szeroki, duży), inny parametr w tym miejscu, usuń, dodaj kafelek, układ fabryczny. Co ma być widać – też w Ustawieniach → Trening → Kafelki na mapie, osobno dla każdej dyscypliny. Parametry: prędkość albo tempo, dystans, czas ruchu i całkowity, średnia, maks., podejście, zejście, wysokość, nachylenie, kalorie, dziś, licznik całkowity, godzina, sygnał GPS i parametry dyscypliny (rower; bieg – ostatni km, interwał, cel tempa; marsz – kroki, cel dzienny; trekking – tempo pod górę, do zachodu, czas dojścia; jeździectwo – stęp, kłus, galop; rolki – okrążenia). Po „Zakończ” podsumowanie, a wszystkie treningi są w <b>Ślady → Podsumowanie → Treningi</b>: ogólnie i dla każdej dyscypliny – tydzień, miesiąc, rok, cały czas, wykres, lista. Kalorie po podaniu wagi w Ustawieniach → Trening; ślad treningu trafia do Śladów – domyślnie <b>razem ze zwykłymi śladami</b> (warstwa rodzaju w otwartej grupie: Rower to Rower); w Ustawieniach → Trening → „Zapisuj ślady treningów” możesz wybrać osobną grupę „Sport” albo wybraną warstwę dla każdej dyscypliny. Ekran przygaszony: pierwsze dotknięcie tylko go rozjaśnia; rozjaśnia się też sam na postoju (na cały postój i 5 s po ruszeniu), co kilometr i przy komunikacie głosowym – co i na jak długo, ustawisz przytrzymaniem przycisku <b>Ekran</b> albo w Ustawieniach → Trening → „Rozjaśniaj ekran”. W czasie nagrywania widać też Twoje inne widoczne ślady – cieńsze i przygaszone (oko „Ślady” na pasku je chowa).</li>
 <li><b>Widok po uruchomieniu</b> – Ustawienia → Wygląd: ostatni widok, widok domyślny albo Twoja pozycja.</li>
-<li><b>Wygląd aplikacji</b> – „Mapa i krawędzie”: mapa zajmuje cały ekran, a zamiast przycisków są napisy prosto na mapie: u góry po lewej <b>tryb ▾</b> (dotknięcie przełącza Prywatny / Praca), pod nim nazwa mapy i aktywna warstwa, obok lupa (Szukaj) i podziałka; na dole <b>Nagraj</b> (czerwona kropka w pierścieniu) i dokładność GPS z wysokością (zielona – dobra, bursztynowa – średnia, czerwona – słaba; dotknięcie – Informacje GPS). Polecenia stoją na mapie jako <b>krople</b> (ikona w kółku z ołówkowym obrysem); dwie krople obok siebie łączą się w kapsułkę. Kropla z małymi ikonami 2×2 to <b>folder</b> (przy więcej niż czterech poleceniach czwarte pole to „+N”) – dotknięcie otwiera obok kropli kartę z poleceniami i podpisami. Tak samo, kartą przy kropli, otwierają się wybory Rysuj, Zmierz i Zdjęcie; wolisz panel z dołu ekranu – Ustawienia → Wygląd → „Wybory z kropli”. Fabrycznie są dwa foldery: <b>Menu</b> (Mapy, Ślady ze statystykami, Zdjęcia, Trening, Ustawienia, Gry) i <b>Narzędzia</b> (Podkład, Północ u góry, Zdjęcie, Punkt, Rysuj, Zmierz), a do tego kropla Moja pozycja. Na dole <b>Panel Dziś</b> za języczkiem (strzałka-daszek: dystans, ślady, zdjęcia, najbliższe miejsce – strzałka pod nim rozwija kolejne, pogoda, GPS, słońce i Księżyc; zamykasz go daszkiem w dół nad panelem, dotknięciem mapy albo zsuwając palcem w dół). ⚙ w Panelu Dziś otwiera <b>Ustawienia</b> (są też w menu <b>tryb ▾</b> u góry po lewej); które wiersze Panelu Dziś widać, w jakiej kolejności i jak wygląda schowek (ikony z podpisami, same ikony albo ukryty) – Ustawienia → Wygląd → „Panel Dziś…”. Języczek Dziś przeciągniesz wzdłuż dołu, przytrzymując go. Okna, pytania, listy wyboru, Podkład, Rysuj, Zmierz, menu ⋮ i komunikaty wysuwają się z dołu z mgłą; treść zanika u góry razem z mgłą. Podczas nagrywania u góry jest jeden wąski wiersz (czas, dystans, prędkość, dokładność), a na dole <b>Pauza · Zdjęcie · Zakończ</b> – krople, które pasek by zasłonił, stają na ten czas tuż nad nim (razem z dolnym języczkiem) i wracają po zakończeniu. Mapa w motywie ciemnym – zwykła, przyciemniona albo ciemna: Ustawienia → Wygląd.</li><li><b>Układ poleceń (Mapa i krawędzie)</b> – <b>przytrzymaj</b> kroplę i przeciągnij: w inne miejsce mapy, obok innej kropli (kapsułka), <b>na inną kroplę</b> (powstaje folder – albo trafia do istniejącego) albo <b>na języczek Dziś</b> – wtedy polecenie trafia do <b>schowka</b> (dolny wiersz Panelu Dziś); stamtąd dotknięcie je uruchamia, a przytrzymanie wyciąga z powrotem na mapę. Polecenie wyjmiesz też z rozwiniętego folderu, przytrzymując je na liście. Przytrzymanie kropli bez ruchu otwiera menu: <b>Schowaj</b>, <b>Rozdziel folder</b>, <b>Zmień nazwę folderu</b>. Układ zapisuje się osobno dla trybu Prywatny oraz Praca; krople pamiętają najbliższą krawędź, więc na innym ekranie albo po obróceniu telefonu zostają w tym samym rogu, a układ i wszystkie ustawienia trafiają do kopii zapasowej. Ustawienia → Wygląd → „Przywróć układ fabryczny”. Układ z wcześniejszych wersji (panele Menu i Narzędzia) zamienia się w dwa foldery w miejscu dawnych języczków.</li><li><b>Pogoda, Księżyc, Szukaj</b> – <b>pogoda</b> w Panelu Dziś: teraz i nazwa miejsca (dzielnica albo wieś), po dotknięciu prognoza godzinowa i na kolejne dni – dotknięcie dnia rozwija jego szczegóły: godzina po godzinie (dalej 4 pory dnia), opad z prawdopodobieństwem, wiatr ze strzałką kierunku, zachmurzenie, wschód i zachód słońca (dane MET Norway / yr.no). Nazwa miejsca w nagłówku prognozy to wybór: moja pozycja, ostatnie miejsca, wyszukiwanie albo wskazanie na mapie. Bez GPS – z ostatniego znanego miejsca, z przyciskiem włączenia GPS. <b>Księżyc</b>: wschód, zachód i faza – w okienku po dotknięciu mapy i w Panelu Dziś. <b>Szukaj</b> znajduje też rodzaje miejsc w widocznym obszarze mapy (park, parking, wiata, źródło, kapliczka, punkt widokowy, sklep, toaleta, rzeka…). W Mapach zdjęcia trafiają tylko na mapę (do śladu – z okienka śladu w Śladach). W Śladach Punkt trafia do otwartego śladu, a gdy żaden nie jest otwarty, OMM pyta: do którego śladu albo do mapy. <b>Pola danych</b> warstwy to Twój formularz – nazwy pól wypełniasz potem przy każdym punkcie. Ikony są rysowane „jak tuszem”, z plamką koloru tam, gdzie coś znaczy (czerwień – nagrywanie, zieleń – zatwierdzanie, niebieski – Ty); w pogodzie słońce jest bursztynowe, deszcz niebieski, śnieg jasnoniebieski, a temperatura ciepła lub mroźna ma swój odcień.</li><li><b>Zgłoszenia, zdjęcia do śladu, dryf GPS</b> – OMM liczy w telefonie, jak często używasz poszczególnych funkcji (bez miejsc i treści) – widać to w Diagnostyce i trafia tylko do raportu, który sam wysyłasz. <b>Ustawienia → Pomoc i informacje → Zgłoś problem albo pomysł</b>: krótki formularz, wysyłasz go sam pocztą (adres skrzynki OMM jest wpisany). Przy śladzie: okienko śladu → Więcej → <b>Zgłoś problem ze śladem</b> – dołącza ślad jako GPX z oryginalnymi odczytami GPS (to prywatne dane – OMM pyta, zanim cokolwiek przygotuje). Ustawienia → Ślady GPS → <b>Zapisuj też oryginalne odczyty GPS</b> (domyślnie włączone) – w pliku GPX jest wtedy drugi ślad z tym, co pokazał GPS. Zdjęcia bez daty i miejsca (np. przysłane komunikatorem) możesz przy dodawaniu do śladu <b>wskazać na śladzie</b> palcem – zdjęcie po zdjęciu. Gdy telefon przy marszu „odpłynie” w bok i wróci skokiem, OMM po „Stop” zastępuje ten kawałek prostym połączeniem (z dociąganiem do ścieżek – po ścieżce). Gdy nowa wersja lepiej liczy ślady, OMM pyta o przeliczenie – także śladów dociągniętych do ścieżek (liczone od nowa z surowych pomiarów i dociągane ponownie). Przy przejściu pieszo z dociąganiem do ścieżek postoje do ok. 10 m od drogi też trafiają na drogę. Gdy przy wolnej jeździe (np. dojazd do świateł) telefon przez kilkanaście sekund nie poda pozycji, OMM nie „dopowiada” dalszej jazdy – ślad nie wysuwa się do przodu i nie wraca zygzakiem. <b>Wysokości</b> (profil, różnica wysokości, wysokość terenu, podjazdy tras) w Polsce są z NMT GUGiK, a za granicą albo gdy GUGiK nie odpowiada – z modelu terenu serwera tras (ok. 30 m, mniej dokładny); przy wyniku widać źródło. <b>Gry</b>: 7 × dotknij nazwy w „O aplikacji” – pojawią się w Menu → Gry (m.in. Pasjans i leśne Flipery: pień-rampa, borowiki, dziupla, misje koszyka, multiball, TILT).</li><li><b>Punkt, dymek obiektu, zaznaczanie, reset</b> – <b>Punkt</b> (Narzędzia) stawia jeden punkt jednym dotknięciem – bez ✓ i cofania; od razu przy punkcie otwiera się <b>dymek</b> z nazwą, warstwą, kolorem, rozmiarem i „Więcej”. W wyglądzie „Mapa i krawędzie” dotknięcie obiektu mapy (punktu, linii, obszaru) albo „pokaż na mapie” z listy ustawia mapę na obiekcie i pokazuje jego dymek; dymek znika po dotknięciu mapy albo ✕. Okienka śladów zostają na dole ekranu. <b>Zaznaczanie</b>: przytrzymaj obiekt albo ślad na liście – włącza się zaznaczanie; przycisk <b>Pokaż</b> na pasku zaznaczania przybliża mapę do zaznaczonych i na chwilę je podświetla. <b>Reset</b>: Ustawienia → Reset aplikacji – „Przywróć ustawienia fabryczne” (zostają mapy, ślady, zdjęcia i treningi) albo „Usuń wszystko i zacznij od nowa” (potwierdzenie aktywne po 5 s); przed każdym OMM proponuje kopię zapasową. Przy przywracaniu kopii OMM pyta, czy wczytać z niej ustawienia aplikacji, czy zostawić obecne.</li><li><b>Nawigacja – ekran, cisza, powrót</b> – przy przygaszonym ekranie OMM rozjaśnia go przed manewrem (samochodem ok. 30 s wcześniej, pieszo i rowerem ok. 20 s) i zostawia jasny jeszcze kilka sekund po manewrze, żebyś zobaczył następny – oba czasy w Ustawienia → Nawigacja. Przycisk <b>głośnika</b> na pasku nawigacji i treningu wycisza głos i dźwięki (wibracje zostają) do końca nawigacji albo treningu; przytrzymanie – na 15 min albo 1 h. Gdy system zamknie OMM w trakcie nawigacji, po ponownym otwarciu nawigacja wraca do tego samego celu (przy nagrywaniu od razu, inaczej po pytaniu). Podczas nawigacji z nagrywaniem widać tylko przycisk ■ z czasem nagrania. Nocą, gdy mapa ciemnieje, ciemnieją też okna i panele. <b>Szukaj</b> pokazuje od razu <b>Ostatnie</b> – wyszukane miejsca i cele nawigacji (✕ usuwa, „Wyczyść” – wszystkie). Na azymucie możesz dodać kilka punktów pośrednich – każdy odcinek prowadzi prosto, cel zostaje ostatni; na pasku odległość i zejście z kursu w metrach.</li><li><b>Zdjęcia w punkcie, kosz, krople, Nagraj w nawigacji</b> – w okienku punktu (na mapie i na śladzie) każda miniatura ma <b>✕</b> – usuwa tylko to jedno zdjęcie („Cofnij” przez kilka sekund). Usunięty punkt śladu trafia do kosza na 30 dni. <b>Przytrzymanie</b> obiektu albo śladu na liście włącza zaznaczanie. Fabryczny układ kropli: z lewej Punkt, Rysuj, Zmierz, Zdjęcie; z prawej Mapy, Ślady, Podkład i Trening; u góry Szukaj i Moja pozycja; Gry w schowku Panelu Dziś, Ustawienia w menu tryb ▾. <b>Moja pozycja</b> jest też kompasem: gdy mapa jest obrócona (dwoma palcami, w nawigacji, na azymucie), na jej obrzeżu jest czerwona strzałka N. Dotknięcie: mapa nie na Tobie – do Ciebie; na Tobie i obrócona – północ u góry; w nawigacji – po przesunięciu mapy palcem powrót do prowadzenia, a w trakcie prowadzenia przełączenie kierunek jazdy / północ u góry (pomarańczowa ikona = kierunek jazdy u góry). Przy wyborze trasy mapa pokazuje tylko warianty trasy, start, cel i Ciebie. Karta trasy ma u góry <b>ptaszek</b>: zwija kartę, a ze zwiniętej chowa ją całkiem – zostaje mały ptaszek przy dolnej krawędzi, który ją przywraca. Profil wysokości staje nad kartą, a po jego zamknięciu znikają znaczniki km. <b>Pętla w okolicy</b> (⋮ na karcie trasy): pieszo albo rowerem, rodzaj dróg, długość i kierunek – OMM układa 3 pętle ze startu przez ciekawe miejsca (punkty widokowe, wieże, zamki, ruiny, szczyty, jeziora, rezerwaty), każdą w innym kolorze; wybrana trafia na kartę trasy – dalej zwykła edycja, Zapisz, Nawiguj. <b>Szukaj wzdłuż trasy</b> (punkt pośredni, „+” na karcie, przystanek w nawigacji): rodzaj miejsca (stacja paliw, restauracja, sklep, toaleta, ładowarka…) albo nazwa lub marka (np. McDonald’s, Orlen) – wyniki od startu z km trasy, odległością od niej i szacunkiem objazdu; Enter szuka wzdłuż trasy, „Szukaj w internecie” – adresu. <b>Karta nawigacji</b> u góry ekranu: strzałka manewru z odległością i nazwą ulicy, z prawej godzina przyjazdu i „km · min”, niżej miejscowość, w której jesteś, oraz żarówka (ekran), edycja trasy, głośnik i ✕ – krople mapy schodzą wtedy pod kartę. Ustawienia są w menu tryb ▾. W nawigacji na mapie zostają podkład, trasa, Ty i punkty z Twoich map – ślady, zdjęcia i nakładki wracają po jej zakończeniu; dotknięcie mapy nie otwiera okienek śladów. Przygaszony ekran w nawigacji jest całkiem czarny, a mapa wtedy stoi (oszczędza baterię) – po wybudzeniu od razu wraca do Ciebie. Fabrycznie podkład OpenStreetMap; gdy wybrany podkład nie odpowiada, OMM na teraz pokazuje OpenStreetMap. W nawigacji w prawym dolnym rogu jest pierścień <b>Nagraj</b>; na starcie nawigacji OMM ostrzega, gdy głośność multimediów w telefonie jest wyciszona.</li>
+<li><b>Wygląd aplikacji</b> – „Mapa i krawędzie”: mapa zajmuje cały ekran, a zamiast przycisków są napisy prosto na mapie: u góry po lewej <b>tryb ▾</b> (dotknięcie przełącza Prywatny / Praca), pod nim nazwa mapy i aktywna warstwa, obok lupa (Szukaj) i podziałka; na dole <b>REC</b> (nagrywanie – czerwona kropka w pierścieniu) i dokładność GPS z wysokością (zielona – dobra, bursztynowa – średnia, czerwona – słaba; dotknięcie – Informacje GPS). Polecenia stoją na mapie jako <b>krople</b> (ikona w kółku z ołówkowym obrysem); dwie krople obok siebie łączą się w kapsułkę. Kropla z małymi ikonami 2×2 to <b>folder</b> (przy więcej niż czterech poleceniach czwarte pole to „+N”) – dotknięcie otwiera obok kropli kartę z poleceniami i podpisami. Tak samo, kartą przy kropli, otwierają się wybory Rysuj, Zmierz i Zdjęcie; wolisz panel z dołu ekranu – Ustawienia → Wygląd → „Wybory z kropli”. Fabrycznie są dwa foldery: <b>Menu</b> (Mapy, Ślady ze statystykami, Zdjęcia, Trening, Ustawienia, Gry) i <b>Narzędzia</b> (Podkład, Północ u góry, Zdjęcie, Punkt, Rysuj, Zmierz), a do tego kropla Moja pozycja. Na dole <b>Panel Dziś</b> za języczkiem (strzałka-daszek: dystans, ślady, zdjęcia, najbliższe miejsce – strzałka pod nim rozwija kolejne, pogoda, GPS, słońce i Księżyc; zamykasz go daszkiem w dół nad panelem, dotknięciem mapy albo zsuwając palcem w dół). ⚙ w Panelu Dziś otwiera <b>Ustawienia</b> (są też w menu <b>tryb ▾</b> u góry po lewej); które wiersze Panelu Dziś widać, w jakiej kolejności i jak wygląda schowek (ikony z podpisami, same ikony albo ukryty) – Ustawienia → Wygląd → „Panel Dziś…”. Języczek Dziś przeciągniesz wzdłuż dołu, przytrzymując go. Okna, pytania, listy wyboru, Podkład, Rysuj, Zmierz, menu ⋮ i komunikaty wysuwają się z dołu z mgłą; treść zanika u góry razem z mgłą. Podczas nagrywania u góry jest jeden wąski wiersz (czas, dystans, prędkość, dokładność), a na dole <b>Pauza · Zdjęcie · Zakończ</b> – krople, które pasek by zasłonił, stają na ten czas tuż nad nim (razem z dolnym języczkiem) i wracają po zakończeniu. Mapa w motywie ciemnym – zwykła, przyciemniona albo ciemna: Ustawienia → Wygląd.</li><li><b>Układ poleceń (Mapa i krawędzie)</b> – <b>przytrzymaj</b> kroplę i przeciągnij: w inne miejsce mapy, obok innej kropli (kapsułka), <b>na inną kroplę</b> (powstaje folder – albo trafia do istniejącego) albo <b>na języczek Dziś</b> – wtedy polecenie trafia do <b>schowka</b> (dolny wiersz Panelu Dziś); stamtąd dotknięcie je uruchamia, a przytrzymanie wyciąga z powrotem na mapę. Polecenie wyjmiesz też z rozwiniętego folderu, przytrzymując je na liście. Przytrzymanie kropli bez ruchu otwiera menu: <b>Schowaj</b>, <b>Rozdziel folder</b>, <b>Zmień nazwę folderu</b>. Układ zapisuje się osobno dla trybu Prywatny oraz Praca; krople pamiętają najbliższą krawędź, więc na innym ekranie albo po obróceniu telefonu zostają w tym samym rogu, a układ i wszystkie ustawienia trafiają do kopii zapasowej. Ustawienia → Wygląd → „Przywróć układ fabryczny”. Układ z wcześniejszych wersji (panele Menu i Narzędzia) zamienia się w dwa foldery w miejscu dawnych języczków.</li><li><b>Pogoda, Księżyc, Szukaj</b> – <b>pogoda</b> w Panelu Dziś: teraz i nazwa miejsca (dzielnica albo wieś), po dotknięciu prognoza godzinowa i na kolejne dni – dotknięcie dnia rozwija jego szczegóły: godzina po godzinie (dalej 4 pory dnia), opad z prawdopodobieństwem, wiatr ze strzałką kierunku, zachmurzenie, wschód i zachód słońca (dane MET Norway / yr.no). Nazwa miejsca w nagłówku prognozy to wybór: moja pozycja, ostatnie miejsca, wyszukiwanie albo wskazanie na mapie. Bez GPS – z ostatniego znanego miejsca, z przyciskiem włączenia GPS. <b>Księżyc</b>: wschód, zachód i faza – w okienku po dotknięciu mapy i w Panelu Dziś. <b>Szukaj</b> znajduje też rodzaje miejsc w widocznym obszarze mapy (park, parking, wiata, źródło, kapliczka, punkt widokowy, sklep, toaleta, rzeka…). W Mapach zdjęcia trafiają tylko na mapę (do śladu – z okienka śladu w Śladach). W Śladach Punkt trafia do otwartego śladu, a gdy żaden nie jest otwarty, OMM pyta: do którego śladu albo do mapy. <b>Pola danych</b> warstwy to Twój formularz – nazwy pól wypełniasz potem przy każdym punkcie. Ikony są rysowane „jak tuszem”, z plamką koloru tam, gdzie coś znaczy (czerwień – nagrywanie, zieleń – zatwierdzanie, niebieski – Ty); w pogodzie słońce jest bursztynowe, deszcz niebieski, śnieg jasnoniebieski, a temperatura ciepła lub mroźna ma swój odcień.</li><li><b>Zgłoszenia, zdjęcia do śladu, dryf GPS</b> – OMM liczy w telefonie, jak często używasz poszczególnych funkcji (bez miejsc i treści) – widać to w Diagnostyce i trafia tylko do raportu, który sam wysyłasz. <b>Ustawienia → Pomoc i informacje → Zgłoś problem albo pomysł</b>: krótki formularz, wysyłasz go sam pocztą (adres skrzynki OMM jest wpisany). Przy śladzie: okienko śladu → Więcej → <b>Zgłoś problem ze śladem</b> – dołącza ślad jako GPX z oryginalnymi odczytami GPS (to prywatne dane – OMM pyta, zanim cokolwiek przygotuje). Ustawienia → Ślady GPS → <b>Zapisuj też oryginalne odczyty GPS</b> (domyślnie włączone) – w pliku GPX jest wtedy drugi ślad z tym, co pokazał GPS. Zdjęcia bez daty i miejsca (np. przysłane komunikatorem) możesz przy dodawaniu do śladu <b>wskazać na śladzie</b> palcem – zdjęcie po zdjęciu. Gdy telefon przy marszu „odpłynie” w bok i wróci skokiem, OMM po „Stop” zastępuje ten kawałek prostym połączeniem (z dociąganiem do ścieżek – po ścieżce). Gdy nowa wersja lepiej liczy ślady, OMM pyta o przeliczenie – także śladów dociągniętych do ścieżek (liczone od nowa z surowych pomiarów i dociągane ponownie). Przy przejściu pieszo z dociąganiem do ścieżek postoje do ok. 10 m od drogi też trafiają na drogę. Gdy przy wolnej jeździe (np. dojazd do świateł) telefon przez kilkanaście sekund nie poda pozycji, OMM nie „dopowiada” dalszej jazdy – ślad nie wysuwa się do przodu i nie wraca zygzakiem. <b>Wysokości</b> (profil, różnica wysokości, wysokość terenu, podjazdy tras) w Polsce są z NMT GUGiK, a za granicą albo gdy GUGiK nie odpowiada – z modelu terenu serwera tras (ok. 30 m, mniej dokładny); przy wyniku widać źródło. <b>Gry</b>: 7 × dotknij nazwy w „O aplikacji” – pojawią się w Menu → Gry (m.in. Pasjans i leśne Flipery: pień-rampa, borowiki, dziupla, misje koszyka, multiball, TILT).</li><li><b>Punkt, dymek obiektu, zaznaczanie, reset</b> – <b>Punkt</b> (Narzędzia) stawia jeden punkt jednym dotknięciem – bez ✓ i cofania; od razu przy punkcie otwiera się <b>dymek</b> z nazwą, warstwą, kolorem, rozmiarem i „Więcej”. W wyglądzie „Mapa i krawędzie” dotknięcie obiektu mapy (punktu, linii, obszaru) albo „pokaż na mapie” z listy ustawia mapę na obiekcie i pokazuje jego dymek; dymek znika po dotknięciu mapy albo ✕. Okienka śladów zostają na dole ekranu. <b>Zaznaczanie</b>: przytrzymaj obiekt albo ślad na liście – włącza się zaznaczanie; przycisk <b>Pokaż</b> na pasku zaznaczania przybliża mapę do zaznaczonych i na chwilę je podświetla. <b>Reset</b>: Ustawienia → Reset aplikacji – „Przywróć ustawienia fabryczne” (zostają mapy, ślady, zdjęcia i treningi) albo „Usuń wszystko i zacznij od nowa” (potwierdzenie aktywne po 5 s); przed każdym OMM proponuje kopię zapasową. Przy przywracaniu kopii OMM pyta, czy wczytać z niej ustawienia aplikacji, czy zostawić obecne.</li><li><b>Nawigacja – ekran, cisza, powrót</b> – przy przygaszonym ekranie OMM rozjaśnia go przed manewrem (samochodem ok. 30 s wcześniej, pieszo i rowerem ok. 20 s) i zostawia jasny jeszcze kilka sekund po manewrze, żebyś zobaczył następny – oba czasy w Ustawienia → Nawigacja. Przycisk <b>głośnika</b> na pasku nawigacji i treningu wycisza głos i dźwięki (wibracje zostają) do końca nawigacji albo treningu; przytrzymanie – na 15 min albo 1 h. Gdy system zamknie OMM w trakcie nawigacji, po ponownym otwarciu nawigacja wraca do tego samego celu (przy nagrywaniu od razu, inaczej po pytaniu). Podczas nawigacji z nagrywaniem widać tylko przycisk ■ z czasem nagrania. Nocą, gdy mapa ciemnieje, ciemnieją też okna i panele. <b>Szukaj</b> pokazuje od razu <b>Ostatnie</b> – wyszukane miejsca i cele nawigacji (✕ usuwa, „Wyczyść” – wszystkie). Na azymucie możesz dodać kilka punktów pośrednich – każdy odcinek prowadzi prosto, cel zostaje ostatni; na pasku odległość i zejście z kursu w metrach.</li><li><b>Zdjęcia w punkcie, kosz, krople, Nagraj w nawigacji</b> – w okienku punktu (na mapie i na śladzie) każda miniatura ma <b>✕</b> – usuwa tylko to jedno zdjęcie („Cofnij” przez kilka sekund). Usunięty punkt śladu trafia do kosza na 30 dni. <b>Przytrzymanie</b> obiektu albo śladu na liście włącza zaznaczanie. Fabryczny układ kropli: z lewej Punkt, Rysuj, Zmierz, Zdjęcie; z prawej Mapy, Ślady, Podkład i Trening; u góry Szukaj i Moja pozycja; Gry w schowku Panelu Dziś, Ustawienia w menu tryb ▾. <b>Moja pozycja</b> jest też kompasem: gdy mapa jest obrócona (dwoma palcami, w nawigacji, na azymucie), na jej obrzeżu jest czerwona strzałka N. Dotknięcie: mapa nie na Tobie – do Ciebie; na Tobie i obrócona – północ u góry; w nawigacji – po przesunięciu mapy palcem powrót do prowadzenia, a w trakcie prowadzenia przełączenie kierunek jazdy / północ u góry (pomarańczowa ikona = kierunek jazdy u góry). Przy wyborze trasy mapa pokazuje tylko warianty trasy, start, cel i Ciebie. Karta trasy ma u góry <b>ptaszek</b>: zwija kartę, a ze zwiniętej chowa ją całkiem – zostaje mały ptaszek przy dolnej krawędzi, który ją przywraca. Profil wysokości staje nad kartą, a po jego zamknięciu znikają znaczniki km. <b>Pętla w okolicy</b> (przycisk na pustej karcie trasy, ⋮ na karcie albo „Pętla stąd” w dymku miejsca): pieszo albo rowerem (turystyka – szlaki rowerowe, górski, szutrowy, szosa), długość i kierunek – pętla w sekundę, od razu na karcie trasy (dalej zwykła edycja, Zapisz, Nawiguj). Pasek u góry: długość, <b>Inna propozycja</b> (↶ wraca do poprzedniej) i ✕. Ciekawe miejsca w okolicy (★ punkty widokowe, zamki, ruiny, szczyty, jeziora) – dotknięcie prowadzi pętlę przez to miejsce, ponowne – wyrzuca. <b>Szukaj wzdłuż trasy</b> (punkt pośredni, „+” na karcie, przystanek w nawigacji): rodzaj miejsca (stacja paliw, restauracja, sklep, toaleta, ładowarka…) albo nazwa lub marka (np. McDonald’s, Orlen) – wyniki jako znaczniki na mapie przy trasie z nazwą i dokładką (pasek u góry: liczba, Lista, ✕); dotknięcie znacznika – dokładny objazd i „Dodaj do trasy”, a w nawigacji „Zajedź tutaj”; znaczniki zostają w nawigacji. Enter szuka wzdłuż trasy, „Szukaj w internecie” – adresu. <b>Karta nawigacji</b> u góry ekranu: strzałka manewru z odległością i nazwą ulicy, z prawej godzina przyjazdu i „km · min”, niżej miejscowość, w której jesteś, oraz żarówka (ekran), edycja trasy, głośnik i ✕ – krople mapy schodzą wtedy pod kartę. Ustawienia są w menu tryb ▾. W nawigacji na mapie zostają podkład, trasa, Ty i punkty z Twoich map – ślady, zdjęcia i nakładki wracają po jej zakończeniu; dotknięcie mapy nie otwiera okienek śladów. Przygaszony ekran w nawigacji jest całkiem czarny, a mapa wtedy stoi (oszczędza baterię) – po wybudzeniu od razu wraca do Ciebie. Fabrycznie podkład OpenStreetMap; gdy wybrany podkład nie odpowiada, OMM na teraz pokazuje OpenStreetMap. W nawigacji w prawym dolnym rogu jest pierścień <b>Nagraj</b>; na starcie nawigacji OMM ostrzega, gdy głośność multimediów w telefonie jest wyciszona.</li>
 <li><b>Miejsce auta</b> – OMM zapamiętuje je sam, gdy podczas nagrywania z jazdy przejdziesz w marsz. Pełznięcie w korku (kilka km/h z przystankami) nie jest parkowaniem: miejsce zapisuje się dopiero, gdy przez ok. 3 minuty nie ruszysz autem albo oddalisz się pieszo o ponad 100 m (albo zaraz po „Stop”). Miejsce znika, gdy odjedziesz spod auta, a także gdy OMM zobaczy, że jedziesz (ponad ok. 30 km/h, ponad 500 m) dalej niż 300 m od niego – także bez nagrywania; „Cofnij” w komunikacie przywraca je (autobus, taksówka, drugie auto). Co OMM zrobił z autem, widać w Diagnostyce.</li>
 <li><b>Automatyczne zdjęcia z folderów</b> – Moje → Zdjęcia → <b>Foldery</b> → „Dodaj folder ze zdjęciami…”: wskazujesz folder telefonu (np. aparat – DCIM/Camera), mapę i warstwę. Po każdym otwarciu OMM sprawdza, czy są tam nowe zdjęcia: pasek u dołu pyta „Importuj / Pokaż / Nie teraz” (z opcją „Zawsze importuj automatycznie”), a w trybie automatycznym zdjęcia wchodzą same i jest tylko informacja z „Cofnij”. W czasie nagrywania, nawigacji i treningu OMM czeka do końca. Każde zdjęcie trafia na mapę raz; zdjęcia bez miejsca – według nagranego śladu, a gdy śladu nie ma – czekają w „Bez miejsca” (albo są pomijane); można pomijać strefy dom/praca. Android daje dostęp tylko do wskazanego folderu. Zdjęć z Google Photos, których nie ma w telefonie, OMM nie widzi (Google nie pozwala aplikacjom czytać całej biblioteki).</li>
 <li><b>Moje – mapy, ślady i zdjęcia w jednym miejscu</b> – kropla z komodą otwiera menedżer z zakładkami <b>Mapy | Ślady | Zdjęcia</b> u samej góry (obok nazwy liczba). W <b>Zdjęciach</b>: Wczytaj (z telefonu), Foldery (automatyczne wczytywanie), Zaznacz, Zapisz (do galerii telefonu, Obrazy/OMM); skrzynka <b>Bez miejsca</b> – zdjęcia bez lokalizacji czekają, aż ustawisz im miejsce (wskaż na mapie, według nagranego śladu albo w miejscu innego zdjęcia); na zaznaczonych: Udostępnij, Zapisz, Przenieś, Miejsce, Usuń. Podkład ma teraz ikonę mapy. Przełączasz dotknięciem zakładki albo przesunięciem palcem w bok. Otwiera się ostatnio używana zakładka, a po nagrywaniu i nawigacji – Ślady. Po prawej od nazwy mapy przycisk <b>Mapa</b> z plusem zakłada nową mapę i od razu ją otwiera; w Śladach w tym miejscu <b>Kategoria</b> – nowa kategoria śladów.</li>
@@ -30760,7 +30817,7 @@ const ABOUT_START_EN = () => `<p><b>OMM is your private notebook on a map.</b> Y
 <li><b>Search</b> – 🔍 (in the “Map and edges” look a drop like other commands – move it, put it in a folder or the tray): your points, tracks, coordinates (also UTM, MGRS, PL-1992), and after pressing “Search the internet” – towns and addresses. Type a <b>kind</b> (e.g. river, park, shelter, spring, and from the GDOŚ register: natural monument, national park, landscape park, nature reserve, Natura 2000, ecological site) – OMM highlights all such objects in the visible map area: as an area, a line or an icon; a label with the count at the top (✕ clears), tapping an object shows register data, Navigate, <b>Add to map</b>.</li>
 <li><b>Where am I (SOS)</b> – measurements → Point coordinates → “📡 My position”: coordinates to copy, send by SMS or share, an emergency-call button and the sunset time.</li>
 <li><b>Settings</b> (gear in the panel) – categories from the most often changed, each with a short description; one is open at a time. <b>Appearance</b> (light or dark theme or by sunset, map scale bar at the bottom of the screen, GPS accuracy on the button, map rotation, start view), <b>Maps under the map icon</b>, <b>GPS tracks</b> (recording, announcements, track name and colour), <b>Car and parking</b> (car location, permanent parking zones, forgetting after a few days, switching to the car), <b>Navigation</b> (alerts – what and how to announce, map direction, zoom), <b>In the field</b> (alarm near spots, keep the screen on), <b>SMS alert</b> (return time and a number – if you don't confirm you're OK, OMM prepares an SMS with your position), <b>Sport</b>, <b>Backup and data</b> (automatic in OMM's private storage and to Google Drive, also when you leave the app; restore from a list; <b>Trash</b> – deleted things wait there for 30 days), <b>Folders and files</b>, <b>Privacy</b> and <b>Language and units</b>. Short choices are switches in one row, yes/no options are toggles. In <b>Backup and data</b> the table “What goes into the backup”: maps, tracks, photos, settings – each part in the backup or not and encrypted or not (e.g. photos plain, maps encrypted); an encrypted backup includes ODSZYFRUJ.py for reading without OMM (with the password). In <b>Folders and files</b> you can choose any folder on the phone for manually saved files.</li>
-<li><b>App look</b> – “Map and edges”: the map fills the screen and instead of buttons there are words right on the map: at the top left the <b>mode ▾</b> (tap to switch Private / Work), below it the map name and active layer, a magnifier (Search) and the scale next to them; at the bottom <b>Record</b> (a red dot in a ring) and GPS accuracy with altitude (green – good, amber – fair, red – poor; tap – GPS info). Commands stand on the map as <b>drops</b> (an icon in a circle with a pencil outline); two drops side by side merge into a capsule. A drop with small 2×2 icons is a <b>folder</b> (with more than four commands the fourth field is “+N”) – a tap opens a card with the commands and labels next to the drop. The Draw, Measure and Photo choices open the same way, as a card by the drop; if you prefer the panel at the bottom of the screen – Settings → Appearance → “Choices from drops”. By default there are two folders: <b>Menu</b> (Maps, Tracks with statistics, Photos, Workout, Settings, Games) and <b>Tools</b> (Base map, North up, Photo, Point, Draw, Measure), plus the My position drop. At the bottom the <b>Today panel</b> behind its tab (a chevron: distance, tracks, photos, the nearest place – the arrow below it shows more, weather, GPS, sun and Moon; close it with the down chevron above the panel, by tapping the map or by swiping it down). ⚙ in the Today panel opens <b>Settings</b> (also in the <b>mode ▾</b> menu at the top left); which Today panel rows are shown, in what order and how the stash looks (icons with labels, icons only or hidden) – Settings → Look → “Today panel…”. Press and hold the Today tab to move it along the bottom. Windows, questions, choice lists, Base map, Draw, Measure, ⋮ menus and messages slide up from the bottom with fog; the content fades out at the top together with the fog. While recording there is one slim line at the top (time, distance, speed, accuracy) and <b>Pause · Photo · Finish</b> at the bottom – drops the bar would cover move just above it for that time (together with the bottom tab) and return afterwards. Map in dark theme – normal, dimmed or dark: Settings → Appearance.</li><li><b>Command layout (Map and edges)</b> – <b>press and hold</b> a drop and drag it: elsewhere on the map, next to another drop (capsule), <b>onto another drop</b> (a folder is made – or it joins an existing one) or <b>onto the Today tab</b> – the command then goes to the <b>stash</b> (the bottom row of the Today panel); from there a tap runs it and press and hold pulls it back onto the map. You can also take a command out of an open folder by holding it in the list. Holding a drop without moving opens a menu: <b>Stash</b>, <b>Split folder</b>, <b>Rename folder</b>. The layout is saved separately for the Private mode and for Work; drops remember the nearest edge, so on another screen or after rotating the phone they stay in the same corner, and the layout and all settings go into the backup. Settings → Appearance → “Restore the factory layout”. A layout from earlier versions (Menu and Tools panels) turns into two folders where the old tabs were.</li><li><b>Weather, Moon, Search</b> – <b>weather</b> in the Today panel: now and the place name (district or village), tap for an hourly and daily forecast – tapping a day expands its details: hour by hour (later 4 parts of the day), precipitation with probability, wind with a direction arrow, cloud cover, sunrise and sunset (MET Norway / yr.no data). The place name in the forecast header lets you choose: my position, recent places, search or pick on the map. Without GPS – from the last known place, with a button to turn GPS on. <b>Moon</b>: rise, set and phase – in the pop-up after tapping the map and in the Today panel. <b>Search</b> also finds kinds of places in the visible map area (park, car park, shelter, spring, wayside shrine, viewpoint, shop, toilet, river…). In Maps photos go only onto the map (onto a track – from the track pop-up in Tracks). In Tracks a Point goes to the open track, and when none is open OMM asks: which track or the map. A layer's <b>Data fields</b> are your form – you fill the fields in later at each point. Icons are drawn “in ink”, with a spot of colour where it means something (red – recording, green – confirm, blue – you); in the weather the sun is amber, rain blue, snow light blue, and warm or freezing temperatures have their own tint.</li><li><b>Reports, photos on a track, GPS drift</b> – OMM counts on the phone how often you use each feature (no places or content) – you can see it in Diagnostics and it goes only into a report you send yourself. <b>Settings → Help and information → Report a problem or an idea</b>: a short form you send yourself by e-mail (the OMM mailbox address is filled in). For a track: track pop-up → More → <b>Report a problem with the track</b> – attaches the track as GPX with the original GPS readings (private data – OMM asks before preparing anything). Settings → GPS tracks → <b>Also save the original GPS readings</b> (on by default) – the GPX file then contains a second track with what the GPS reported. Photos without date and place (e.g. sent via a messenger) can be <b>placed on the track</b> with your finger when adding them to a track – one by one. When the phone “drifts” sideways while you walk and jumps back, after “Stop” OMM replaces that piece with a straight connection (with path snapping – along the path). When a new version computes tracks better, OMM offers to recalculate them – including tracks snapped to paths (recalculated from the raw readings and snapped again). On a walk with path snapping, stops up to about 10 m from a road also go onto the road. When the phone gives no position for a dozen or so seconds while you drive slowly (e.g. approaching traffic lights), OMM no longer “guesses” further driving – the track does not run ahead and come back in a zigzag. <b>Elevations</b> (profile, elevation difference, terrain height, route climbs) in Poland come from the GUGiK DTM, and abroad or when GUGiK does not answer – from the routing server's terrain model (about 30 m, less accurate); the source is shown with the result. <b>Games</b>: tap the name in “About” 7 times – they appear in Menu → Games (including Solitaire and the forest Pinball: log ramp, boletes, tree hollow, basket missions, multiball, TILT).</li><li><b>Point, object bubble, selection, reset</b> – <b>Point</b> (Tools) places a single point with one tap – no ✓ and no undo; a <b>bubble</b> opens right at the point with its name, layer, colour, size and “More”. In the “Map and edges” look, tapping a map object (point, line, area) or “show on map” in the list centres the map on the object and shows its bubble; the bubble closes when you tap the map or ✕. Track windows stay at the bottom of the screen. <b>Selection</b>: press and hold an object or a track in the list – selection mode starts; the <b>Show</b> button on the selection bar zooms the map to the selected ones and highlights them for a moment. <b>Reset</b>: Settings → Reset app – “Restore factory settings” (maps, tracks, photos and workouts stay) or “Delete everything and start over” (the confirmation becomes active after 5 s); before each OMM offers a backup. When restoring a backup OMM asks whether to load the app settings from it or keep the current ones.</li><li><b>Navigation – screen, mute, resume</b> – with a dimmed screen OMM brightens it before a manoeuvre (by car about 30 s ahead, on foot and by bike about 20 s) and keeps it bright a few seconds after the manoeuvre so you can see the next one – both times in Settings → Navigation. The <b>speaker</b> button on the navigation and workout bar mutes voice and sounds (vibration stays) until the end of the navigation or workout; hold it – for 15 min or 1 h. If the system closes OMM during navigation, navigation comes back to the same target when you reopen it (right away while recording, otherwise after a question). During navigation with recording only the ■ button with the recording time is shown. At night, when the map darkens, windows and panels darken too. <b>Search</b> shows <b>Recent</b> right away – searched places and navigation targets (✕ removes one, “Clear” – all). On a bearing you can add several waypoints – each leg leads straight, the target stays last; the bar shows the distance and how far you are off course in metres.</li><li><b>Photos in a point, trash, drops, Record in navigation</b> – in a point window (on the map and on a track) each thumbnail has <b>✕</b> – it removes just that photo (“Undo” for a few seconds). A deleted track point goes to the trash for 30 days. <b>Press and hold</b> an object or a track in the list to start selecting. Factory drop layout: on the left Point, Draw, Measure, Photo; on the right Maps, Tracks, Base map and Workout; at the top Search and My position; Games in the Today panel tray, Settings in the mode ▾ menu. <b>My position</b> is also the compass: when the map is rotated (with two fingers, in navigation, on a bearing), it shows a red N arrow on its rim. A tap: map not on you – to you; on you and rotated – north up; in navigation – after moving the map with a finger back to guidance, otherwise switches direction of travel / north up (orange icon = direction of travel up). While choosing a route the map shows only the route variants, start, destination and you. The route card has a <b>chevron</b> at the top: it collapses the card, and from collapsed hides it entirely – a small chevron stays at the bottom edge to bring it back. The elevation profile sits above the card, and closing it removes the km markers. <b>Loop nearby</b> (⋮ on the route card): on foot or by bike, road type, length and direction – OMM makes 3 loops from the start through interesting places (viewpoints, towers, castles, ruins, peaks, lakes, reserves), each in its own colour; the chosen one goes onto the route card – then the usual editing, Save, Navigate. <b>Search along the route</b> (via point, “+” on the card, a stop during navigation): a kind of place (fuel, restaurant, shop, toilet, charger…) or a name or brand (e.g. McDonald’s, Shell) – results from the start with the route km, distance from it and an estimated detour; Enter searches along the route, “Search the internet” – an address. The <b>navigation card</b> at the top of the screen: the manoeuvre arrow with distance and street name, on the right the arrival time and “km · min”, below it the town you are in, plus the bulb (screen), route edit, speaker and ✕ – the map drops move below the card. Settings are in the mode ▾ menu. In navigation the map keeps the base map, the route, you and points from your maps – tracks, photos and overlays come back when it ends; tapping the map does not open track windows. The dimmed screen in navigation is fully black and the map stands still (saves battery) – after waking it jumps back to you. Factory base map is OpenStreetMap; when the chosen base map does not respond, OMM shows OpenStreetMap for now. During navigation there is a <b>Record</b> ring in the bottom right corner; at the start of navigation OMM warns when the phone media volume is muted.</li>
+<li><b>App look</b> – “Map and edges”: the map fills the screen and instead of buttons there are words right on the map: at the top left the <b>mode ▾</b> (tap to switch Private / Work), below it the map name and active layer, a magnifier (Search) and the scale next to them; at the bottom <b>REC</b> (recording – a red dot in a ring) and GPS accuracy with altitude (green – good, amber – fair, red – poor; tap – GPS info). Commands stand on the map as <b>drops</b> (an icon in a circle with a pencil outline); two drops side by side merge into a capsule. A drop with small 2×2 icons is a <b>folder</b> (with more than four commands the fourth field is “+N”) – a tap opens a card with the commands and labels next to the drop. The Draw, Measure and Photo choices open the same way, as a card by the drop; if you prefer the panel at the bottom of the screen – Settings → Appearance → “Choices from drops”. By default there are two folders: <b>Menu</b> (Maps, Tracks with statistics, Photos, Workout, Settings, Games) and <b>Tools</b> (Base map, North up, Photo, Point, Draw, Measure), plus the My position drop. At the bottom the <b>Today panel</b> behind its tab (a chevron: distance, tracks, photos, the nearest place – the arrow below it shows more, weather, GPS, sun and Moon; close it with the down chevron above the panel, by tapping the map or by swiping it down). ⚙ in the Today panel opens <b>Settings</b> (also in the <b>mode ▾</b> menu at the top left); which Today panel rows are shown, in what order and how the stash looks (icons with labels, icons only or hidden) – Settings → Look → “Today panel…”. Press and hold the Today tab to move it along the bottom. Windows, questions, choice lists, Base map, Draw, Measure, ⋮ menus and messages slide up from the bottom with fog; the content fades out at the top together with the fog. While recording there is one slim line at the top (time, distance, speed, accuracy) and <b>Pause · Photo · Finish</b> at the bottom – drops the bar would cover move just above it for that time (together with the bottom tab) and return afterwards. Map in dark theme – normal, dimmed or dark: Settings → Appearance.</li><li><b>Command layout (Map and edges)</b> – <b>press and hold</b> a drop and drag it: elsewhere on the map, next to another drop (capsule), <b>onto another drop</b> (a folder is made – or it joins an existing one) or <b>onto the Today tab</b> – the command then goes to the <b>stash</b> (the bottom row of the Today panel); from there a tap runs it and press and hold pulls it back onto the map. You can also take a command out of an open folder by holding it in the list. Holding a drop without moving opens a menu: <b>Stash</b>, <b>Split folder</b>, <b>Rename folder</b>. The layout is saved separately for the Private mode and for Work; drops remember the nearest edge, so on another screen or after rotating the phone they stay in the same corner, and the layout and all settings go into the backup. Settings → Appearance → “Restore the factory layout”. A layout from earlier versions (Menu and Tools panels) turns into two folders where the old tabs were.</li><li><b>Weather, Moon, Search</b> – <b>weather</b> in the Today panel: now and the place name (district or village), tap for an hourly and daily forecast – tapping a day expands its details: hour by hour (later 4 parts of the day), precipitation with probability, wind with a direction arrow, cloud cover, sunrise and sunset (MET Norway / yr.no data). The place name in the forecast header lets you choose: my position, recent places, search or pick on the map. Without GPS – from the last known place, with a button to turn GPS on. <b>Moon</b>: rise, set and phase – in the pop-up after tapping the map and in the Today panel. <b>Search</b> also finds kinds of places in the visible map area (park, car park, shelter, spring, wayside shrine, viewpoint, shop, toilet, river…). In Maps photos go only onto the map (onto a track – from the track pop-up in Tracks). In Tracks a Point goes to the open track, and when none is open OMM asks: which track or the map. A layer's <b>Data fields</b> are your form – you fill the fields in later at each point. Icons are drawn “in ink”, with a spot of colour where it means something (red – recording, green – confirm, blue – you); in the weather the sun is amber, rain blue, snow light blue, and warm or freezing temperatures have their own tint.</li><li><b>Reports, photos on a track, GPS drift</b> – OMM counts on the phone how often you use each feature (no places or content) – you can see it in Diagnostics and it goes only into a report you send yourself. <b>Settings → Help and information → Report a problem or an idea</b>: a short form you send yourself by e-mail (the OMM mailbox address is filled in). For a track: track pop-up → More → <b>Report a problem with the track</b> – attaches the track as GPX with the original GPS readings (private data – OMM asks before preparing anything). Settings → GPS tracks → <b>Also save the original GPS readings</b> (on by default) – the GPX file then contains a second track with what the GPS reported. Photos without date and place (e.g. sent via a messenger) can be <b>placed on the track</b> with your finger when adding them to a track – one by one. When the phone “drifts” sideways while you walk and jumps back, after “Stop” OMM replaces that piece with a straight connection (with path snapping – along the path). When a new version computes tracks better, OMM offers to recalculate them – including tracks snapped to paths (recalculated from the raw readings and snapped again). On a walk with path snapping, stops up to about 10 m from a road also go onto the road. When the phone gives no position for a dozen or so seconds while you drive slowly (e.g. approaching traffic lights), OMM no longer “guesses” further driving – the track does not run ahead and come back in a zigzag. <b>Elevations</b> (profile, elevation difference, terrain height, route climbs) in Poland come from the GUGiK DTM, and abroad or when GUGiK does not answer – from the routing server's terrain model (about 30 m, less accurate); the source is shown with the result. <b>Games</b>: tap the name in “About” 7 times – they appear in Menu → Games (including Solitaire and the forest Pinball: log ramp, boletes, tree hollow, basket missions, multiball, TILT).</li><li><b>Point, object bubble, selection, reset</b> – <b>Point</b> (Tools) places a single point with one tap – no ✓ and no undo; a <b>bubble</b> opens right at the point with its name, layer, colour, size and “More”. In the “Map and edges” look, tapping a map object (point, line, area) or “show on map” in the list centres the map on the object and shows its bubble; the bubble closes when you tap the map or ✕. Track windows stay at the bottom of the screen. <b>Selection</b>: press and hold an object or a track in the list – selection mode starts; the <b>Show</b> button on the selection bar zooms the map to the selected ones and highlights them for a moment. <b>Reset</b>: Settings → Reset app – “Restore factory settings” (maps, tracks, photos and workouts stay) or “Delete everything and start over” (the confirmation becomes active after 5 s); before each OMM offers a backup. When restoring a backup OMM asks whether to load the app settings from it or keep the current ones.</li><li><b>Navigation – screen, mute, resume</b> – with a dimmed screen OMM brightens it before a manoeuvre (by car about 30 s ahead, on foot and by bike about 20 s) and keeps it bright a few seconds after the manoeuvre so you can see the next one – both times in Settings → Navigation. The <b>speaker</b> button on the navigation and workout bar mutes voice and sounds (vibration stays) until the end of the navigation or workout; hold it – for 15 min or 1 h. If the system closes OMM during navigation, navigation comes back to the same target when you reopen it (right away while recording, otherwise after a question). During navigation with recording only the ■ button with the recording time is shown. At night, when the map darkens, windows and panels darken too. <b>Search</b> shows <b>Recent</b> right away – searched places and navigation targets (✕ removes one, “Clear” – all). On a bearing you can add several waypoints – each leg leads straight, the target stays last; the bar shows the distance and how far you are off course in metres.</li><li><b>Photos in a point, trash, drops, Record in navigation</b> – in a point window (on the map and on a track) each thumbnail has <b>✕</b> – it removes just that photo (“Undo” for a few seconds). A deleted track point goes to the trash for 30 days. <b>Press and hold</b> an object or a track in the list to start selecting. Factory drop layout: on the left Point, Draw, Measure, Photo; on the right Maps, Tracks, Base map and Workout; at the top Search and My position; Games in the Today panel tray, Settings in the mode ▾ menu. <b>My position</b> is also the compass: when the map is rotated (with two fingers, in navigation, on a bearing), it shows a red N arrow on its rim. A tap: map not on you – to you; on you and rotated – north up; in navigation – after moving the map with a finger back to guidance, otherwise switches direction of travel / north up (orange icon = direction of travel up). While choosing a route the map shows only the route variants, start, destination and you. The route card has a <b>chevron</b> at the top: it collapses the card, and from collapsed hides it entirely – a small chevron stays at the bottom edge to bring it back. The elevation profile sits above the card, and closing it removes the km markers. <b>Loop nearby</b> (button on an empty route card, ⋮ on the card or “Loop from here” in a place bubble): on foot or by bike (touring – cycle routes, mountain, gravel, road), length and direction – a loop in a second, straight onto the route card (then the usual editing, Save, Navigate). Bar at the top: length, <b>Another suggestion</b> (↶ goes back to the previous one) and ✕. Interesting places nearby (★ viewpoints, castles, ruins, peaks, lakes) – a tap routes the loop through that place, another tap removes it. <b>Search along the route</b> (via point, “+” on the card, a stop during navigation): a kind of place (fuel, restaurant, shop, toilet, charger…) or a name or brand (e.g. McDonald’s, Shell) – results as markers on the map along the route with a name and the extra time (bar at the top: count, List, ✕); tap a marker – exact detour and “Add to route”, during navigation “Stop here”; markers stay during navigation. Enter searches along the route, “Search the internet” – an address. The <b>navigation card</b> at the top of the screen: the manoeuvre arrow with distance and street name, on the right the arrival time and “km · min”, below it the town you are in, plus the bulb (screen), route edit, speaker and ✕ – the map drops move below the card. Settings are in the mode ▾ menu. In navigation the map keeps the base map, the route, you and points from your maps – tracks, photos and overlays come back when it ends; tapping the map does not open track windows. The dimmed screen in navigation is fully black and the map stands still (saves battery) – after waking it jumps back to you. Factory base map is OpenStreetMap; when the chosen base map does not respond, OMM shows OpenStreetMap for now. During navigation there is a <b>Record</b> ring in the bottom right corner; at the start of navigation OMM warns when the phone media volume is muted.</li>
 <li><b>Modes</b> – in the Current look the mode button in the panel (top left), in “Map and edges” the mode name ▾ in the top-left corner of the screen: <b>Private</b> and <b>Work</b> (separate maps, tracks and sketch tools). Since v119 Sport is no longer a mode – the <b>Workout</b> command replaced it.</li>
 <li><b>Workout</b> – Menu → <b>Workout</b> (in the “Map and edges” look you can also pull it onto the map as a drop). <b>Tiles</b> of the discipline you trained last appear on the map – each on its own see-through background, with the map and you visible between them. At the top the discipline icon – tap it to change the sport (remembered for next time; during a workout the whole workout and its track move to the new discipline); the discipline tools are there too: intervals and pace target (running), daily step goal (walking), lap (inline skating). At the bottom <b>Start</b> and above it the choice: <b>with track recording</b> or <b>counter only</b> (like a bike computer – no track); the same in Settings → Workout. Either way the counter keeps counting with the screen off. During the workout the bar: <b>Pause</b>, <b>Photo</b> (when recording a track), <b>Hide</b> – the tiles disappear for a moment so you can look at the map (they come back with the same button or by themselves after 20 s), <b>Screen</b> – dimmed (a tap brightens it for a moment; press and hold – what brightens it), always bright or as usual on the phone – and <b>Finish</b>. <b>Stopping the recording ends the workout</b> – also “Finish” in the notification. Next to the discipline name ⚙ (workout settings: calorie data – weight, age, height, sex – tiles, track recording and the layer each discipline's tracks go to) and the chart (statistics). <b>Tiles</b>: press, hold and drag to move a tile on the grid; press and hold without moving – size (small, wide, large), another value in this place, remove, add a tile, factory layout. What is shown – also in Settings → Workout → Tiles on the map, separately for each discipline. Values: speed or pace, distance, moving and total time, average, max, ascent, descent, altitude, gradient, calories, today, total counter, clock, GPS signal and the discipline’s own values (running – last km, interval, pace target; walking – steps, daily goal; trekking – climbing rate, to sunset, time to arrival; horse riding – walk, trot, canter; inline skating – laps). After “Finish” a summary, and all workouts are in <b>Tracks → Summary → Workouts</b>: overall and for each discipline – week, month, year, all time, chart, list. Calories after entering your weight in Settings → Workout; a workout track goes to Tracks – by default <b>together with regular tracks</b> (activity layer in the open group: a bike ride is a bike ride); in Settings → Workout → “Save workout tracks” you can choose a separate “Sport” group or a chosen layer for each sport. Dimmed screen: the first tap only brightens it; it also brightens by itself when you stop (for the whole stop and 5 s after moving off), every kilometre and with a voice message – what and for how long: press and hold the <b>Screen</b> button or Settings → Workout → “Brighten the screen”. While recording you also see your other visible tracks – thinner and dimmed (the “Tracks” eye on the bar hides them).</li>
 <li><b>View at start-up</b> – Settings → Appearance: last view, default view or your position.</li>
@@ -50186,6 +50243,7 @@ function pozTap() {
 }
 function navStop(quiet) {
   if (!NAV) return;
+  setTimeout(() => !NAV && !PLN && algClear(), 0); // v144: koniec nawigacji – znaczniki „wzdłuż trasy” znikają
   try {
     localStorage.removeItem(NAVST_K); // v132 (pkt 442): zakończona nawigacja nie wraca po ponownym uruchomieniu
   } catch (e) {}
@@ -50416,6 +50474,7 @@ function coordPopup(c, title, isMe) {
     ...(isMe ? [] : [BI('nav', _t('Nawiguj'), () => navStart(c, genName(title) ? llTxt(c) : title), 'okb')]),
     // v120 (pkt 358): trasa z tego miejsca – cel z wyszukiwarki albo Twój punkt
     BI('route', _t('Trasa stąd'), () => (map.closePopup(), routeFromHere(c, genName(title) ? llTxt(c) : title))),
+    BI('loop', _t('Pętla stąd'), () => (map.closePopup(), loopFrom(c, genName(title) ? llTxt(c) : title))), // v144 (pkt 497)
     BI('share', _t('Udostępnij'), () => shareTextOut(txt, title || _t('Współrzędne'))),
     // v107 (pkt 277): zdjęcie w tym miejscu (to samo okno co aparat na pasku; aparat w tym samym dotknięciu)
     BI('photo', _t('Zdjęcie'), () => {
@@ -54114,11 +54173,9 @@ function searchDlg(pick, sopt) {
       }
       return res.append(h('div', 'empty', _t('Wzdłuż trasy nic takiego nie ma.')));
     }
-    r.list.forEach(o =>
-      row('📍', o.nm || _t(spec.cat ? spec.cat.n : 'Miejsce'), _t('km ') + o.km.toFixed(o.km < 10 ? 1 : 0).replace('.', DEC) + _t(' trasy · ') + (o.off < 60 ? _t('przy trasie') : fkm(o.off) + _t(' od trasy · ok. +') + o.min + _t(' min')), () =>
-        pick ? pick(o.c.slice(), o.nm) : coordGo(o.c, o.nm)
-      )
-    );
+    // v144 (pkt 493): wyniki na mapie przy trasie (lista – przyciskiem na pasku)
+    fin();
+    return algShow(sopt.along, (spec.cat ? _t(spec.cat.n) : '„' + spec.text + '”') + _t(' wzdłuż trasy'), r.list, pick);
   };
   const local = () => {
     const q = norm(inp.value.trim());
@@ -54459,12 +54516,143 @@ async function alongSearch(A, spec) {
   raw.forEach(o => {
     const pj = alongProj(Ln, o.c);
     if (pj.off > R * 1.25 || pj.km < from) return;
-    if (seen.some(s => s.nm === o.nm && hav(s.c, o.c) < 150)) return; // ten sam obiekt jako punkt i obrys
+    o.nm = o.nm || (spec.cat ? _t(ALONG_ONE[spec.cat.n] || spec.cat.n) : spec.text); // v144: bez nazwy – marka albo „Stacja paliw”
+    if (seen.some(s => norm(s.nm) === norm(o.nm) && hav(s.c, o.c) < 300)) return; // ten sam obiekt (punkt i obrys, Orlen/ORLEN)
     seen.push(o);
     out.push({...o, km: pj.km, off: pj.off, min: Math.max(1, Math.round(((2 * pj.off) / 1000 / v) * 60))});
   });
   out.sort((a, b) => a.km - b.km);
   return {list: out.slice(0, 80), R, tot};
+}
+// ---------- v144 (pkt 493): wyniki „wzdłuż trasy” na mapie – znaczniki z nazwą i dokładką, wybór = punkt trasy ----------
+// Znaczniki zostają też w nawigacji (sam zjedziesz w dogodne miejsce); dotknięcie – dokładny objazd liczony trasą,
+// „Dodaj do trasy” (planer, wybór wariantu) albo „Zajedź tutaj” (w nawigacji – przystanek). ✕ na pasku chowa wszystko.
+const ALONG_ONE = {'Stacje paliw': 'Stacja paliw', 'Restauracje i bary': 'Restauracja', Kawiarnie: 'Kawiarnia', Sklepy: 'Sklep', Toalety: 'Toaleta', Parkingi: 'Parking', Bankomaty: 'Bankomat', Ładowarki: 'Ładowarka', Noclegi: 'Nocleg', 'Punkty widokowe': 'Punkt widokowy', Apteki: 'Apteka'};
+let ALG = null;
+function algClear() {
+  if (!ALG) return;
+  map.removeLayer(ALG.g);
+  if (ALG.bar) ALG.bar.remove();
+  map.off('zoomend', algDraw);
+  ALG = null;
+}
+const algTag = o => (ALG && alongKind(ALG.A.pr) === 'pedestrian' ? '+' + fkm(o.off * 2) : o.off < 60 ? _t('przy trasie') : '+' + o.min + ' min');
+function algDraw() {
+  if (!ALG) return;
+  ALG.g.clearLayers();
+  const placed = [];
+  // najpierw najbliższe trasy – one dostają podpis, gdy brak miejsca (reszta jako kropka)
+  [...ALG.list].sort((a, b) => a.off - b.off).forEach(o => {
+    const pt = map.latLngToContainerPoint(o.c),
+      lab = o.nm + ' · ' + algTag(o),
+      w = lab.length * 7 + 34,
+      free = !placed.some(p => Math.abs(p.x - pt.x) < (p.w + w) / 2 && Math.abs(p.y - pt.y) < 26);
+    if (free) placed.push({x: pt.x, y: pt.y, w});
+    L.marker(o.c, {
+      pane: 'navMeP',
+      icon: L.divIcon({className: 'algm-w', html: '<div class="algm' + (o.on ? ' on' : '') + (free ? '' : ' dot') + '"><i>' + ico(o.on ? 'check' : 'pin', 14) + '</i>' + (free ? '<span>' + esc(lab) + '</span>' : '') + '</div>', iconSize: null, iconAnchor: [12, 12]})
+    })
+      .on('click', e => (L.DomEvent.stop(e), algTap(o)))
+      .addTo(ALG.g);
+  });
+}
+function algAt(Ln, m) {
+  // punkt trasy w odległości m od startu
+  const c = Ln.cum;
+  m = Math.max(0, Math.min(m, c[c.length - 1]));
+  let i = 1;
+  while (i < c.length - 1 && c[i] < m) i++;
+  const f = c[i] > c[i - 1] ? (m - c[i - 1]) / (c[i] - c[i - 1]) : 0;
+  return [Ln.p[i - 1][0] + (Ln.p[i][0] - Ln.p[i - 1][0]) * f, Ln.p[i - 1][1] + (Ln.p[i][1] - Ln.p[i - 1][1]) * f];
+}
+async function algTap(o) {
+  if (!ALG) return;
+  const me0 = ALG;
+  let det = '';
+  if (o.off >= 60 && navigator.onLine !== false) {
+    progShow(_t('Liczę objazd…'));
+    try {
+      const a = Math.max(500, o.off * 1.5),
+        m = o.km * 1000,
+        r = await Promise.race([routeAB([algAt(ALG.Ln, m - a), o.c, algAt(ALG.Ln, m + a)], {prof: ALG.A.pr, noWalk: true}), new Promise(ok => setTimeout(() => ok(null), 9000))]);
+      if (r && r.len > 0) {
+        const base = Math.min(2 * a, r.len),
+          dm = Math.max(0, (r.len - base) / 1000),
+          dt = r.time ? Math.max(0, Math.round((r.time * (1 - base / r.len)) / 60)) : null;
+        det = _t('Objazd: ') + '+' + fkm(dm * 1000) + (dt != null && alongKind(ALG.A.pr) !== 'pedestrian' ? ', +' + dt + ' min' : '');
+      }
+    } catch (e) {}
+    progHide();
+  }
+  if (ALG !== me0) return;
+  const inNav = typeof NAV !== 'undefined' && NAV && !NAV.picking;
+  const v = await dlg({
+    title: o.nm,
+    msg: _t('km ') + o.km.toFixed(o.km < 10 ? 1 : 0).replace('.', DEC) + _t(' trasy · ') + (o.off < 60 ? _t('przy trasie') : fkm(o.off) + _t(' od trasy')) + (det ? ' · ' + det : o.off >= 60 ? ' · ' + _t('Objazd ok. ') + algTag(o) : ''),
+    btns: [{t: inNav ? _t('Zajedź tutaj (przystanek)') : _t('Dodaj do trasy'), v: 'add', c: 'okb'}, {t: _t('Pokaż na mapie'), v: 'show'}, {t: _t('Zamknij'), v: null}]
+  });
+  if (!v || ALG !== me0) return;
+  if (v === 'show') return map.setView(o.c, Math.max(map.getZoom(), 15));
+  if (inNav) return navAddStop(o.c.slice(), o.nm);
+  let r = false;
+  if (PLN && mode === 'plan') {
+    // planer: punkt pośredni tam, gdzie najmniej wydłuża trasę (kilka miejsc – każde na swoim miejscu)
+    planPush();
+    PLN.w.splice(planBestIdx(o.c), 0, {ll: o.c.slice(), nm: String(o.nm).slice(0, 80)});
+    planRoute();
+    r = true;
+  } else if (ALG.pick) r = ALG.pick(o.c.slice(), o.nm);
+  if (r === false) return toastMsg(_t('Tę trasę już zmieniono – dotknij miejsca po starcie nawigacji („Zajedź tutaj”) albo wyszukaj ponownie'));
+  o.on = true;
+  algDraw();
+}
+function algList() {
+  if (!ALG) return;
+  const body = fin => {
+    const d = h('div', 'alglist');
+    ALG.list.forEach(o => {
+      const r = h('div', 'trow');
+      r.append(h('span', 'ti', '📍'));
+      const tx = h('div', 'tx');
+      tx.append(h('b', null, o.nm), h('span', null, _t('km ') + o.km.toFixed(o.km < 10 ? 1 : 0).replace('.', DEC) + _t(' trasy · ') + algTag(o)));
+      r.append(tx);
+      r.onclick = () => (fin(null), map.setView(o.c, Math.max(map.getZoom(), 14)), setTimeout(() => algTap(o), 350));
+      d.append(r);
+    });
+    return d;
+  };
+  dlg({title: ALG.title, body, cancel: null, ok: _t('Zamknij')});
+}
+function algShow(A, title, list, pick) {
+  algClear();
+  ALG = {A, Ln: alongLine(A.p), title, list, pick, g: L.layerGroup().addTo(map)};
+  const bar = h('div', 'algbar');
+  bar.append(h('b', null, title), h('span', null, String(list.length)), B(_t('Lista'), () => algList(), 'algl'), B('✕', () => algClear(), 'algx', _t('Schowaj wyniki')));
+  document.body.append(bar);
+  ALG.bar = bar;
+  map.on('zoomend', algDraw);
+  try {
+    map.fitBounds(L.latLngBounds(A.p.concat(list.map(o => o.c))), {paddingTopLeft: [30, 70], paddingBottomRight: [30, Math.min(innerHeight * 0.5, 320)]});
+  } catch (e) {}
+  setTimeout(algDraw, 350);
+}
+async function navAddStop(ll, nm) {
+  // przystanek w trakcie nawigacji: Ty → przystanek → cel tym samym sposobem jazdy
+  if (!NAV || NAV.az != null) return;
+  const me0 = NAV,
+    pr = NAV.prof,
+    to = NAV.to,
+    name = NAV.name;
+  progShow(_t('Wyznaczam trasę przez przystanek…'));
+  const r = NAV.pos && pr ? await routeAB([NAV.pos, ll, to], {prof: pr, noWalk: true}) : null;
+  progHide();
+  if (NAV !== me0) return;
+  if (!r) return tell(_t('Nie udało się wyznaczyć trasy przez przystanek (') + RT_ERR + ')');
+  NAV.stopping = true;
+  navStop(true);
+  navStart(to, name, r.p, {prof: pr, req: [{p: ll, nm}]});
+  const o = ALG && ALG.list.find(x => x.c[0] === ll[0] && x.c[1] === ll[1]);
+  if (o) ((o.on = true), algDraw());
 }
 
 // ---------- mapy offline: pobieranie obszaru i lista pobranych obszarów ----------
@@ -54775,7 +54963,7 @@ setTimeout(() => gpsStart({quiet: true, stay: (localStorage.getItem('omm-start')
  */
 const TUT_SK = [
   {sel: null, t: _t('Mapa i krawędzie'), x: _t('Mapa zajmuje cały ekran, a zamiast przycisków są napisy i krople prosto na mapie. Na dole języczek Panelu Dziś.')},
-  {sel: '#sktlm', t: _t('Tryb pracy'), x: _t('Lewy górny róg: nazwa trybu ▾ – dotknij, by przełączyć Prywatny / Praca. Niżej nazwa mapy albo grupy śladów – dotknięcie otwiera Mapy lub Ślady.')},
+  {sel: '#sktlm', t: _t('Tryb pracy'), x: _t('Lewy górny róg: nazwa trybu ▾ – dotknij, by przełączyć Prywatny / Praca. Obok nazwa mapy albo grupy śladów – dotknięcie otwiera Mapy lub Ślady.')},
   {sel: '#sklchips .sklchip', t: _t('Krople poleceń'), x: _t('Z lewej kapsuła Punkt, Rysuj, Zmierz, Zdjęcie; z prawej Moje (mapy, ślady i zdjęcia) i Podkład, nad nimi Trening; u góry Szukaj i Moja pozycja. Ustawienia są w menu trybu (u góry po lewej), Gry w schowku – dolny wiersz Panelu Dziś; gdy mapa jest obrócona, „Moja pozycja” ma czerwoną strzałkę N – dotknięcie ustawia północ u góry. Kropla upuszczona na inną tworzy folder.')},
   {sel: '#sklchips .sklchip', t: _t('Układ poleceń'), x: _t('Przytrzymaj kroplę i przeciągnij: w inne miejsce, obok innej (łączą się w kapsułkę), na inną kroplę (powstaje folder) albo na języczek Dziś (do schowka). Przytrzymanie bez ruchu – menu: Schowaj, Rozdziel folder, Zmień nazwę. Układ fabryczny: Ustawienia → Wygląd.')},
   {sel: '#skgb', t: _t('Dół – dziś i w pobliżu'), x: _t('Ile dziś przejechałeś lub przeszedłeś, pogoda (dotknij – prognoza), najbliższe Twoje punkty, słońce, Księżyc z fazą i GPS. Na dole schowek z poleceniami, a ⚙ ustawia, co i w jakiej kolejności widać. Przytrzymaj języczek, żeby przesunąć go wzdłuż dołu.')},
@@ -57599,6 +57787,8 @@ function planClose() {
 }
 function planExit() {
   planMenuClose();
+  setTimeout(() => !NAV && !PLN && algClear(), 0); // v144: wyniki „wzdłuż trasy” zostają tylko na nawigację
+  loopEnd();
   if (PLN && PLN.av) PLN.av.dead = true;
   PLN = null;
   mode = null;
@@ -57823,14 +58013,24 @@ async function planGreen() {
 }
 // etykieta wariantu w miejscu, gdzie nie leży na innych
 function planAltLab(C, k) {
-  const P = C[k].r.p;
-  for (const f of [0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75]) {
-    const q = P[Math.floor(f * (P.length - 1))];
-    if (C.every((c, j) => j === k || rtNear(q, c.r.p) > 40)) return q;
+  // v144 (pkt 494): etykieta na środku najdłuższego kawałka, który ma TYLKO ten wariant (nie na wspólnej części)
+  const P = C[k].r.p,
+    n = Math.min(80, P.length),
+    st = (P.length - 1) / Math.max(1, n - 1),
+    uq = [];
+  for (let i = 0; i < n; i++) {
+    const q = P[Math.round(i * st)];
+    uq.push(C.every((c, j) => j === k || rtNear(q, c.r.p) > 40) ? q : null);
   }
-  return P[Math.floor(0.5 * (P.length - 1))];
+  let best = [],
+    cur = [];
+  uq.forEach(q => (q ? cur.push(q) : ((cur.length > best.length && (best = cur)), (cur = []))));
+  if (cur.length > best.length) best = cur;
+  if (!best.length) return null;
+  return [best[Math.floor(best.length / 2)], best[Math.floor(best.length / 4)], best[Math.floor((best.length * 3) / 4)]];
 }
 const planAltSecs = c => planSecs(c.r.p, PLN.pr, c.r.time || null, 0);
+map.on('zoomend', () => PLN && mode === 'plan' && PLN.av && PLN.av.C.length > 1 && planDraw()); // v144 (pkt 494): etykiety wariantów rozkładane od nowa po zmianie przybliżenia
 function planAltDraw() {
   // pozostałe warianty pod trasą: szare (zieleń – zielone), z etykietą „+X min · km”; dotknięcie wybiera
   const av = PLN.av;
@@ -57842,11 +58042,24 @@ function planAltDraw() {
     L.polyline(c.r.p, {pane: 'tmpP', color: c.green ? '#2e7d32' : '#5d636c', weight: 4, opacity: 0.85, interactive: false}).addTo(tmp);
     L.polyline(c.r.p, {pane: 'tmpP', color: '#000', weight: 24, opacity: 0, interactive: true}).on('click', e => (L.DomEvent.stop(e), planAltPick(k))).addTo(tmp);
   });
-  av.C.forEach((c, k) => {
+  const placed = [];
+  [av.sel, ...av.C.map((_, k) => k).filter(k => k !== av.sel)].forEach(k => {
+    const c = av.C[k];
+    if (!c) return;
     const on = k === av.sel,
       dt = Math.round((planAltSecs(c) - s0) / 60),
       tt = on ? c.nm.split(' · ')[0] + ' · ' + feta(planAltSecs(c)) : (dt >= 0 ? '+' : '−') + Math.abs(dt) + ' min · ' + fkm(c.r.len);
-    L.marker(planAltLab(av.C, k), {pane: 'navMeP', icon: L.divIcon({className: 'rplab' + (on ? ' on' : ''), html: '<span>' + esc(tt) + '</span>', iconSize: null})})
+    // v144 (pkt 494): bez nakładania – kolejne miejsca na własnym kawałku wariantu, a gdy brak miejsca, etykieta tylko przy wybranym
+    const cand = planAltLab(av.C, k) || (on ? [c.r.p[Math.floor(c.r.p.length / 2)]] : []),
+      w = tt.length * 7.5 + 20;
+    const q = cand.find(x => {
+      const pt = map.latLngToContainerPoint(x);
+      return !placed.some(o => Math.abs(o.x - pt.x) < (o.w + w) / 2 + 4 && Math.abs(o.y - pt.y) < 30);
+    });
+    if (!q) return;
+    const pt = map.latLngToContainerPoint(q);
+    placed.push({x: pt.x, y: pt.y, w});
+    L.marker(q, {pane: 'navMeP', icon: L.divIcon({className: 'rplab' + (on ? ' on' : ''), html: '<span>' + esc(tt) + '</span>', iconSize: null})})
       .on('click', e => (L.DomEvent.stop(e), planAltPick(k)))
       .addTo(tmp);
   });
@@ -57935,6 +58148,7 @@ function planPanel() {
     c.append(ab);
     if (!w.length || !w[0].me) {
       if (w.length < 2) c.append(BI('gps', _t('Start z mojej pozycji'), () => planMe(true), 'plme'));
+      if (w.length < 2) c.append(BI('loop', _t('Pętla w okolicy'), () => loopDlg(), 'plme plloop')); // v144 (pkt 497): widoczne wejście
     }
     // czym jedziesz
     const pf = h('div', 'plnpf rpveh');
@@ -58007,10 +58221,8 @@ function planPanel() {
     const bb = h('b', null, feta(s.sec) + ' · ' + fkm(s.d));
     inf.append(bb, h('span', null, sub.join(' · ') || (PLN.pr === 'prosto' ? _t('prosto, bez dróg') : _t('po drogach'))));
     if (s.e) {
-      const el = B('↗ ' + fel(s.e.up) + ' ↘ ' + fel(s.e.dn) + ' ' + (PLN.elOpen ? '▴' : '▾'), () => {
-        PLN.elOpen = !PLN.elOpen;
-        planPanel();
-      }, 'plup' + (PLN.elOpen ? ' on' : ''), _t('Profil wysokości'));
+      // v144 (pkt 498): „Profil” z ikoną wykresu (strzałka ↗ na początku rysowała się jak „Udostępnij”) – od razu duży profil
+      const el = B('⛰ ' + _t('Profil') + ' · ↗ ' + fel(s.e.up) + ' ↘ ' + fel(s.e.dn), () => profile(planPath()), 'plup', _t('Profil wysokości'));
       inf.append(el);
     }
     if (cv && cv.r.fw >= 50) inf.append(h('div', 'rpgmsg rpwarn', '⚠ ' + _t('Trasa prowadzi lasem drogami bez oznaczenia szlaku konnego (') + fkm(cv.r.fw) + _t(') – sprawdź, czy wolno tu jechać konno.')));
@@ -58071,20 +58283,18 @@ function planMore(e) {
     ['book', _t('Jak to działa'), () => planHint(true)]
   ]);
 }
-// ---------- v143 (pkt 492): „Pętla w okolicy” – pętla zadanej długości przez ciekawe miejsca ----------
-// Punkty na okręgu (promień z długości, drogi ~1,3 × dłuższe niż prosto), każdy przyciągany do ciekawego miejsca
-// z OpenStreetMap (punkty widokowe, wieże, zamki, ruiny, szczyty, jeziora, rezerwaty…); trasa po drogach wybranym
-// sposobem, korekta promienia aż długość ±10%; 3 propozycje (różne kierunki), wybrana trafia do planera.
+// ---------- v144 (pkt 497): „Pętla w okolicy” – tryb pętli BRoutera ----------
+// BRouter sam układa pętlę (engineMode=4, roundTripDistance, direction) wybranym profilem – szlakami, bez punktów
+// „z kosmosu” między domami; długość ≈ 5,5–7 × R, więc po pierwszym wyniku jedna korekta R. Wynik od razu na karcie
+// trasy (zwykła edycja, Zapisz, Nawiguj); pasek u góry: długość, „Inna propozycja” (↶ wraca do poprzedniej), ✕.
+// Ciekawe miejsca z okolicy (Overpass, zapasowo kafle wektorowe) jako znaczniki – dotknięcie: pętla przez to miejsce.
 const LOOP_ACT = {
-  pieszo: {n: 'Pieszo', ic: 'walk', pr: [['piesze', 'Ścieżki i drogi leśne'], ['utw', 'Bez dróg leśnych i polnych']], L: 8, max: 40},
-  rower: {n: 'Rower', ic: 'bike', pr: [['rower', 'Trekking'], ['mtb', 'Górski – leśne drogi'], ['szosa', 'Szosa – asfalt']], L: 30, max: 150}
+  pieszo: {n: 'Pieszo', pr: [['hiking-mountain', 'Szlaki i ścieżki'], ['shortest', 'Najkrócej']], L: 8, max: 40, plan: 'piesze'},
+  rower: {n: 'Rower', pr: [['trekking', 'Turystyka – szlaki rowerowe'], ['mtb', 'Górski'], ['gravel', 'Szutrowy'], ['fastbike', 'Szosa']], L: 30, max: 150, plan: 'rower'}
 };
+const LOOP_PLAN = {mtb: 'mtb', fastbike: 'szosa'}; // profil BRoutera → sposób jazdy w planerze (gdy później coś zmienisz)
 const LOOP_DIR = [['', 'Dowolny'], ['0', 'Północ'], ['90', 'Wschód'], ['180', 'Południe'], ['270', 'Zachód']];
-function loopOff(c, km, deg) {
-  // punkt odległy o km w kierunku deg (0 = północ)
-  const r = (deg * Math.PI) / 180;
-  return [+(c[0] + (km / 111.32) * Math.cos(r)).toFixed(6), +(c[1] + (km / (111.32 * Math.cos((c[0] * Math.PI) / 180))) * Math.sin(r)).toFixed(6)];
-}
+let LOOP = null;
 function loopScore(t) {
   if (/viewpoint/.test(t.tourism || '') || t['tower:type'] === 'observation') return 6;
   if (/castle|ruins|archaeological_site|manor/.test(t.historic || '')) return 5;
@@ -58093,65 +58303,242 @@ function loopScore(t) {
   if (/monument|memorial/.test(t.historic || '') || t.tourism === 'picnic_site') return 2;
   return 1;
 }
-async function loopPois(c, km) {
-  const r = Math.round(Math.min(40000, km * 1000)),
-    A = '(around:' + r + ',' + c[0].toFixed(5) + ',' + c[1].toFixed(5) + ');';
-  const q =
-    '[out:json][timeout:25];(' +
-    ['node[tourism~"^(viewpoint|attraction|picnic_site)$"]', 'nwr[historic~"^(castle|ruins|archaeological_site|manor|monument|memorial|wayside_shrine)$"]', 'node[natural~"^(peak|spring|cave_entrance)$"]', 'nwr[man_made=tower][tower:type=observation]', 'way[natural=water][name]', 'relation[natural=water][name]', 'nwr[leisure=nature_reserve][name]'].map(s => s + A).join('') +
-    ');out center tags 400;';
+function loopTrim(p) {
+  // v144: „wąsy” – wjazdy tam i z powrotem (do ~1,5 km w obie strony) wycinane z pętli
+  const out = [];
+  for (let i = 0; i < p.length; i++) {
+    out.push(p[i]);
+    let d = 0,
+      cut = -1;
+    for (let j = i + 1; j < p.length && d < 1500; j++) {
+      d += hav(p[j - 1], p[j]);
+      if (j - i >= 2 && d > 40 && hav(p[i], p[j]) < 12) cut = j;
+    }
+    if (cut > 0) i = cut;
+  }
+  return out;
+}
+async function brLoopReq(q) {
+  const r = await brHttp(BR_URL + '?' + q + '&alternativeidx=0&format=geojson', 25000);
+  let j = null;
   try {
-    const j = await ovpJson(q, 30000);
+    j = JSON.parse(r.text);
+  } catch (e) {}
+  const f = j && j.features && j.features[0];
+  if (!f) throw new Error((r.text || 'HTTP ' + r.status).slice(0, 120));
+  const p = loopTrim(f.geometry.coordinates.map(c => [+c[1].toFixed(6), +c[0].toFixed(6)])),
+    len = dist(p),
+    t0 = +f.properties['total-time'] || 0,
+    l0 = +f.properties['track-length'] || len;
+  return {p, len, time: l0 ? (t0 * len) / l0 : t0};
+}
+const brLoop = (S, R, dir, prof) => brLoopReq('lonlats=' + S[1].toFixed(6) + ',' + S[0].toFixed(6) + '&profile=' + prof + '&engineMode=4&roundTripDistance=' + Math.round(R) + '&direction=' + Math.round(((dir % 360) + 360) % 360));
+const brVia = (pts, prof) => brLoopReq('lonlats=' + pts.map(q => q[1].toFixed(6) + ',' + q[0].toFixed(6)).join('|') + '&profile=' + prof);
+async function loopPois(bb) {
+  // ciekawe miejsca w prostokącie pętli: Overpass, zapasowo kafle wektorowe (te same co „park” w Szukaj)
+  const box = '(' + [bb.getSouth(), bb.getWest(), bb.getNorth(), bb.getEast()].map(v => v.toFixed(5)).join(',') + ');';
+  const q = '[out:json][timeout:20];(' + ['node[tourism~"^(viewpoint|attraction)$"]', 'nwr[historic~"^(castle|ruins|archaeological_site|manor|monument|memorial)$"]', 'node[natural~"^(peak|spring|cave_entrance)$"]', 'nwr[man_made=tower][tower:type=observation]', 'way[natural=water][name]', 'nwr[leisure=nature_reserve][name]'].map(s => s + box).join('') + ');out center tags 300;';
+  try {
+    const j = await ovpJson(q, 20000);
     return (j.elements || [])
       .map(e => ({c: e.lat != null ? [e.lat, e.lon] : e.center ? [e.center.lat, e.center.lon] : null, t: e.tags || {}}))
-      .filter(o => o.c)
-      .map(o => ({c: o.c, nm: o.t['name:' + LANG] || o.t.name || '', s: loopScore(o.t) + (o.t.name ? 1 : 0)}));
+      .filter(o => o.c && (o.t.name || /viewpoint/.test(o.t.tourism || '')))
+      .map(o => ({c: o.c.map(x => +x.toFixed(6)), nm: o.t['name:' + LANG] || o.t.name || _t('Punkt widokowy'), s: loopScore(o.t) + (o.t.name ? 1 : 0)}));
   } catch (e) {
-    diag('trasa', 'Pętla: ciekawe miejsca (Overpass) nie przyszły – pętla bez nich', String((e && e.message) || e));
-    return null;
+    diag('trasa', 'Pętla: ciekawe miejsca z Overpass nie przyszły – kafle wektorowe', String((e && e.message) || e));
   }
+  const tpl = await vtTpl();
+  if (!tpl) return null;
+  const n2 = 2 ** VT_Z,
+    tx = lo => Math.floor(((lo + 180) / 360) * n2),
+    ty = la => Math.floor(((1 - Math.log(Math.tan((la * Math.PI) / 180) + 1 / Math.cos((la * Math.PI) / 180)) / Math.PI) / 2) * n2),
+    keys = [];
+  for (let x = tx(bb.getWest()); x <= tx(bb.getEast()); x++) for (let y = ty(bb.getNorth()); y <= ty(bb.getSouth()); y++) keys.push([x, y]);
+  const sc = t => (/viewpoint/.test(t.subclass || '') ? 6 : /castle|ruins|palace/.test(t.subclass || '') ? 5 : /tower|observation/.test(t.subclass || '') ? 5 : t.class === 'mountain_peak' || t.ele ? 4 : /monument|memorial/.test(t.subclass || '') ? 2 : 3);
+  const cat = {m: (l, t) => (l === 'mountain_peak' && t.name) || (l === 'water_name' && t.name) || (l === 'poi' && /viewpoint|castle|ruins|palace|monument|memorial|observation/.test(t.subclass || ''))};
+  const f = await vtScan(cat, keys.slice(0, 160), tpl);
+  return [...f.values()].map(o => ({c: o.parts[0][Math.floor(o.parts[0].length / 2)], nm: o.nm || _t('Punkt widokowy'), s: sc(o.t) + (o.nm ? 1 : 0)}));
 }
-async function loopMake(S, len, pr, dir, pois) {
-  // jedna pętla: S – start, len – km, dir – kierunek środka pętli (stopnie)
-  const n = len < 12 ? 4 : len < 40 ? 5 : 6;
-  let R = len / (2 * Math.PI * 1.3),
-    best = null;
-  for (let it = 0; it < 3; it++) {
-    const C = loopOff(S, R, dir),
-      used = new Set(),
-      w = [];
-    for (let k = 1; k < n; k++) {
-      const P = loopOff(C, R, dir + 180 + (k * 360) / n);
-      let pk = null,
-        sc = -Infinity;
-      (pois || []).forEach((o, i) => {
-        if (used.has(i)) return;
-        const d = hav(P, o.c) / 1000;
-        if (d > R * 0.45) return;
-        const v = o.s - (d / (R * 0.45)) * 3;
-        if (v > sc) (sc = v), (pk = i);
-      });
-      if (pk != null) used.add(pk), w.push({ll: pois[pk].c.map(x => +x.toFixed(6)), nm: pois[pk].nm || '', poi: 1});
-      else w.push({ll: P, sh: 1});
+function loopToPlanner(r, vias) {
+  // pętla na kartę trasy: start, punkty pośrednie (ciekawe miejsca) albo jeden punkt kształtujący, start; odcinki z BRoutera
+  const S = LOOP.S,
+    pts = vias.length ? vias : [{ll: r.p.reduce((a, q) => (hav(S, q) > hav(S, a) ? q : a), r.p[0]), sh: 1}];
+  const idx = [0];
+  let k = 0;
+  pts.forEach(v => {
+    let bi = k,
+      bd = Infinity;
+    for (let i = k; i < r.p.length - 1; i++) {
+      const d = hav(r.p[i], v.ll);
+      if (d < bd) (bd = d), (bi = i);
     }
-    const r = await routeAB([S, ...w.map(q => q.ll), S], {prof: pr});
-    if (!r) return best;
-    const km = r.len / 1000;
-    if (!best || Math.abs(km - len) < Math.abs(best.km - len)) best = {w, r, km};
-    if (Math.abs(km - len) <= len * 0.1) break;
-    R *= Math.max(0.5, Math.min(1.6, len / km));
+    idx.push((k = Math.max(bi, k + 1)));
+  });
+  idx.push(r.p.length - 1);
+  planPush();
+  PLN.pr = LOOP.plan;
+  PLN.w = [{ll: S.slice(), nm: LOOP.nm}, ...pts.map((v, i) => ({ll: r.p[idx[i + 1]].slice(), ...(v.nm ? {nm: v.nm.slice(0, 80)} : {}), ...(v.sh ? {sh: 1} : {})})), {ll: S.slice(), nm: LOOP.nm}];
+  PLN.w[PLN.w.length - 1].ll = PLN.w[0].ll.slice();
+  for (let i = 0; i < PLN.w.length - 1; i++) {
+    const p = r.p.slice(idx[i], idx[i + 1] + 1);
+    p[0] = PLN.w[i].ll.slice();
+    p[p.length - 1] = PLN.w[i + 1].ll.slice();
+    PLN.cache[planKey(i)] = {p, road: p.slice(1, -1), tm: (r.time * dist(p)) / Math.max(1, r.len), ok: 1, trk: 1};
+  }
+  PLN.av = null;
+  PLN.defName = _t('Pętla ') + fkm(r.len);
+  planUi();
+  planRoute();
+  LOOP.cur = r;
+  loopBar();
+}
+function loopBar() {
+  if (!LOOP) return;
+  if (!LOOP.bar) {
+    LOOP.bar = h('div', 'algbar lpbar');
+    document.body.append(LOOP.bar);
+  }
+  const b = LOOP.bar,
+    r = LOOP.cur,
+    d = r ? Math.round(r.len / 1000 - LOOP.L) : 0;
+  b.innerHTML = '';
+  b.append(
+    h('b', null, _t('Pętla ') + (r ? fkm(r.len) : '…') + (r && Math.abs(d) >= Math.max(3, LOOP.L * 0.15) ? ' (' + (d > 0 ? _t('dłuższa o ') : _t('krótsza o ')) + Math.abs(d) + ' km)' : '')),
+    B(_t('Inna propozycja'), () => loopNext(), 'okb'),
+    B('✕', () => loopEnd(), 'algx', _t('Zamknij pasek pętli'))
+  );
+  b.append(h('small', 'lphint', LOOP.poiMsg || ''));
+}
+function loopEnd() {
+  if (!LOOP) return;
+  if (LOOP.bar) LOOP.bar.remove();
+  if (LOOP.g) map.removeLayer(LOOP.g);
+  map.off('zoomend', loopPoiDraw);
+  LOOP = null;
+}
+function loopPoiDraw() {
+  if (!LOOP || !LOOP.pois) return;
+  LOOP.g.clearLayers();
+  const placed = [];
+  LOOP.pois.forEach(o => {
+    const pt = map.latLngToContainerPoint(o.c),
+      w = o.nm.length * 7 + 34,
+      free = o.on || !placed.some(p => Math.abs(p.x - pt.x) < (p.w + w) / 2 && Math.abs(p.y - pt.y) < 26);
+    if (free) placed.push({x: pt.x, y: pt.y, w});
+    L.marker(o.c, {pane: 'navMeP', icon: L.divIcon({className: 'algm-w', html: '<div class="algm lpm' + (o.on ? ' on' : '') + (free ? '' : ' dot') + '"><i>' + ico(o.on ? 'check' : 'star', 14) + '</i>' + (free ? '<span>' + esc(o.nm) + '</span>' : '') + '</div>', iconSize: null, iconAnchor: [12, 12]})})
+      .on('click', e => (L.DomEvent.stop(e), loopPoiTap(o)))
+      .addTo(LOOP.g);
+  });
+}
+async function loopPoiTap(o) {
+  if (!LOOP || LOOP.busy) return;
+  o.on = !o.on;
+  loopPoiDraw();
+  await loopApply();
+}
+async function loopApply() {
+  // pętla przez wybrane miejsca: kształt bazowej pętli (5 punktów wzdłuż niej), wybrane wchodzą w swoje miejsce
+  const me0 = LOOP,
+    sel = LOOP.pois.filter(o => o.on);
+  if (!sel.length) return loopToPlanner(LOOP.base, []);
+  const Ln = alongLine(LOOP.base.p),
+    tot = Ln.cum[Ln.cum.length - 1];
+  let seq = [1, 2, 3, 4, 5].map(k => ({m: (k * tot) / 6, ll: algAt(Ln, (k * tot) / 6), sh: 1}));
+  sel.forEach(o => {
+    const m = alongProj(Ln, o.c).km * 1000;
+    seq = seq.filter(a => !a.sh || Math.abs(a.m - m) > tot / 10);
+    seq.push({m, ll: o.c.slice(), nm: o.nm});
+  });
+  seq.sort((a, b) => a.m - b.m);
+  LOOP.busy = true;
+  progShow(_t('Prowadzę pętlę przez wybrane miejsca…'));
+  let r = null;
+  try {
+    r = await brVia([LOOP.S, ...seq.map(a => a.ll), LOOP.S], LOOP.prof);
+  } catch (e) {
+    diag('trasa', 'Pętla przez miejsca nie wyszła', String((e && e.message) || e));
+  }
+  progHide();
+  if (LOOP !== me0) return;
+  LOOP.busy = false;
+  if (!r) return toastMsg(_t('Nie udało się poprowadzić pętli – spróbuj za chwilę'));
+  loopToPlanner(r, seq.map(a => (a.sh ? {ll: a.ll, sh: 1} : {ll: a.ll, nm: a.nm})));
+}
+async function loopMakeOne(dir) {
+  // jedna pętla: pierwsza próba z R = L / 6, potem korekta, gdy długość poza ±10%
+  let R = (LOOP.L * 1000) / (LOOP.k || 6),
+    best = null;
+  for (let it = 0; it < 2; it++) {
+    const r = await brLoop(LOOP.S, R, dir, LOOP.prof);
+    if (!best || Math.abs(r.len / 1000 - LOOP.L) < Math.abs(best.len / 1000 - LOOP.L)) best = r;
+    const k = r.len / R;
+    if (k > 2) LOOP.k = k; // zapamiętane na następne propozycje (miasto ~5,5, wieś ~7)
+    if (Math.abs(r.len / 1000 - LOOP.L) <= LOOP.L * 0.1) break;
+    R = (LOOP.L * 1000) / k;
   }
   return best;
 }
-async function loopDlg() {
+async function loopNext(first) {
+  if (!LOOP || LOOP.busy) return;
+  const me0 = LOOP;
+  LOOP.busy = true;
+  LOOP.n = first ? 0 : (LOOP.n || 0) + 1;
+  // kierunek: „dowolny” – co kolejna propozycja obrót o „złoty kąt”; wybrany – na zmianę ±25°, ±50°
+  const d = LOOP.dir === '' ? LOOP.d0 + LOOP.n * 137.5 : +LOOP.dir + [0, 25, -25, 50, -50][LOOP.n % 5];
+  progShow(first ? _t('Układam pętlę…') : _t('Układam inną pętlę…'));
+  let r = null;
+  try {
+    r = await loopMakeOne(d);
+  } catch (e) {
+    diag('trasa', 'Pętla BRoutera nie wyszła', String((e && e.message) || e));
+  }
+  progHide();
+  if (LOOP !== me0) return;
+  LOOP.busy = false;
+  if (!r) return tell(_t('Nie udało się ułożyć pętli – serwer tras nie odpowiedział. Spróbuj za chwilę.'));
+  LOOP.base = r;
+  if (LOOP.pois) LOOP.pois.forEach(o => (o.on = false));
+  loopToPlanner(r, []);
+  try {
+    map.fitBounds(L.latLngBounds(r.p), {paddingTopLeft: [30, 80], paddingBottomRight: [30, Math.min(innerHeight * 0.5, 330)]});
+  } catch (e) {}
+  if (LOOP.wantPoi) loopPoiLoad();
+}
+async function loopPoiLoad() {
+  const me0 = LOOP;
+  LOOP.poiMsg = _t('Szukam ciekawych miejsc w okolicy…');
+  loopBar();
+  const bb = L.latLngBounds(LOOP.base.p).pad(0.25);
+  let a = null;
+  try {
+    a = await loopPois(bb);
+  } catch (e) {}
+  if (LOOP !== me0) return;
+  if (!a) LOOP.poiMsg = _t('Nie udało się pobrać ciekawych miejsc – sama pętla.');
+  else {
+    const seen = [];
+    LOOP.pois = a
+      .sort((x, y) => y.s - x.s)
+      .filter(o => !seen.some(s => norm(s.nm) === norm(o.nm) && hav(s.c, o.c) < 500) && seen.push(o))
+      .slice(0, 40);
+    LOOP.poiMsg = LOOP.pois.length ? _t('Dotknij ciekawe miejsce (★) – pętla pójdzie przez nie.') : _t('W okolicy pętli brak ciekawych miejsc w OpenStreetMap.');
+    if (!LOOP.g) LOOP.g = L.layerGroup().addTo(map);
+    map.on('zoomend', loopPoiDraw);
+    loopPoiDraw();
+  }
+  loopBar();
+}
+async function loopDlg(from) {
   if (!PLN) return;
-  const st0 = PLN.w[0] ? PLN.w[0].ll.slice() : myPosNow() || [map.getCenter().lat, map.getCenter().lng],
-    stNm = PLN.w[0] ? planPtName(0) : myPosNow() ? _t('Twoja pozycja') : _t('Środek mapy');
-  let act = RT_PROF[PLN.pr] && RT_PROF[PLN.pr].c === 'bicycle' ? 'rower' : 'pieszo',
-    pr = LOOP_ACT[act].pr.some(x => x[0] === PLN.pr) ? PLN.pr : LOOP_ACT[act].pr[0][0],
+  const S = from ? from.ll : PLN.w[0] ? PLN.w[0].ll.slice() : myPosNow() || [map.getCenter().lat, map.getCenter().lng],
+    stNm = from ? from.nm : PLN.w[0] ? planPtName(0) : myPosNow() ? _t('Twoja pozycja') : _t('Środek mapy');
+  let act = RT_PROF[PLN.pr] && RT_PROF[PLN.pr].c === 'bicycle' ? 'rower' : localStorage.getItem('omm-petla-akt') || 'rower',
+    prof = localStorage.getItem('omm-petla-prof-' + act) || LOOP_ACT[act].pr[0][0],
     len = +localStorage.getItem('omm-petla-' + act) || LOOP_ACT[act].L,
     dir = '',
-    poi = true;
+    poi = localStorage.getItem('omm-petla-poi') !== '0';
+  if (!LOOP_ACT[act]) act = 'rower';
+  if (!LOOP_ACT[act].pr.some(x => x[0] === prof)) prof = LOOP_ACT[act].pr[0][0];
   const body = () => {
     const el = h('div', 'lpbox'),
       draw = () => {
@@ -58169,10 +58556,10 @@ async function loopDlg() {
         };
         seg(_t('Jak'), Object.keys(LOOP_ACT).map(k => [k, LOOP_ACT[k].n]), act, v => {
           act = v;
-          pr = LOOP_ACT[v].pr[0][0];
+          prof = localStorage.getItem('omm-petla-prof-' + v) || LOOP_ACT[v].pr[0][0];
           len = +localStorage.getItem('omm-petla-' + v) || LOOP_ACT[v].L;
         });
-        seg(_t('Rodzaj dróg'), LOOP_ACT[act].pr, pr, v => (pr = v));
+        seg(_t('Rodzaj dróg'), LOOP_ACT[act].pr, prof, v => (prof = v));
         el.append(h('div', 'lplab', _t('Długość: ') + len + ' km'));
         const rg = h('input');
         rg.type = 'range';
@@ -58188,64 +58575,30 @@ async function loopDlg() {
         cb.type = 'checkbox';
         cb.checked = poi;
         cb.onchange = () => (poi = cb.checked);
-        lb.append(cb, h('span', null, _t('Przez ciekawe miejsca (punkty widokowe, zamki, ruiny, szczyty, jeziora…)')));
+        lb.append(cb, h('span', null, _t('Pokaż ciekawe miejsca w okolicy (punkty widokowe, zamki, ruiny, szczyty, jeziora…) – dotknięciem poprowadzisz przez nie pętlę')));
         el.append(lb);
       };
     draw();
     return el;
   };
-  const ok = await dlg({title: _t('Pętla w okolicy'), body, ok: _t('Ułóż pętle')});
+  const ok = await dlg({title: _t('Pętla w okolicy'), body, ok: _t('Ułóż pętlę')});
   if (!ok || !PLN) return;
   useMark('petla');
   try {
     localStorage.setItem('omm-petla-' + act, String(len));
+    localStorage.setItem('omm-petla-akt', act);
+    localStorage.setItem('omm-petla-prof-' + act, prof);
+    localStorage.setItem('omm-petla-poi', poi ? '1' : '0');
   } catch (e) {}
   if (navigator.onLine === false) return tell(_t('Pętla potrzebuje internetu (trasy po drogach).'));
-  const me0 = PLN;
-  toastMsg(_t('Szukam ciekawych miejsc w okolicy…'));
-  const R0 = len / (2 * Math.PI * 1.3),
-    pois = poi ? await loopPois(st0, R0 * 2.4) : [];
-  const d0 = dir === '' ? Math.floor(Math.random() * 360) : +dir,
-    dirs = dir === '' ? [d0, d0 + 120, d0 + 240] : [d0, d0 - 30, d0 + 30],
-    out = [];
-  for (let i = 0; i < dirs.length; i++) {
-    if (PLN !== me0) return;
-    toastMsg(_t('Układam pętle… ') + (i + 1) + '/' + dirs.length);
-    const r = await loopMake(st0, len, pr, ((dirs[i] % 360) + 360) % 360, pois);
-    if (r) out.push(r);
-  }
-  if (PLN !== me0) return;
-  document.querySelectorAll('.toast').forEach(x => x.remove());
-  if (!out.length) return tell(_t('Nie udało się ułożyć pętli – serwer tras nie odpowiedział (') + RT_ERR + ')');
-  // podgląd propozycji na mapie (kolory) i wybór
-  const COL = ['#1a73e8', '#c2410c', '#2e7d32'],
-    gl = L.layerGroup().addTo(map);
-  out.forEach((o, i) => L.polyline(o.r.p, {pane: 'tmpP', color: COL[i], weight: 5, opacity: 0.85, interactive: false}).addTo(gl));
-  map.fitBounds(L.latLngBounds(out.flatMap(o => o.r.p)), {paddingTopLeft: [30, 60], paddingBottomRight: [30, Math.round(innerHeight * 0.45)]});
-  const tm = s => (s >= 3600 ? Math.floor(s / 3600) + ' h ' + String(Math.round((s % 3600) / 60)).padStart(2, '0') + ' min' : Math.round(s / 60) + ' min');
-  const v = await dlg({
-    title: _t('Wybierz pętlę'),
-    btns: [
-      ...out.map((o, i) => {
-        const nm = o.w.filter(q => q.poi && q.nm).map(q => q.nm);
-        return {
-          t: ['●', '●', '●'][i] + ' ' + fkm(o.km * 1000) + ' · ' + tm(planSecs(o.r.p, pr, o.r.time || null, 0)) + (nm.length ? '\n' + _t('przez: ') + nm.slice(0, 3).join(', ') : poi ? '\n' + _t('bez ciekawych miejsc w pobliżu') : ''),
-          v: i + 1,
-          c: 'lpopt lpc' + i
-        };
-      }),
-      {t: _t('Anuluj'), v: null}
-    ]
-  });
-  map.removeLayer(gl);
-  if (!v || PLN !== me0) return;
-  const o = out[v - 1];
-  planPush();
-  PLN.pr = pr;
-  PLN.w = [{ll: st0.slice(), nm: stNm}, ...o.w.map(q => ({ll: q.ll.slice(), ...(q.nm ? {nm: q.nm.slice(0, 80)} : {}), ...(q.sh ? {sh: 1} : {})})), {ll: st0.slice(), nm: stNm}];
-  PLN.defName = _t('Pętla ') + fkm(o.km * 1000);
-  planUi();
-  planRoute();
+  loopEnd();
+  LOOP = {S: S.map(x => +(+x).toFixed(6)), nm: stNm, L: len, prof, plan: LOOP_PLAN[prof] || LOOP_ACT[act].plan, dir, d0: Math.floor(Math.random() * 360), wantPoi: poi, pois: null, g: null};
+  loopNext(true);
+}
+function loopFrom(c, nm) {
+  // „Pętla stąd” z dymka miejsca na mapie
+  if (!PLN) planStart(null);
+  setTimeout(() => loopDlg({ll: c.slice(), nm: nm || _t('Wskazane miejsce')}), 50);
 }
 // v143 (pkt 491): linia ustalanej trasy do szukania wzdłuż niej
 function planAlong() {
