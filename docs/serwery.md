@@ -26,6 +26,7 @@ idzie natywnie (CapacitorHttp) i CSP ich nie widzi – dlatego pełny spis jest 
 | overpass-api.de | zieleń – tylko zapasowo, gdy kafli wektorowych brak (od v119 bez luster kumi.systems i private.coffee) | prostokąt obszaru | natywnie (CapacitorHttp) albo fetch |
 | overpass.private.coffee | ZAPASOWY Overpass – tylko gdy overpass-api.de zawiedzie (od v146, pkt 511 – zgoda Pawła 1.12; overpass-api.de dawał HTTP 502): szukanie wzdłuż trasy, ciekawe miejsca pętli | linia trasy / prostokąt pętli + kategoria | natywnie (CapacitorHttp) albo fetch |
 | valhalla1.openstreetmap.de | trasy (Nawiguj), dociąganie śladów do ścieżek, wysokości poza Polską i zapasowo (v121) | punkty trasy / punkty śladu / punkty profilu | fetch |
+| uldk.gugik.gov.pl | numer i obrys działki ewidencyjnej w okienku miejsca (v148, na żądanie „Pokaż działkę” / „Geoportal”) | współrzędne punktu | natywnie albo fetch |
 | brouter.de | trasy przez zieleń, pętle, od v147 trasy rowerowe (własne profile OMM wgrywane POST /brouter/profile) | punkty trasy, tekst profilu | natywnie albo fetch |
 | routing.openstreetmap.de | trasy zapasowo (OSRM), „wzdłuż dróg” przy rysowaniu | punkty trasy | fetch |
 | nominatim.openstreetmap.org | wyszukiwanie miejsc, nazwy miejsc śladów i pogody | tekst wyszukiwania / punkt | fetch |
