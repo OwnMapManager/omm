@@ -85,8 +85,9 @@ export const testy = {
     sprawdz(r.etaObok, 'wiersz „km · min · przyjazd” nie stoi przy strzałce');
     sprawdz(r.przyciski, 'brak przycisków karty (jasność, zmiana celu, wyciszenie, ✕)');
     sprawdz(!!r.xKolor && !/rgb\(198, 40, 40\)/.test(r.xKolor), `✕ karty nie w stonowanej czerwieni: ${r.xKolor}`);
-    // zrzut samej karty (godzina przyjazdu ze stałego zegara testu)
+    // zrzut samej karty; godzina przyjazdu zależy od tempa maszyny (CI wolniejsze) – na zrzucie zawsze „12:00”
     const box = await page.evaluate(() => {
+      document.querySelector('.navcard .netv').textContent = '12:00';
       const c = document.querySelector('.navcard').getBoundingClientRect(),
         g = document.querySelector('.navcard .ncgl').getBoundingClientRect(),
         t = Math.min(c.top, g.top),
