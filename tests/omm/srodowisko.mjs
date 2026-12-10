@@ -64,6 +64,8 @@ export async function zrzut(page, nazwa, wynikiDir, clip) {
   );
   if (roz.proc > 0.5) {
     if (wynikiDir) fs.writeFileSync(path.join(wynikiDir, nazwa + '-teraz.png'), buf);
+    // mały zrzut (wycinek) także w dzienniku CI – do obejrzenia bez pobierania artefaktów
+    if (buf.length < 60000) console.log('ZRZUT ' + nazwa + ' base64: ' + buf.toString('base64'));
     throw new Blad(`zrzut „${nazwa}” różni się od zatwierdzonego wzorca (${roz.proc.toFixed(2)}% pikseli)`);
   }
   return {proc: roz.proc};
