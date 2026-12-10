@@ -85,9 +85,12 @@ export const testy = {
     sprawdz(r.etaObok, 'wiersz „km · min · przyjazd” nie stoi przy strzałce');
     sprawdz(r.przyciski, 'brak przycisków karty (jasność, zmiana celu, wyciszenie, ✕)');
     sprawdz(!!r.xKolor && !/rgb\(198, 40, 40\)/.test(r.xKolor), `✕ karty nie w stonowanej czerwieni: ${r.xKolor}`);
-    // zrzut samej karty; godzina przyjazdu zależy od tempa maszyny (CI wolniejsze) – na zrzucie zawsze „12:00”
+    // zrzut samej karty – kształt, strzałka, ikony, układ. Napisy (sprawdzone wyżej) na zrzucie przezroczyste: Chrome
+    // w CI składa tekst o ułamek piksela inaczej niż na innych maszynach
     const box = await page.evaluate(() => {
-      document.querySelector('.navcard .netv').textContent = '12:00';
+      const st = document.createElement('style');
+      st.textContent = 'html.sk-krawedzie body .navcard .nbig, html.sk-krawedzie body .navcard .nets, html.sk-krawedzie body .navcard .netv { color: transparent !important; }';
+      document.head.append(st);
       const c = document.querySelector('.navcard').getBoundingClientRect(),
         g = document.querySelector('.navcard .ncgl').getBoundingClientRect(),
         t = Math.min(c.top, g.top),
