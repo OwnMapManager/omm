@@ -29,11 +29,12 @@ export function sprawdz(warunek, opis) {
 
 // Zrzut ekranu porównany z wzorcem w tests/omm/zrzuty/<nazwa>.png (wzorzec powstaje przy --aktualizuj).
 // Różnica ponad 0,5% pikseli = błąd; obraz różnic zapisywany obok w katalogu wyników.
-export async function zrzut(page, nazwa, wynikiDir) {
+// clip (opcjonalnie) – tylko fragment ekranu {x, y, width, height}
+export async function zrzut(page, nazwa, wynikiDir, clip) {
   const wz = path.join(ROOT, 'tests/omm/zrzuty', nazwa + '.png');
-  const buf = await page.screenshot();
+  const buf = await page.screenshot(clip ? {clip} : {});
   if (AKTUALIZUJ || !fs.existsSync(wz)) {
-    if (AKTUALIZUJ) fs.writeFileSync(wz, buf);
+    if (AKTUALIZUJ) fs.mkdirSync(path.dirname(wz), {recursive: true}), fs.writeFileSync(wz, buf);
     return {nowy: !AKTUALIZUJ};
   }
   const roz = await page.evaluate(

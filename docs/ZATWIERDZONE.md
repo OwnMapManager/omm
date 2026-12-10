@@ -16,4 +16,29 @@ Ręcznie (tylko przy zmianach w okolicy): …
 ```
 
 ## Lista
-_(na razie pusta – Paweł zaczyna przegląd etapami)_
+### Nawigacja – etap 1, 10.12.2026 (Paweł: „temat nawigacji na ten moment zakończony – ochroniłbym te mechanizmy przed zmianami”)
+Co (stan v153/v154):
+- **Karta nawigacji u góry w kształcie L** (v152, pkt 537–538): tło `.ncgl` z clip-path i rysowany obrys z jednej ścieżki
+  (`navCardShape`); w górnym pasku miejscowość albo ostrzeżenie (`navLocShow`, klasa `nlw`) i przyciski bez kółek:
+  jasność, zmiana celu / przystanek, wyciszenie, ✕ (stonowana czerwień `--krec`, v153). Duża strzałka manewru w oliwce
+  `#4f6d39` z tuszem (`navMvSvg`, rozmiar 90) 7 px pod przerywaną linią (`navArrAlign`), numer zjazdu w kółku ronda;
+  odległość do manewru POD strzałką; bez tekstu manewru (`.nst` ukryte); obok strzałki wiersz „km · min” po lewej
+  i flaga mety z godziną przyjazdu po prawej.
+- **Liczenie postępu i zjazdu z trasy** (`navPos`): postęp po zagęszczonej trasie; odległość od trasy `NAV.offW` liczona
+  także do odcinka, który już minąłeś (v153, pkt 539); ostrzeżenie „⚠ N m od trasy/śladu” od 40 m – w pasku karty,
+  wpis w Diagnostyce najwyżej co 30 s; samochodem/rowerem po drogach zamiast alarmu przeliczanie trasy; bez powiadomień
+  systemowych o zejściu.
+- **Komunikaty głosowe nawigacji**: zapowiedź manewru („Za 40 metrów. Skręć w lewo.”), zejście ze śladu z kierunkiem
+  powrotu, dojazd; mowa przez OmmSys z przyciszaniem muzyki (v147); wyciszenie w karcie.
+- **Przygaszanie i budzenie ekranu** (`navDim`): przy „przyciemniaj” po 15 s jazdy całkiem czarny ekran, mapa stoi;
+  budzi zbliżanie do manewru, ostrzeżenie, dojazd, dotyk.
+- **Co widać na mapie w nawigacji**: tylko podkład, trasa, Ty i punkty z map (ślady, zdjęcia, nakładki schowane – wracają
+  po zakończeniu) + znaczniki „wzdłuż trasy”; dotknięcie mapy nie otwiera okienek śladów.
+- **Kamera i kompas**: kamera jedzie za Tobą z przybliżeniem zależnym od prędkości, po przesunięciu palcem wraca sama
+  po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
+- **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
+Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, nawigacja
+z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
+i koniec, kamera, kompas).
+Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
+zablokowanym ekranie, przeliczanie trasy po zjeździe samochodem (serwer tras).

@@ -116,7 +116,7 @@ export const IC = {
   sp_trek: '<circle cx="10.5" cy="3.9" r="2"/><path d="M10.4 7.6l-1 6 2.8 3 .5 4.7M9.4 13.6l-2 7.7M10.4 7.6l2.8 3.4 3.6-1.5M7.6 8.4L6 13.2l3 .6M17.4 8.2l1.6 13.3"/>',
   sp_horse: '<path d="M5.6 20.5C3.8 16.8 3.4 12.6 4.6 9.2a7.8 7.8 0 0 1 14.8 0c1.2 3.4.8 7.6-1 11.3h-3.6c1.7-3.3 2.1-6.6 1.4-9.2a4.4 4.4 0 0 0-8.4 0c-.7 2.6-.3 5.9 1.4 9.2z"/>',
   sp_skate: '<path d="M6.5 3h5v6.2l4.6 2c1.8.8 2.9 2.2 2.9 3.8v.5H6.5z"/><path d="M5 17.6h15M11.5 6h-2M11.5 8.6h-2"/><circle cx="7.6" cy="20" r="1.7"/><circle cx="12.4" cy="20" r="1.7"/><circle cx="17.2" cy="20" r="1.7"/>',
-  sport: '<circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5l4-7h5l3 7M10 9.5L8.5 6.5H6.5M15 9.5l-1.8-3H16"/>', // tryb Sport (rower)
+  sport: '<path d="M4 13.5 C3.9 20.2, 10.1 23.6, 15.6 19.8 M16 20.4 C18.8 19.7, 19.4 15.9, 20.6 13.8 M20 13.5 C20 8, 13.3 2.9, 8.4 6.3 M8 6.6 C5.9 7.9, 3.6 10.6, 4.5 14" stroke-width="2" transform="translate(0 0)"/><path d="M9.8 2.9 C11 2.9, 11.8 2.9, 14.1 2.9 M12 2.8 C11.9 3.6, 12 4.2, 12.1 5.5 M18.3 6.9 C18.6 6.5, 18.9 6.1, 19.7 5.4" stroke-width="2" transform="translate(0 0)"/><path d="M11.9 13.5 C12.7 12.6, 13.4 11.9, 15 9.8" stroke-width="2" transform="translate(0 0)"/>', // v154 (pkt 554): Trening – stoper (wybór Pawła 10.12; gotowa kreska – bez ponownego drżenia)
   bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>', // ekran nie gaśnie
   // v95: tryby jasności w prowadzeniu – zapalona (stale jasny, z promieniami, żółta), zgaszona (zwykły tryb telefonu),
   // pół na pół po skosie (przyciemnianie między manewrami)
