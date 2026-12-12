@@ -29,6 +29,11 @@ Co (stan v153/v154):
   wpis w Diagnostyce najwyżej co 30 s; samochodem/rowerem po drogach zamiast alarmu przeliczanie trasy; bez powiadomień
   systemowych o zejściu.
 - **Zmiana za zgodą Pawła 12.12.2026 (v155, pkt 555–556)** – opisana niżej w punktach „Przygaszanie” i „Co widać”.
+- **Objazd i fotoradary (v156, pkt 558–559, zgoda Pawła 12.12)**: przycisk „Objazd” w karcie (`navDetour`) – omija
+  1 / 2 / 4 km trasy przed Tobą (Valhalla `exclude_polygons`, BRouter `nogos`; gdy start leży w wykluczeniu, początek
+  odcinka przesuwa się co ~150 m), czerwona przerywana linia, dotknięcie po 8 s – „Cofnąć objazd?”; autem fotoradary
+  i odcinkowy pomiar z OSM (`navCamFetch`, `navCamTick`) – głos ok. 20 s / min. 400 m przed, napis w pasku karty,
+  średnia na odcinku; wyłącznik `omm-nav-foto`.
 - **Komunikaty głosowe nawigacji**: zapowiedź manewru („Za 40 metrów. Skręć w lewo.”), zejście ze śladu z kierunkiem
   powrotu, dojazd; mowa przez OmmSys z przyciszaniem muzyki (v147); wyciszenie w karcie.
 - **Przygaszanie i budzenie ekranu** (`navDim`): przy „przyciemniaj” po 15 s jazdy całkiem czarny ekran, mapa stoi;
@@ -43,7 +48,7 @@ Co (stan v153/v154):
   po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
 - **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
 Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
-manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
+manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd, fotoradary (dane udawane), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
 i koniec, kamera, kompas).
 Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
 zablokowanym ekranie, przeliczanie trasy po zjeździe samochodem (serwer tras).

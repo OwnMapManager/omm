@@ -207,6 +207,77 @@ export const testy = {
     sprawdz(Object.values(r.po).every(Boolean), `po nagrywaniu nakładki nie wróciły: ${JSON.stringify(r.po)}`);
     sprawdz(r.wpraca && Object.values(r.praca).every(Boolean), `w trybie Praca coś zniknęło: ${JSON.stringify(r.praca)}`);
   },
+  async 'Objazd – jedno dotknięcie omija 1 km, kolejne 2 i 4 km, cofnięcie'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      // długa trasa na wschód; serwer tras udawany – zwraca prostą trasę i zapamiętuje, co miał omijać
+      const P = [];
+      for (let k = 0; k <= 120; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      navStart(P[120], 'Cel', P, {prof: 'auto'});
+      for (let k = 0; k < 4; k++) await window.__step(50.06, 19.93 + k * 0.0007, 90, 8);
+      const calls = [];
+      window.routeAB = async (pts, opt) => (calls.push({av: (opt.avoid || []).map(sg => Math.round(dist(sg))), head: opt.head}), {p: [pts[0], [50.065, 19.95], pts[pts.length - 1]], man: [], len: 9000, time: 600, src: 'test'});
+      const wait = async () => {
+        for (let t = 0; t < 40 && (NAV.detNew || NAV.rr); t++) await new Promise(r => setTimeout(r, 100));
+        await new Promise(r => setTimeout(r, 150));
+      };
+      navDetour();
+      await wait();
+      const a1 = calls.slice(-1)[0],
+        on1 = document.querySelector('.navcard .ndet').classList.contains('on');
+      navDetour();
+      await wait();
+      const a2 = calls.slice(-1)[0];
+      navDetour();
+      await wait();
+      const a3 = calls.slice(-1)[0];
+      NAV.detT = 0; // po 8 s dotknięcie pyta o cofnięcie
+      navDetour();
+      const ask = !!NAV.ask && /Cofnąć objazd/.test(NAV.ask.textContent);
+      NAV.ask.querySelector('button').click();
+      await wait();
+      return {a1, a2, a3, on1, ask, after: (NAV.avoid || []).length, offBtn: !document.querySelector('.navcard .ndet').classList.contains('on'), line: !!NAV.detL};
+    });
+    sprawdz(r.on1 && r.a1 && r.a1.av.length === 1 && Math.abs(r.a1.av[0] - 940) < 60, `1. dotknięcie – ok. 1 km (od 60 m przed Tobą): ${JSON.stringify(r.a1)}`);
+    sprawdz(r.a1.head == null, 'objazd nie może wymuszać kierunku jazdy (musi dać się zawrócić)');
+    sprawdz(r.a2.av.length === 1 && Math.abs(r.a2.av[0] - 1940) < 60, `2. dotknięcie – 2 km: ${JSON.stringify(r.a2)}`);
+    sprawdz(r.a3.av.length === 1 && Math.abs(r.a3.av[0] - 3940) < 60, `3. dotknięcie – 4 km: ${JSON.stringify(r.a3)}`);
+    sprawdz(r.ask && r.after === 0 && r.offBtn && !r.line, `cofnięcie objazdu: ${JSON.stringify(r)}`);
+  },
+  async 'fotoradar i odcinkowy pomiar – głos, napis, średnia (dane udawane)'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 200; k++) P.push([50.06, 19.93 + k * 0.0007]); // ok. 10 km na wschód
+      const at = k => [50.06, 19.93 + k * 0.0007];
+      // Overpass udawany: fotoradar 70 przy ~2 km, odcinkowy 90 od ~5 do ~7 km
+      window.ovpJson = async () => ({
+        elements: [
+          {type: 'node', id: 1, lat: at(40)[0] + 0.0001, lon: at(40)[1], tags: {highway: 'speed_camera', maxspeed: '70'}},
+          {type: 'node', id: 2, lat: at(100)[0], lon: at(100)[1], tags: {highway: 'speed_camera'}},
+          {type: 'node', id: 3, lat: at(140)[0], lon: at(140)[1], tags: {highway: 'speed_camera'}},
+          {type: 'relation', id: 9, tags: {type: 'enforcement', enforcement: 'average_speed', maxspeed: '90'}, members: [{type: 'node', ref: 2, role: 'from'}, {type: 'node', ref: 3, role: 'to'}, {type: 'node', ref: 2, role: 'device'}, {type: 'node', ref: 3, role: 'device'}]}
+        ]
+      });
+      navStart(P[200], 'Cel', P, {prof: 'auto'});
+      await new Promise(r => setTimeout(r, 1700));
+      const n = (NAV.cams || []).map(c => c.k + (c.v || '')).join(',');
+      window.__said.length = 0;
+      let txCam = '',
+        txAvg = '';
+      for (let k = 0; k <= 160; k += 2) {
+        await window.__step(...at(k), 90, 25);
+        if (k > 25 && k < 40 && !txCam) txCam = NAV.camTx || '';
+        if (k > 110 && k < 130 && !txAvg) txAvg = NAV.camTx || '';
+      }
+      return {n, said: window.__said.slice(), txCam, txAvg};
+    });
+    sprawdz(r.n === 'cam70,avg90', `fotoradary na trasie: ${r.n}`);
+    sprawdz(r.said.some(t => /^Fotoradar, ograniczenie 70/.test(t)), `brak głosu przed fotoradarem: ${JSON.stringify(r.said)}`);
+    sprawdz(/^Fotoradar 70 · /.test(r.txCam), `napis w karcie przed fotoradarem: „${r.txCam}”`);
+    sprawdz(r.said.some(t => /Początek odcinkowego/.test(t)) && r.said.some(t => /Koniec odcinkowego pomiaru\. Średnia \d+/.test(t)), `odcinkowy – głos: ${JSON.stringify(r.said)}`);
+    sprawdz(/^Odcinkowy 90 · śr\. \d+ km\/h/.test(r.txAvg), `odcinkowy – średnia w karcie: „${r.txAvg}”`);
+  },
   async 'nawigacja z nagrywaniem – ■ z pauzą i czasem'({page, url}) {
     sprawdz(await start(page, url, {rec: true}), 'nawigacja się nie włączyła');
     await czekaj(1500);

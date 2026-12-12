@@ -218,6 +218,7 @@ export const NOWE = {
   photo: P(CAM),
   pin: P(PIN),
   ruler: P(RULER2),
+  detour: '<path d="M12 20.9 C12 20.3, 12 19.3, 11.9 17.5 M12 17.5 C7 18.2, 5.7 15.2, 5.7 12.3 M5.5 12 C5.1 8.7, 7.9 6.7, 11.7 7 M12 6.4 C11.9 5.4, 12.1 4.2, 12.1 3.1 M9.5 5.6 C10.2 4.9, 11.1 4, 11.9 3 M12.1 2.9 C12.5 3.7, 13.3 4.3, 14.6 5.7" stroke-width="2" transform="translate(0 0)"/><path d="M13.3 11.8 C15 12.1, 16.6 12, 20.4 11.8" stroke-width="2" transform="translate(0 0)"/>', // v156 (pkt 559): Objazd – zablokowana droga i obejście
   fundo: P('M9 13L4 8.5 9 4M4 8.5h10a5.5 5.5 0 0 1 0 11h-3'),
   chevl: P('M15 5l-7 7 7 7'),
   chevu: P('M6 15l6-6 6 6'),
