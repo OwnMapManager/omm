@@ -128,6 +128,85 @@ export const testy = {
     });
     sprawdz(r.dim, 'ekran nawigacji nie przygasł na prostej po 15 s');
   },
+  async 'budzenie przed manewrem – rowerem krótko, do wyboru w „Rozjaśniaj ekran”'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(() => {
+      NAV.spd = 5.5; // ok. 20 km/h rowerem
+      const o = {};
+      for (const m of ['auto', 'krotko', 'normalnie', 'wczesnie', '0']) {
+        localStorage.setItem('omm-trn-wake-man', m);
+        o[m] = Math.round(navLeadM());
+      }
+      localStorage.removeItem('omm-trn-wake-man');
+      return o;
+    });
+    sprawdz(r.auto === 44 && r.krotko === 44, `rowerem „Samo”/„Krótko” powinno być ok. 8 s (44 m): ${JSON.stringify(r)}`);
+    sprawdz(r.normalnie === 83 && r.wczesnie === 110 && r['0'] < 0, `pozostałe ustawienia: ${JSON.stringify(r)}`);
+  },
+  async 'budzenie na postoju i co dystans'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 80; k++) P.push([50.06 + k * 0.0005, 19.93]);
+      navStart(P[80], 'Cel', P, {prof: 'foot'});
+      NAV.bri = 'przyciemniaj';
+      let lat = 50.06;
+      for (let k = 0; k < 20; k++) await window.__step((lat += 0.00002), 19.93, 0, 2.2), navDim();
+      const przed = !!navDim.on;
+      for (let k = 0; k < 6; k++) await window.__step(lat, 19.93, 0, 0), navDim();
+      const postoj = !navDim.on;
+      // ruszasz – po 5 s znów przygasa, a po 1 km sam się rozjaśnia
+      for (let k = 0; k < 25; k++) await window.__step((lat += 0.00002), 19.93, 0, 2.2), navDim();
+      const znowu = !!navDim.on;
+      localStorage.setItem('omm-trn-wake-km', '1');
+      let kmWake = false;
+      for (let k = 0; k < 60 && !kmWake; k++) {
+        await window.__step((lat += 0.00025), 19.93, 0, 2.2);
+        navDim();
+        kmWake = NAV.wkKm >= 1 && !navDim.on;
+      }
+      localStorage.removeItem('omm-trn-wake-km');
+      return {przed, postoj, znowu, kmWake};
+    });
+    sprawdz(r.przed, 'ekran nie przygasł w jeździe');
+    sprawdz(r.postoj, 'postój nie rozjaśnił ekranu');
+    sprawdz(r.znowu, 'po ruszeniu ekran nie przygasł ponownie');
+    sprawdz(r.kmWake, 'kolejny kilometr nie rozjaśnił ekranu');
+  },
+  async 'nakładki: tylko „Zanocuj w lesie” i ochrona przyrody, w Pracy wszystko'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      navStop(true);
+      await new Promise(r => setTimeout(r, 100));
+      const inne = Object.keys(OV).find(k => k !== 'zwl' && !/^g_/.test(k) && OV[k].l),
+        gk = Object.keys(OV).find(k => /^g_/.test(k) && OV[k].l),
+        ks = [inne, 'zwl', gk].filter(Boolean);
+      ks.forEach(k => OV[k].l.addTo(map));
+      const na = () => Object.fromEntries(ks.map(k => [k, map.hasLayer(OV[k].l)]));
+      const o = {inne, gk};
+      await recStart();
+      await new Promise(r => setTimeout(r, 300));
+      o.rec = na();
+      recClear();
+      await new Promise(r => setTimeout(r, 300));
+      o.po = na();
+      DB.mode = 'work';
+      viewApply();
+      await new Promise(r => setTimeout(r, 100));
+      const P = [];
+      for (let k = 0; k <= 20; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      navStart(P[20], 'Cel', P, {prof: 'foot'});
+      await new Promise(r => setTimeout(r, 300));
+      o.praca = na();
+      o.wpraca = document.body.classList.contains('wpraca');
+      return o;
+    });
+    sprawdz(r.inne && r.rec, `brak nakładek do sprawdzenia: ${JSON.stringify(r)}`);
+    sprawdz(r.rec[r.inne] === false, `w nagrywaniu nakładka ${r.inne} została: ${JSON.stringify(r.rec)}`);
+    sprawdz(r.rec.zwl === true && (!r.gk || r.rec[r.gk] === true), `„Zanocuj w lesie” / GDOŚ zniknęły: ${JSON.stringify(r.rec)}`);
+    sprawdz(Object.values(r.po).every(Boolean), `po nagrywaniu nakładki nie wróciły: ${JSON.stringify(r.po)}`);
+    sprawdz(r.wpraca && Object.values(r.praca).every(Boolean), `w trybie Praca coś zniknęło: ${JSON.stringify(r.praca)}`);
+  },
   async 'nawigacja z nagrywaniem – ■ z pauzą i czasem'({page, url}) {
     sprawdz(await start(page, url, {rec: true}), 'nawigacja się nie włączyła');
     await czekaj(1500);

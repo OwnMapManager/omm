@@ -28,17 +28,22 @@ Co (stan v153/v154):
   także do odcinka, który już minąłeś (v153, pkt 539); ostrzeżenie „⚠ N m od trasy/śladu” od 40 m – w pasku karty,
   wpis w Diagnostyce najwyżej co 30 s; samochodem/rowerem po drogach zamiast alarmu przeliczanie trasy; bez powiadomień
   systemowych o zejściu.
+- **Zmiana za zgodą Pawła 12.12.2026 (v155, pkt 555–556)** – opisana niżej w punktach „Przygaszanie” i „Co widać”.
 - **Komunikaty głosowe nawigacji**: zapowiedź manewru („Za 40 metrów. Skręć w lewo.”), zejście ze śladu z kierunkiem
   powrotu, dojazd; mowa przez OmmSys z przyciszaniem muzyki (v147); wyciszenie w karcie.
 - **Przygaszanie i budzenie ekranu** (`navDim`): przy „przyciemniaj” po 15 s jazdy całkiem czarny ekran, mapa stoi;
-  budzi zbliżanie do manewru, ostrzeżenie, dojazd, dotyk.
+  budzi ostrzeżenie, dojazd, dotyk i – wg okna „Rozjaśniaj ekran” (wspólne z treningiem, przytrzymanie żarówki
+  w karcie, `trnWakeDlg`) – manewr (`navLeadM`: samo = autem wcześnie 30 s / min. 300 m, rowerem i pieszo krótko
+  8 s / min. 30 m; krótko, ok. 15 s, wcześnie, nie), postój (cały + 5 s), co dystans, na jak długo (v155).
 - **Co widać na mapie w nawigacji**: tylko podkład, trasa, Ty i punkty z map (ślady, zdjęcia, nakładki schowane – wracają
-  po zakończeniu) + znaczniki „wzdłuż trasy”; dotknięcie mapy nie otwiera okienek śladów.
+  po zakończeniu) + znaczniki „wzdłuż trasy”; dotknięcie mapy nie otwiera okienek śladów. Od v155: z nakładek zostają
+  „Zanocuj w lesie” i ochrona przyrody GDOŚ (z podpisami); nakładki tak samo w nagrywaniu i treningu (`mapCleanUpd`);
+  w trybie Praca nic nie znika (klasa `wpraca`).
 - **Kamera i kompas**: kamera jedzie za Tobą z przybliżeniem zależnym od prędkości, po przesunięciu palcem wraca sama
   po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
 - **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
-Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, nawigacja
-z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
+Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
+manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
 i koniec, kamera, kompas).
 Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
 zablokowanym ekranie, przeliczanie trasy po zjeździe samochodem (serwer tras).
