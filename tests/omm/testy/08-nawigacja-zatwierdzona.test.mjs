@@ -150,7 +150,18 @@ export const testy = {
       for (let k = 0; k <= 80; k++) P.push([50.06 + k * 0.0005, 19.93]);
       navStart(P[80], 'Cel', P, {prof: 'foot'});
       NAV.bri = 'przyciemniaj';
+      // v157 (pkt 561): bez wyboru w oknie – w nawigacji ani postój, ani kilometr nie budzą
       let lat = 50.06;
+      for (let k = 0; k < 20; k++) await window.__step((lat += 0.00002), 19.93, 0, 2.2), navDim();
+      for (let k = 0; k < 6; k++) await window.__step(lat, 19.93, 0, 0), navDim();
+      const bezWyboruPostoj = !!navDim.on;
+      let bezWyboruKm = true;
+      for (let k = 0; k < 50; k++) {
+        await window.__step((lat += 0.00025), 19.93, 0, 2.2);
+        navDim();
+        if (!navDim.on) bezWyboruKm = false;
+      }
+      localStorage.setItem('omm-trn-wake-stop', '1');
       for (let k = 0; k < 20; k++) await window.__step((lat += 0.00002), 19.93, 0, 2.2), navDim();
       const przed = !!navDim.on;
       for (let k = 0; k < 6; k++) await window.__step(lat, 19.93, 0, 0), navDim();
@@ -166,8 +177,10 @@ export const testy = {
         kmWake = NAV.wkKm >= 1 && !navDim.on;
       }
       localStorage.removeItem('omm-trn-wake-km');
-      return {przed, postoj, znowu, kmWake};
+      localStorage.removeItem('omm-trn-wake-stop');
+      return {przed, postoj, znowu, kmWake, bezWyboruPostoj, bezWyboruKm};
     });
+    sprawdz(r.bezWyboruPostoj && r.bezWyboruKm, `bez wyboru w oknie nawigacja nie powinna budzić na postoju ani co km: ${JSON.stringify(r)}`);
     sprawdz(r.przed, 'ekran nie przygasł w jeździe');
     sprawdz(r.postoj, 'postój nie rozjaśnił ekranu');
     sprawdz(r.znowu, 'po ruszeniu ekran nie przygasł ponownie');

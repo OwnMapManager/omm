@@ -39,7 +39,8 @@ Co (stan v153/v154):
 - **Przygaszanie i budzenie ekranu** (`navDim`): przy „przyciemniaj” po 15 s jazdy całkiem czarny ekran, mapa stoi;
   budzi ostrzeżenie, dojazd, dotyk i – wg okna „Rozjaśniaj ekran” (wspólne z treningiem, przytrzymanie żarówki
   w karcie, `trnWakeDlg`) – manewr (`navLeadM`: samo = autem wcześnie 30 s / min. 300 m, rowerem i pieszo krótko
-  8 s / min. 30 m; krótko, ok. 15 s, wcześnie, nie), postój (cały + 5 s), co dystans, na jak długo (v155).
+  8 s / min. 30 m; krótko, ok. 15 s, wcześnie, nie), postój (cały + 5 s), co dystans, na jak długo (v155);
+  w nawigacji postój i co dystans tylko po wyborze w oknie (v157, pkt 561).
 - **Co widać na mapie w nawigacji**: tylko podkład, trasa, Ty i punkty z map (ślady, zdjęcia, nakładki schowane – wracają
   po zakończeniu) + znaczniki „wzdłuż trasy”; dotknięcie mapy nie otwiera okienek śladów. Od v155: z nakładek zostają
   „Zanocuj w lesie” i ochrona przyrody GDOŚ (z podpisami); nakładki tak samo w nagrywaniu i treningu (`mapCleanUpd`);
