@@ -257,6 +257,72 @@ export const testy = {
     sprawdz(r.a3.av.length === 1 && Math.abs(r.a3.av[0] - 3940) < 60, `3. dotknięcie – 4 km: ${JSON.stringify(r.a3)}`);
     sprawdz(r.ask && r.after === 0 && r.offBtn && !r.line, `cofnięcie objazdu: ${JSON.stringify(r)}`);
   },
+  // v158 (pkt 566): serwer oddał trasę i tak przez omijany odcinek (np. zapas bez wykluczeń) – ponowienia z przycinaniem
+  // od początku i od końca, potem „Nie znalazłem objazdu”, czerwona linia znika, trasa zostaje dawna
+  async 'Objazd – trasa przez omijany odcinek to brak objazdu, nie sukces'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 120; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      navStart(P[120], 'Cel', P, {prof: 'auto'});
+      for (let k = 0; k < 4; k++) await window.__step(50.06, 19.93 + k * 0.0007, 90, 8);
+      let n = 0;
+      window.routeAB = async (pts, opt) => (n++, {p: P.slice(3), man: [], len: 9000, time: 600, src: 'test'});
+      window.__said.length = 0;
+      const p0 = NAV.path.length;
+      navDetour();
+      for (let t = 0; t < 60 && (NAV.detNew || NAV.rr || (NAV.avoid || []).length); t++) await new Promise(r => setTimeout(r, 100));
+      return {n, said: window.__said.join(' | '), av: (NAV.avoid || []).length, line: !!NAV.detL, same: NAV.path.length === p0};
+    });
+    sprawdz(r.n >= 3, `ponowienia z przyciętym odcinkiem: ${JSON.stringify(r)}`);
+    sprawdz(/Nie znalazłem objazdu/.test(r.said) && r.av === 0 && !r.line && r.same, `brak objazdu – komunikat, bez czerwonej linii, dawna trasa: ${JSON.stringify(r)}`);
+  },
+  // v158 (pkt 563): krótkie komunikaty – rondo z numerem drogi i kierunkiem, skręt numerem albo nazwą; „Pełne” jak dawniej
+  async 'krótkie komunikaty głosowe – rondo, skręt, pełne na życzenie'({page, url}) {
+    await page.goto(url);
+    await czekaj(2000);
+    const r = await page.evaluate(() => {
+      const mk = () => [
+        {typ: 26, rx: 2, pre: 'Wjedź na: Rondo X i skorzystaj z drugiego zjazdu w stronę Aleksandrowska, 475.', nm: ['Rondo X'], tw: [], br: []},
+        {typ: 27, rx: 0, pre: 'Zjedź z ronda na: Aleksandrowska, 475.', nm: ['Aleksandrowska', '475'], tw: ['Wrocław', 'A1'], br: []},
+        {typ: 10, rx: 0, pre: 'Skręć w prawo w Aleja Włókniarzy, 488.', nm: ['Aleja Włókniarzy', '488'], tw: [], br: []},
+        {typ: 15, rx: 0, pre: 'Skręć w lewo w Piotrkowska.', nm: ['Piotrkowska'], tw: [], br: []}
+      ];
+      const a = mk();
+      localStorage.removeItem('omm-nav-glos');
+      navShortMan(a);
+      const b = mk();
+      localStorage.setItem('omm-nav-glos', 'pelne');
+      navShortMan(b);
+      localStorage.removeItem('omm-nav-glos');
+      return {k: a.map(m => navZa('300 metrów', m)), p: navZa('300 metrów', b[0])};
+    });
+    sprawdz(r.k[0] === 'Za 300 metrów na rondzie drugi zjazd, droga 475, kierunek Wrocław.', `rondo: ${r.k[0]}`);
+    sprawdz(r.k[2] === 'Za 300 metrów skręć w prawo w drogę 488.', `skręt w drogę z numerem: ${r.k[2]}`);
+    sprawdz(r.k[3] === 'Za 300 metrów skręć w lewo w Piotrkowską.', `skręt w ulicę bez numeru: ${r.k[3]}`);
+    sprawdz(/^Za 300 metrów\. Wjedź na: Rondo X/.test(r.p), `pełne komunikaty bez zmian: ${r.p}`);
+  },
+  // v158 (pkt 565): rozmowa telefoniczna – głos milknie, po rozmowie powtórzenie manewru
+  async 'rozmowa telefoniczna – cisza i powtórzenie po rozmowie'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      let mode = 2;
+      const spoken = [];
+      // tryb dźwięku Androida udawany (2 – rozmowa, 0 – zwykły); inCall czyta go z OmmSys.audioState
+      window.inCall = async () => mode !== 0;
+      window.ttsP = () => ({speak: async o => spoken.push(o.text), stop: () => {}});
+      NAV.nx = {i: 30, typ: 10, pre: 'Skręć w prawo.', sh: 1};
+      NAV.dm = 400;
+      say('Za 500 metrów skręć w prawo.', true);
+      await new Promise(r => setTimeout(r, 400));
+      const during = spoken.length;
+      mode = 0;
+      await new Promise(r => setTimeout(r, 3600));
+      return {during, after: spoken.slice()};
+    });
+    sprawdz(r.during === 0, `w trakcie rozmowy bez głosu: ${JSON.stringify(r)}`);
+    sprawdz(r.after.length === 1 && /skręć w prawo/.test(r.after[0]), `po rozmowie jedno powtórzenie: ${JSON.stringify(r)}`);
+  },
   async 'fotoradar i odcinkowy pomiar – głos, napis, średnia (dane udawane)'({page, url}) {
     sprawdz(await start(page, url), 'nawigacja się nie włączyła');
     const r = await page.evaluate(async () => {

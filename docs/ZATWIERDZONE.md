@@ -22,6 +22,9 @@ Co (stan v153/v154):
   (`navCardShape`); w górnym pasku miejscowość albo ostrzeżenie (`navLocShow`, klasa `nlw`) i przyciski bez kółek:
   jasność, zmiana celu / przystanek, wyciszenie, ✕ (stonowana czerwień `--krec`, v153). Duża strzałka manewru w oliwce
   `#4f6d39` z tuszem (`navMvSvg`, rozmiar 90) 7 px pod przerywaną linią (`navArrAlign`), numer zjazdu w kółku ronda;
+  v158 (pkt 567): rondo jako pierścień z góry – wjazd od dołu, przejechany łuk grubo, grot zjazdu pod kątem z kształtu
+  trasy (`navRbAng`), numer w środku; przyciski paska 46×42 z ikoną 25 px; odległość zawsze 6 px pod rysunkiem
+  strzałki, długie wartości (ponad 6 znaków) mniejszą czcionką (`nlong`);
   odległość do manewru POD strzałką; bez tekstu manewru (`.nst` ukryte); obok strzałki wiersz „km · min” po lewej
   i flaga mety z godziną przyjazdu po prawej.
 - **Liczenie postępu i zjazdu z trasy** (`navPos`): postęp po zagęszczonej trasie; odległość od trasy `NAV.offW` liczona
@@ -33,9 +36,18 @@ Co (stan v153/v154):
   1 / 2 / 4 km trasy przed Tobą (Valhalla `exclude_polygons`, BRouter `nogos`; gdy start leży w wykluczeniu, początek
   odcinka przesuwa się co ~150 m), czerwona przerywana linia, dotknięcie po 8 s – „Cofnąć objazd?”; autem fotoradary
   i odcinkowy pomiar z OSM (`navCamFetch`, `navCamTick`) – głos ok. 20 s / min. 400 m przed, napis w pasku karty,
-  średnia na odcinku; wyłącznik `omm-nav-foto`.
-- **Komunikaty głosowe nawigacji**: zapowiedź manewru („Za 40 metrów. Skręć w lewo.”), zejście ze śladu z kierunkiem
-  powrotu, dojazd; mowa przez OmmSys z przyciszaniem muzyki (v147); wyciszenie w karcie.
+  średnia na odcinku; wyłącznik `omm-nav-foto`. v158 (pkt 566): przy objeździe bez zapasowego serwera OSRM (nie zna
+  wykluczeń); trasa, która i tak idzie omijanym odcinkiem (ponad połowa jego punktów ≤ 15 m), to porażka – do 4 ponowień,
+  na przemian przycinane ~150 m od początku i od końca; potem „Nie znalazłem objazdu”, czerwona linia znika; przy
+  sukcesie „Objazd wyznaczony, N minut dłużej”.
+- **Komunikaty głosowe nawigacji**: zapowiedź manewru, zejście ze śladu z kierunkiem powrotu, dojazd; mowa przez OmmSys
+  z przyciszaniem muzyki (v147); wyciszenie w karcie. v158 (pkt 563, zgoda Pawła 14.12): „Komunikaty głosowe: Krótkie”
+  (domyślne, `navShortMan`, `navZa`) – rondo „Za 300 metrów na rondzie drugi zjazd, droga 475, kierunek Wrocław”
+  (numer drogi i kierunek z manewru zjazdu typ 27 / drogowskazu, tylko gdy są; bez nazw rond), skręt: droga z numerem –
+  sam numer („w drogę 488”), bez numeru – nazwa ulicy („w Piotrkowską”); „Pełne” (`omm-nav-glos=pelne`) – teksty
+  Valhalli jak dawniej. v158 (pkt 565): w trakcie rozmowy (tryb dźwięku 1–3: dzwonek, rozmowa, komunikator) głos
+  nawigacji i treningu milknie (`inCall`), po rozmowie jedno powtórzenie najbliższego manewru (≤ 1,5 km); wyłącznik
+  „Mów też podczas rozmów” (`omm-nav-rozmowa`).
 - **Przygaszanie i budzenie ekranu** (`navDim`): przy „przyciemniaj” po 15 s jazdy całkiem czarny ekran, mapa stoi;
   budzi ostrzeżenie, dojazd, dotyk i – wg okna „Rozjaśniaj ekran” (wspólne z treningiem, przytrzymanie żarówki
   w karcie, `trnWakeDlg`) – manewr (`navLeadM`: samo = autem wcześnie 30 s / min. 300 m, rowerem i pieszo krótko
@@ -49,7 +61,7 @@ Co (stan v153/v154):
   po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
 - **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
 Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
-manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd, fotoradary (dane udawane), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
+manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd (też trasa przez omijany odcinek), krótkie komunikaty, cisza w rozmowie, fotoradary (dane udawane), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
 i koniec, kamera, kompas).
 Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
 zablokowanym ekranie, przeliczanie trasy po zjeździe samochodem (serwer tras).
