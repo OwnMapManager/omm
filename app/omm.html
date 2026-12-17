@@ -51395,20 +51395,20 @@ const NAV_MV_V = {w: 4.4, L: 8, W: 12.5, head: 'fill'}, // v142 (pkt 483): grubs
     mv_rb: {ring: 1, sh: [[12, 22.5], [12, 16]], ex: [[15.4, 7.8], [17, 6.2]], tip: [20.5, 2.7], a: -45},
     dir: {sh: [[12, 22], [12, 8]], tip: [12, 2.5], a: -90, wide: 1}
   };
-function navMvSvg(k, size, ang) {
+function navMvSvg(k, size, ang, rx) {
   const V = NAV_MV_V,
     C = NAV_MV_C,
     g = NAV_MV_G[k],
     P = a => a.map(p => p.map(v => +v.toFixed(2)).join(' ')).join(' L'),
     parts = [];
   if (k === 'mv_rb') {
-    // v158 (pkt 567): rondo jak z góry – pierścień, wjazd od dołu, przejechany łuk (ruch przeciwnie do zegara) grubo,
+    // v158 (pkt 567): rondo jak z góry – wjazd od dołu, przejechany łuk (ruch przeciwnie do zegara),
     // zjazd grotem pod prawdziwym kątem (ang – skręt względem wjazdu, w prawo dodatni; brak – „w prawo do góry”)
     const cx = 12,
       cy = 11.6,
       R = 6.6,
       // zawracanie (ok. ±180°) – zjazd na lewo od wjazdu, żeby grot nie wchodził na trzonek
-      de = ang == null || !isFinite(ang) ? 45 : Math.max(-150, Math.min(150, ang > 150 ? ang - 360 : ang)),
+      de = ang == null || !isFinite(ang) ? 45 : Math.max(-135, Math.min(150, ang > 150 ? ang - 360 : ang)),
       ea = ((-90 + de) * Math.PI) / 180,
       pt = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r],
       a0 = Math.PI / 2,
@@ -51425,9 +51425,16 @@ function navMvSvg(k, size, ang) {
       by = ty - sn * L,
       px = (-sn * W) / 2,
       py = (c * W) / 2;
-    parts.push({d: 'M' + (cx + R) + ' ' + cy + 'A' + R + ' ' + R + ' 0 1 1 ' + (cx - R) + ' ' + cy + 'A' + R + ' ' + R + ' 0 1 1 ' + (cx + R) + ' ' + cy, w: 1.5});
-    parts.push({d: 'M' + P([[cx, 22.8], ...arc, [bx, by]]), w: 3.4});
-    parts.push({d: 'M' + P([[bx + px, by + py], [tx, ty], [bx - px, by - py]]) + 'Z', f: 1});
+    // v158 (pkt 567, wybór Pawła – wariant D): bez pierścienia – tylko droga, którą pojedziesz po rondzie, i krótkie
+    // kreski zjazdów, które miniesz (rx − 1)
+    parts.push({d: 'M' + P([[cx, 22.8], ...arc, [bx, by]]), w: 3.4}, {d: 'M' + P([[bx + px, by + py], [tx, ty], [bx - px, by - py]]) + 'Z', f: 1});
+    const nn = Math.max(0, (rx | 0) - 1);
+    for (let q = 1; q <= nn; q++) {
+      const aq = a0 - (sweep * q) / (nn + 1),
+        [x1, y1] = pt(aq, R),
+        [x2, y2] = pt(aq, R + 3);
+      parts.push({d: 'M' + P([[x1, y1], [x2, y2]]), w: 1.6});
+    }
   } else if (k === 'mv_end' || !g) {
     parts.push({d: 'M6 22V3', w: V.w}, {d: 'M6 3.5H19L15.5 8.5L19 13.5H6Z', f: 1});
   } else if (g.wide) {
@@ -51512,7 +51519,7 @@ function navManDraw() {
     mk = k + nx.rx + (ra == null ? '' : Math.round(ra / 10));
   if (NAV.mvk !== mk) {
     NAV.mvk = mk;
-    NAV.mvi.innerHTML = navMvSvg(k, 90, ra) + (k === 'mv_rb' && nx.rx ? '<b>' + nx.rx + '</b>' : '');
+    NAV.mvi.innerHTML = navMvSvg(k, 90, ra, nx.rx) + (k === 'mv_rb' && nx.rx ? '<b>' + nx.rx + '</b>' : '');
     requestAnimationFrame(navArrAlign);
   }
   NAV.big.textContent = fkm(NAV.dm >= 1000 ? NAV.dm : Math.round(NAV.dm / 10) * 10);

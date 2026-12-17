@@ -22,8 +22,8 @@ Co (stan v153/v154):
   (`navCardShape`); w górnym pasku miejscowość albo ostrzeżenie (`navLocShow`, klasa `nlw`) i przyciski bez kółek:
   jasność, zmiana celu / przystanek, wyciszenie, ✕ (stonowana czerwień `--krec`, v153). Duża strzałka manewru w oliwce
   `#4f6d39` z tuszem (`navMvSvg`, rozmiar 90) 7 px pod przerywaną linią (`navArrAlign`), numer zjazdu w kółku ronda;
-  v158 (pkt 567): rondo jako pierścień z góry – wjazd od dołu, przejechany łuk grubo, grot zjazdu pod kątem z kształtu
-  trasy (`navRbAng`), numer w środku; przyciski paska 46×42 z ikoną 25 px; odległość zawsze 6 px pod rysunkiem
+  v158 (pkt 567, wariant D wybrany przez Pawła 17.12): rondo z góry bez pierścienia – wjazd od dołu, droga po rondzie
+  (przeciwnie do zegara), grot zjazdu pod kątem z kształtu trasy (`navRbAng`), krótkie kreski mijanych zjazdów, numer w środku; przyciski paska 46×42 z ikoną 25 px; odległość zawsze 6 px pod rysunkiem
   strzałki, długie wartości (ponad 6 znaków) mniejszą czcionką (`nlong`);
   odległość do manewru POD strzałką; bez tekstu manewru (`.nst` ukryte); obok strzałki wiersz „km · min” po lewej
   i flaga mety z godziną przyjazdu po prawej.
