@@ -1,7 +1,7 @@
 // v159 (pkt 569): baza fotoradarów Polski z OpenStreetMap dla OMM – uruchamiane co tydzień przez GitHub Actions
 // (.github/workflows/fotoradary.yml), wynik na gałęzi „dane” jako fotoradary-pl.json (aplikacja pobiera go z
 // raw.githubusercontent.com). Układ jak camFromOsm w app/omm.html:
-//   {v: 1, t: 'RRRR-MM-DD', src: '© OpenStreetMap contributors (ODbL)', cam: [[lat, lon, limit]], avg: [[lat, lon, lat, lon, limit]]}
+//   {v: 1, t: 'RRRR-MM-DD', src: '© OpenStreetMap contributors (ODbL)', cam: [[lat, lon, limit]], avg: [[lat, lon, lat, lon, limit]], red: [[lat, lon]]}
 // limit 0 = brak w danych. Użycie: node scripts/fotoradary.mjs wynik.json
 import fs from 'node:fs';
 
@@ -9,7 +9,7 @@ const SERWERY = ['https://overpass-api.de/api/interpreter', 'https://overpass.pr
 const Q =
   '[out:json][timeout:300];area["ISO3166-1"="PL"][admin_level=2]->.pl;' +
   '(node["highway"="speed_camera"](area.pl);)->.c;' +
-  '(rel["type"="enforcement"]["enforcement"~"^(maxspeed|average_speed)$"](area.pl);rel(bn.c)["type"="enforcement"];)->.r;' +
+  '(rel["type"="enforcement"]["enforcement"~"^(maxspeed|average_speed|traffic_signals)$"](area.pl);rel(bn.c)["type"="enforcement"];)->.r;' +
   '(.c;.r;node(r.r););out body;';
 
 async function pobierz() {
@@ -40,6 +40,7 @@ const sp = t => {
 const r5 = v => Math.round(v * 1e5) / 1e5;
 const cam = [],
   avg = [],
+  red = [],
   seen = new Set();
 for (const r of el.filter(e => e.type === 'relation')) {
   const t = r.tags || {},
@@ -50,6 +51,11 @@ for (const r of el.filter(e => e.type === 'relation')) {
       to = nd('to').slice(-1)[0] || nd('device').slice(-1)[0];
     if (f && to && f !== to) avg.push([r5(f.lat), r5(f.lon), r5(to.lat), r5(to.lon), sp(t)]);
     nd('device').forEach(n => seen.add(n.id));
+  } else if (t.enforcement === 'traffic_signals') {
+    // v160 (pkt 574): kamera na czerwone światło
+    const f = nd('force')[0] || nd('device')[0];
+    if (f) red.push([r5(f.lat), r5(f.lon)]);
+    nd('device').forEach(n => seen.add(n.id));
   } else if (t.enforcement === 'maxspeed')
     nd('device').forEach(n => {
       if (!seen.has(n.id)) seen.add(n.id), cam.push([r5(n.lat), r5(n.lon), sp(t) || sp(n.tags)]);
@@ -58,6 +64,6 @@ for (const r of el.filter(e => e.type === 'relation')) {
 for (const n of nodes.values()) if (!seen.has(n.id) && n.tags && n.tags.highway === 'speed_camera') seen.add(n.id), cam.push([r5(n.lat), r5(n.lon), sp(n.tags)]);
 
 if (cam.length < 300) throw new Error('Podejrzanie mało fotoradarów: ' + cam.length + ' – nie publikuję');
-const out = {v: 1, t: new Date().toISOString().slice(0, 10), src: '© OpenStreetMap contributors (ODbL)', cam, avg};
+const out = {v: 1, t: new Date().toISOString().slice(0, 10), src: '© OpenStreetMap contributors (ODbL)', cam, avg, red};
 fs.writeFileSync(process.argv[2] || 'fotoradary-pl.json', JSON.stringify(out));
-console.log('Fotoradary:', cam.length, 'odcinkowe:', avg.length);
+console.log('Fotoradary:', cam.length, 'odcinkowe:', avg.length, 'na czerwone:', red.length);

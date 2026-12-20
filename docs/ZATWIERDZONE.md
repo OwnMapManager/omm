@@ -47,6 +47,15 @@ Co (stan v153/v154):
   Polską / bez pliku – Overpass (ponowienie 30 s, potem 2 min). Znak pod prawą częścią karty (`navCamShow`, `.ncam`):
   okrągły znak ograniczenia (bez limitu – aparat), „FOTORADAR” + odległość, w odcinkowym „ODCINKOWY · reszta km” +
   średnia; żółty, czerwony przy prędkości > limit + 2 (odcinkowy – średnia > limit); przy wyciszonym głosie wibracja.
+- **v160 (pkt 570–574, zgoda Pawła 20.12)**: plakietka fotoradaru (`navCamShow`/`navCamPlace`, `.ncam`) – osobny element
+  8 px pod lewą kolumną karty, szerokość kolumny (118 px), szkło jak karta + obrys tuszem (#sklink) + zabarwienie:
+  zielone – prędkość ≤ limit + 2 (odcinkowy – średnia ≤ limit), czerwone – powyżej, żółte – limit nieznany; w środku znak,
+  Twoja prędkość (km/h), „FOTORADAR”/„ODCINKOWY”/„KAMERA” i odległość / „śr. N”. Kamery na czerwone światło (OSM
+  enforcement=traffic_signals, pole `red` w bazie, głos ok. 10 s / ≥ 150 m przed). Ekran jasny od zapowiedzi manewru
+  (≤ 2 km, `NAV.holdMan`) do manewru i od komunikatu fotoradaru / kamery do minięcia, w odcinkowym ostatnie 500 m
+  (`NAV.camHold`). Liczby słownie w głosie (`plWords`, `refSay`, `limSay`: „ograniczenie do pięćdziesięciu”, „w drogę
+  numer czterysta osiemdziesiąt osiem”). Miejsce auta po nawigacji samochodem bez REC (`navCarPark`: postój ≥ 8 s
+  ≤ 300 m od celu po dojeździe albo przy ✕; nie w strefach dom/praca).
 - **Komunikaty głosowe nawigacji**: zapowiedź manewru, zejście ze śladu z kierunkiem powrotu, dojazd; mowa przez OmmSys
   z przyciszaniem muzyki (v147); wyciszenie w karcie. v158 (pkt 563, zgoda Pawła 14.12): „Komunikaty głosowe: Krótkie”
   (domyślne, `navShortMan`, `navZa`) – rondo „Za 300 metrów na rondzie drugi zjazd, droga 475, kierunek Wrocław”

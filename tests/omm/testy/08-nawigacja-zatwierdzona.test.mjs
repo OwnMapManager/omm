@@ -297,8 +297,8 @@ export const testy = {
       localStorage.removeItem('omm-nav-glos');
       return {k: a.map(m => navZa('300 metrów', m)), p: navZa('300 metrów', b[0])};
     });
-    sprawdz(r.k[0] === 'Za 300 metrów na rondzie drugi zjazd, droga 475, kierunek Wrocław.', `rondo: ${r.k[0]}`);
-    sprawdz(r.k[2] === 'Za 300 metrów skręć w prawo w drogę 488.', `skręt w drogę z numerem: ${r.k[2]}`);
+    sprawdz(r.k[0] === 'Za 300 metrów na rondzie drugi zjazd, droga numer czterysta siedemdziesiąt pięć, kierunek Wrocław.', `rondo: ${r.k[0]}`);
+    sprawdz(r.k[2] === 'Za 300 metrów skręć w prawo w drogę numer czterysta osiemdziesiąt osiem.', `skręt w drogę z numerem: ${r.k[2]}`);
     sprawdz(r.k[3] === 'Za 300 metrów skręć w lewo w Piotrkowską.', `skręt w ulicę bez numeru: ${r.k[3]}`);
     sprawdz(/^Za 300 metrów\. Wjedź na: Rondo X/.test(r.p), `pełne komunikaty bez zmian: ${r.p}`);
   },
@@ -352,9 +352,9 @@ export const testy = {
       return {n, said: window.__said.slice(), txCam, txAvg};
     });
     sprawdz(r.n === 'cam70,avg90', `fotoradary na trasie: ${r.n}`);
-    sprawdz(r.said.some(t => /^Fotoradar, ograniczenie 70/.test(t)), `brak głosu przed fotoradarem: ${JSON.stringify(r.said)}`);
+    sprawdz(r.said.some(t => /^Fotoradar, ograniczenie do siedemdziesięciu/.test(t)), `brak głosu przed fotoradarem: ${JSON.stringify(r.said)}`);
     sprawdz(/^Fotoradar 70 · /.test(r.txCam), `napis w karcie przed fotoradarem: „${r.txCam}”`);
-    sprawdz(r.said.some(t => /Początek odcinkowego/.test(t)) && r.said.some(t => /Koniec odcinkowego pomiaru\. Średnia \d+/.test(t)), `odcinkowy – głos: ${JSON.stringify(r.said)}`);
+    sprawdz(r.said.some(t => /Początek odcinkowego/.test(t)) && r.said.some(t => /Koniec odcinkowego pomiaru\. Średnia \S+/.test(t)), `odcinkowy – głos: ${JSON.stringify(r.said)}`);
     sprawdz(/^Odcinkowy 90 · śr\. \d+ km\/h/.test(r.txAvg), `odcinkowy – średnia w karcie: „${r.txAvg}”`);
   },
   // v159 (pkt 569): baza fotoradarów w telefonie (bez Overpass) + wyraźny znak pod kartą, czerwony przy przekroczeniu
@@ -384,6 +384,55 @@ export const testy = {
     });
     sprawdz(r.n === 'cam50,avg90' && r.ovp === 0, `fotoradary z bazy w telefonie, bez Overpass: ${JSON.stringify(r)}`);
     sprawdz(/50/.test(r.badge) && /Fotoradar/i.test(r.badge) && r.hot, `znak pod kartą, czerwony przy 90 km/h na 50: ${JSON.stringify(r)}`);
+  },
+  // v160 (pkt 571–574): kamera na czerwone światło z bazy, plakietka z prędkością (zielona w normie), ekran jasny do
+  // minięcia; liczby słownie w głosie
+  async 'kamera na czerwone, plakietka z prędkością, ekran jasny do minięcia'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 200; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      const at = k => [50.06, 19.93 + k * 0.0007];
+      window.ovpJson = async () => ({elements: []});
+      localStorage.setItem('fotoradary-pl', JSON.stringify({v: 1, t: '2026-12-20', got: Date.now(), cam: [[...at(60), 70]], avg: [], red: [[...at(20)]]}));
+      CAMDB = null;
+      navStart(P[200], 'Cel', P, {prof: 'auto'});
+      await new Promise(r => setTimeout(r, 1700));
+      window.__said.length = 0;
+      let red = '',
+        ok = '',
+        hold = false;
+      for (let k = 0; k <= 56; k += 2) {
+        await window.__step(...at(k), 90, 15); // 54 km/h
+        const el = document.querySelector('.navcard .ncam.on');
+        if (el && /Kamera/i.test(el.textContent) && !red) (red = el.textContent), (hold = !!NAV.camHold);
+        if (el && /70/.test(el.textContent) && el.classList.contains('ok') && !ok) ok = el.textContent;
+      }
+      localStorage.removeItem('fotoradary-pl');
+      CAMDB = null;
+      return {red, ok, hold, said: window.__said.join(' | '), n: (NAV.cams || []).map(c => c.k).join(',')};
+    });
+    sprawdz(/czerwone/i.test(r.said) && r.red && r.hold, `kamera na czerwone – głos, plakietka, ekran jasny: ${JSON.stringify(r)}`);
+    sprawdz(/54/.test(r.ok), `zielona plakietka z prędkością 54 przy limicie 70: ${JSON.stringify(r)}`);
+    sprawdz(/ograniczenie do siedemdziesięciu/.test(r.said), `limit słownie: ${r.said}`);
+    const w = await page.evaluate(() => [plWords(488), plWords(50, true), plWords(120, true), refSay('S14'), plWords(95)]);
+    sprawdz(w.join('|') === 'czterysta osiemdziesiąt osiem|pięćdziesięciu|stu dwudziestu|S czternaście|dziewięćdziesiąt pięć', `liczebniki: ${w.join('|')}`);
+  },
+  // v160 (pkt 570): po nawigacji autem bez nagrywania – miejsce auta przy celu (nie w strefie dom/praca)
+  async 'miejsce auta po nawigacji samochodem'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 40; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      carSet(null);
+      navStart(P[40], 'Sklep', P, {prof: 'auto'});
+      await new Promise(r => setTimeout(r, 800));
+      for (let k = 0; k <= 38; k += 2) await window.__step(50.06, 19.93 + k * 0.0007, 90, 12);
+      for (let t = 0; t < 12; t++) await window.__step(50.06003, 19.93 + 38.5 * 0.0007, 90, 0);
+      navStop();
+      return {car: CAR && CAR.p};
+    });
+    sprawdz(r.car && Math.abs(r.car[0] - 50.06003) < 0.0002, `miejsce auta zapamiętane: ${JSON.stringify(r)}`);
   },
   async 'nawigacja z nagrywaniem – ■ z pauzą i czasem'({page, url}) {
     sprawdz(await start(page, url, {rec: true}), 'nawigacja się nie włączyła');
