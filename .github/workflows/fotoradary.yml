@@ -1,0 +1,37 @@
+# v159 (pkt 569): co tydzień baza fotoradarów Polski z OpenStreetMap dla OMM → gałąź „dane”, plik fotoradary-pl.json
+# (aplikacja pobiera go z raw.githubusercontent.com raz w tygodniu). Nie buduje APK.
+name: Fotoradary (OSM)
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fotoradary
+  cancel-in-progress: false
+jobs:
+  fotoradary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pobierz fotoradary z OSM
+        run: node scripts/fotoradary.mjs /tmp/fotoradary-pl.json
+      - name: Opublikuj na gałęzi „dane”
+        run: |
+          git config user.name "omm-dane"
+          git config user.email "omm-dane@users.noreply.github.com"
+          git fetch origin dane || true
+          if git rev-parse --verify origin/dane >/dev/null 2>&1; then git checkout -B dane origin/dane; else git checkout --orphan dane && git rm -rf . >/dev/null; fi
+          cp /tmp/fotoradary-pl.json fotoradary-pl.json
+          printf '%s\n' "Dane dla aplikacji OMM – fotoradary w Polsce z OpenStreetMap (© OpenStreetMap contributors, licencja ODbL)." "Plik robi co tydzień workflow „Fotoradary (OSM)” z gałęzi main." > README.md
+          git add fotoradary-pl.json README.md
+          git diff --cached --quiet && echo "Bez zmian" && exit 0
+          git commit -m "Fotoradary z OSM $(date -u +%F)"
+          git push origin dane

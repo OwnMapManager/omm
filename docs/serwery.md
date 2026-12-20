@@ -32,7 +32,7 @@ idzie natywnie (CapacitorHttp) i CSP ich nie widzi – dlatego pełny spis jest 
 | routing.openstreetmap.de | trasy zapasowo (OSRM), „wzdłuż dróg” przy rysowaniu | punkty trasy | fetch |
 | nominatim.openstreetmap.org | wyszukiwanie miejsc, nazwy miejsc śladów i pogody | tekst wyszukiwania / punkt | fetch |
 | api.met.no | pogoda | punkt (zaokrąglony) | natywnie albo fetch |
-| raw.githubusercontent.com | informacja o nowej wersji | — | fetch |
+| raw.githubusercontent.com | informacja o nowej wersji; od v159 baza fotoradarów Polski (gałąź `dane`, fotoradary-pl.json, raz w tygodniu) | — | fetch |
 | sdi.gdos.gov.pl (WFS) | v127: Szukaj po rodzaju – formy ochrony przyrody w widocznym obszarze | prostokąt oglądanej mapy | fetch, w razie błędu natywnie |
 
 Kafle działek i budynków EGiB (integracja.gugik.gov.pl) i nakładek GDOŚ od v127 przychodzą po 512 px i są pamiętane w telefonie 30 dni (IndexedDB, klucz `ov:…`, tylko gdy przyszły drogą natywną; po ~4000 kaflach pamięć czyszczona).

@@ -357,6 +357,34 @@ export const testy = {
     sprawdz(r.said.some(t => /Początek odcinkowego/.test(t)) && r.said.some(t => /Koniec odcinkowego pomiaru\. Średnia \d+/.test(t)), `odcinkowy – głos: ${JSON.stringify(r.said)}`);
     sprawdz(/^Odcinkowy 90 · śr\. \d+ km\/h/.test(r.txAvg), `odcinkowy – średnia w karcie: „${r.txAvg}”`);
   },
+  // v159 (pkt 569): baza fotoradarów w telefonie (bez Overpass) + wyraźny znak pod kartą, czerwony przy przekroczeniu
+  async 'fotoradary z bazy w telefonie i znak pod kartą'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 200; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      const at = k => [50.06, 19.93 + k * 0.0007];
+      let ovp = 0;
+      window.ovpJson = async () => (ovp++, {elements: []});
+      localStorage.setItem('fotoradary-pl', JSON.stringify({v: 1, t: '2026-12-20', got: Date.now(), cam: [[at(40)[0] + 0.0002, at(40)[1], 50], [51, 21, 70]], avg: [[...at(100), ...at(140), 90]]}));
+      CAMDB = null;
+      navStart(P[200], 'Cel', P, {prof: 'auto'});
+      await new Promise(r => setTimeout(r, 1700));
+      const n = (NAV.cams || []).map(c => c.k + (c.v || '')).join(',');
+      let badge = '',
+        hot = false;
+      for (let k = 0; k <= 36; k += 2) {
+        await window.__step(...at(k), 90, 25); // 25 m/s = 90 km/h przy limicie 50
+        const el = document.querySelector('.navcard .ncam.on');
+        if (el && !badge) (badge = el.textContent), (hot = el.classList.contains('hot'));
+      }
+      localStorage.removeItem('fotoradary-pl');
+      CAMDB = null;
+      return {n, ovp, badge, hot};
+    });
+    sprawdz(r.n === 'cam50,avg90' && r.ovp === 0, `fotoradary z bazy w telefonie, bez Overpass: ${JSON.stringify(r)}`);
+    sprawdz(/50/.test(r.badge) && /Fotoradar/i.test(r.badge) && r.hot, `znak pod kartą, czerwony przy 90 km/h na 50: ${JSON.stringify(r)}`);
+  },
   async 'nawigacja z nagrywaniem – ■ z pauzą i czasem'({page, url}) {
     sprawdz(await start(page, url, {rec: true}), 'nawigacja się nie włączyła');
     await czekaj(1500);
