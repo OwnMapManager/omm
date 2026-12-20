@@ -18,8 +18,13 @@ async function pobierz() {
     for (const u of SERWERY) {
       try {
         const r = await fetch(u, {method: 'POST', body: 'data=' + encodeURIComponent(Q), headers: {'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'OMM-fotoradary (github.com/OwnMapManager/omm)'}});
-        if (!r.ok) throw new Error(u + ': HTTP ' + r.status);
-        const j = await r.json();
+        const tx = await r.text();
+        if (!r.ok || tx.trimStart().startsWith('<')) {
+          // Overpass zwraca błędy jako XML/HTML – pokaż treść (remark), żeby było wiadomo, co się stało
+          const rm = (/<remark>([\s\S]*?)<\/remark>/.exec(tx) || /<p><strong[^>]*>([\s\S]*?)<\/p>/.exec(tx) || [, tx.slice(0, 300)])[1];
+          throw new Error(u + ': HTTP ' + r.status + ' – ' + String(rm).replace(/\s+/g, ' ').trim().slice(0, 300));
+        }
+        const j = JSON.parse(tx);
         if (!j || !Array.isArray(j.elements)) throw new Error(u + ': brak elements');
         return j.elements;
       } catch (e) {
