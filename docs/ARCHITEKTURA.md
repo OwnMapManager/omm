@@ -76,3 +76,9 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - `node tests/omm/run.mjs` – wszystkie; CI uruchamia je przed budowaniem APK (zadanie `testy` w `.github/workflows/android.yml`).
 - `--aktualizuj` zapisuje nowe wzorce (zrzuty zatwierdzonych widoków, wzorzec śladu, lista braków EN) – tylko świadomie.
 - Bez sieci (kafle i serwery zablokowane) – wynik powtarzalny.
+
+## Ustawienia i pomoc (v162)
+- `settingsDlg`: strony deklaruje `pg(grupa, klucz, ikona, tytuł, [[grupa, nagłówek]…], () => opis, {w: słowa do szukania, up: strona nadrzędna})`,
+  a `to(strona, grupa)` kieruje tam następne kontrolki (`radios`, `chk`, `lnk`, `zwin`). Nowe ustawienie = `to(…)` + kontrolka – samo trafia
+  do wyszukiwarki; bieżąca strona w `omm-set-open` (odświeżenie: `settingsDlg({top}, back)`). Test 12 pilnuje, że żaden klucz nie znika.
+- Pomoc: `HELP_PL` / `HELP_EN` – [ikona, temat, [[tytuł, treść]…]]; punkt do ok. 400 znaków, oba języki z tą samą liczbą punktów.
