@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 env:
   PLANETILER: v0.9.0
-  PLANETILER_SHA: ''
+  PLANETILER_SHA: b75619e4960459db056971b5d20d9414c8940e5c0e1521b01d43b9d6af3a8795
 jobs:
   zrob:
     runs-on: ubuntu-latest
@@ -34,7 +34,7 @@ jobs:
         run: |
           curl -fsSL -o planetiler.jar "https://github.com/onthegomap/planetiler/releases/download/$PLANETILER/planetiler.jar"
           sha256sum planetiler.jar
-          [ -z "$PLANETILER_SHA" ] || echo "$PLANETILER_SHA  planetiler.jar" | sha256sum -c -
+          echo "$PLANETILER_SHA  planetiler.jar" | sha256sum -c -
       - name: Dane OSM (Geofabrik)
         env:
           WOJ: ${{ matrix.woj }}
@@ -46,9 +46,11 @@ jobs:
       - name: Kafle
         env:
           WOJ: ${{ matrix.woj }}
+        shell: bash
         run: |
+          set -o pipefail
           "$JAVA_HOME_21_X64/bin/java" -Xmx10g -jar planetiler.jar --download --osm_path="data/sources/$WOJ.osm.pbf" \
-            --output="$WOJ.pmtiles" --force --maxzoom=14 --languages=pl --layer_stats=false --nodemap-type=array --storage=ram 2>&1 | tail -90
+            --output="$WOJ.pmtiles" --force --maxzoom=14 --languages=pl --layer_stats=false 2>&1 | tail -90
           ls -la "$WOJ.pmtiles"; sha256sum "$WOJ.pmtiles"
       - name: Przekaż plik
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -73,6 +75,7 @@ jobs:
           merge-multiple: true
       - name: Sprawdź pliki i zrób spis
         run: |
+          set -o pipefail
           cd /tmp/mapy
           for f in *.pmtiles; do
             [ "$(head -c 7 "$f")" = "PMTiles" ] || { echo "to nie jest PMTiles: $f"; exit 1; }
