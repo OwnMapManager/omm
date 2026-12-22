@@ -5,31 +5,59 @@ on:
   schedule:
     - cron: '17 3 * * 1'
   workflow_dispatch:
-permissions:
-  contents: write
+# v161 (pkt 575): akcje przypięte do pełnych numerów; pobieranie i kod skryptu bez prawa zapisu, zapis tylko w osobnym
+# zadaniu, które nie uruchamia żadnego kodu z sieci
+permissions: {}
 concurrency:
   group: fotoradary
   cancel-in-progress: false
 jobs:
-  fotoradary:
+  pobierz:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Pobierz kod
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 20
       - name: Pobierz fotoradary z OSM
-        run: node scripts/fotoradary.mjs /tmp/fotoradary-pl.json
+        run: node scripts/fotoradary.mjs fotoradary-pl.json
+      - name: Przekaż plik
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fotoradary
+          path: fotoradary-pl.json
+          retention-days: 3
+          if-no-files-found: error
+  opublikuj:
+    needs: pobierz
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Odbierz plik
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: fotoradary
+          path: /tmp/fotoradary
+      - name: Sprawdź plik
+        run: jq -e '.v == 1 and (.cam | length) >= 300 and ([.cam[], .avg[], .red[]] | flatten | all(type == "number"))' /tmp/fotoradary/fotoradary-pl.json
       - name: Opublikuj na gałęzi „dane”
         run: |
           git config user.name "omm-dane"
           git config user.email "omm-dane@users.noreply.github.com"
           git fetch origin dane || true
           if git rev-parse --verify origin/dane >/dev/null 2>&1; then git checkout -B dane origin/dane; else git checkout --orphan dane && git rm -rf . >/dev/null; fi
-          cp /tmp/fotoradary-pl.json fotoradary-pl.json
+          cp /tmp/fotoradary/fotoradary-pl.json fotoradary-pl.json
           printf '%s\n' "Dane dla aplikacji OMM – fotoradary w Polsce z OpenStreetMap (© OpenStreetMap contributors, licencja ODbL)." "Plik robi co tydzień workflow „Fotoradary (OSM)” z gałęzi main." > README.md
           git add fotoradary-pl.json README.md
           git diff --cached --quiet && echo "Bez zmian" && exit 0

@@ -56,6 +56,10 @@ Co (stan v153/v154):
   (`NAV.camHold`). Liczby słownie w głosie (`plWords`, `refSay`, `limSay`: „ograniczenie do pięćdziesięciu”, „w drogę
   numer czterysta osiemdziesiąt osiem”). Miejsce auta po nawigacji samochodem bez REC (`navCarPark`: postój ≥ 8 s
   ≤ 300 m od celu po dojeździe albo przy ✕; nie w strefach dom/praca).
+- **v161 (pkt 580, 581, 588, zgoda Pawła 22.12)**: kilka urządzeń na jednym skrzyżowaniu (≤ 120 m trasy; fotoradary
+  ≤ 60 m) = jedno ostrzeżenie; urządzenie z kierunkiem w OSM (`from` → `to`/`force`/`device`, pole az w bazie) odpada, gdy
+  kierunek dojazdu różni się o ≥ 75°, bez kierunku ostrzega zawsze. Po zamknięciu aplikacji w trasie nawigacja wraca
+  (`navResume`: w nagrywaniu do 15 min od razu, inaczej pytanie, do 2 h). Instrukcja planera tylko z ⋮ → „Jak to działa”.
 - **Komunikaty głosowe nawigacji**: zapowiedź manewru, zejście ze śladu z kierunkiem powrotu, dojazd; mowa przez OmmSys
   z przyciszaniem muzyki (v147); wyciszenie w karcie. v158 (pkt 563, zgoda Pawła 14.12): „Komunikaty głosowe: Krótkie”
   (domyślne, `navShortMan`, `navZa`) – rondo „Za 300 metrów na rondzie drugi zjazd, droga 475, kierunek Wrocław”
@@ -76,7 +80,7 @@ Co (stan v153/v154):
 - **Kamera i kompas**: kamera jedzie za Tobą z przybliżeniem zależnym od prędkości, po przesunięciu palcem wraca sama
   po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
 - **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
-Test: tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
+Test: tests/omm/testy/11-v161.test.mjs (wznowienie, kamery – skrzyżowanie i kierunek), tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
 manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd (też trasa przez omijany odcinek), krótkie komunikaty, cisza w rozmowie, fotoradary (dane udawane; baza w telefonie i znak pod kartą), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
 i koniec, kamera, kompas).
 Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
