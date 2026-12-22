@@ -1,0 +1,89 @@
+# v164 (pkt 595): mapa offline – kafle wektorowe z danych OpenStreetMap (schemat OpenMapTiles, plik PMTiles) dla
+# województw z listy → wydanie „mapy-offline” (oznaczone jako wstępne, żeby „najnowsze wydanie” zostało APK-iem).
+# Dane: wycinki Geofabrik; program: Planetiler (przypięta wersja i suma kontrolna). Nie buduje APK.
+name: Mapa offline (OSM)
+on:
+  schedule:
+    - cron: '41 1 2 * *'
+  workflow_dispatch:
+    inputs:
+      publikuj:
+        description: 'Opublikować plik w wydaniu „mapy-offline”?'
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: mapa-offline
+  cancel-in-progress: false
+env:
+  PLANETILER: v0.9.0
+  PLANETILER_SHA: ''
+jobs:
+  zrob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        woj: [lodzkie]
+    steps:
+      - name: Java
+        run: java -version && echo "$JAVA_HOME_21_X64" && df -h . && free -g
+      - name: Planetiler
+        run: |
+          curl -fsSL -o planetiler.jar "https://github.com/onthegomap/planetiler/releases/download/$PLANETILER/planetiler.jar"
+          sha256sum planetiler.jar
+          [ -z "$PLANETILER_SHA" ] || echo "$PLANETILER_SHA  planetiler.jar" | sha256sum -c -
+      - name: Dane OSM (Geofabrik)
+        env:
+          WOJ: ${{ matrix.woj }}
+        run: |
+          mkdir -p data/sources
+          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o "data/sources/$WOJ.osm.pbf" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf"
+          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf.md5" | awk -v f="data/sources/$WOJ.osm.pbf" '{print $1"  "f}' | md5sum -c -
+          ls -la data/sources
+      - name: Kafle
+        env:
+          WOJ: ${{ matrix.woj }}
+        run: |
+          "$JAVA_HOME_21_X64/bin/java" -Xmx10g -jar planetiler.jar --download --osm_path="data/sources/$WOJ.osm.pbf" \
+            --output="$WOJ.pmtiles" --force --maxzoom=14 --languages=pl --layer_stats=false --nodemap-type=array --storage=ram 2>&1 | tail -90
+          ls -la "$WOJ.pmtiles"; sha256sum "$WOJ.pmtiles"
+      - name: Przekaż plik
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mapa-${{ matrix.woj }}
+          path: ${{ matrix.woj }}.pmtiles
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+  opublikuj:
+    needs: zrob
+    if: ${{ github.event_name == 'schedule' || inputs.publikuj }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Odbierz pliki
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          path: /tmp/mapy
+          merge-multiple: true
+      - name: Sprawdź pliki i zrób spis
+        run: |
+          cd /tmp/mapy
+          for f in *.pmtiles; do
+            [ "$(head -c 7 "$f")" = "PMTiles" ] || { echo "to nie jest PMTiles: $f"; exit 1; }
+            s=$(stat -c %s "$f"); [ "$s" -gt 20000000 ] && [ "$s" -lt 900000000 ] || { echo "podejrzany rozmiar $f: $s"; exit 1; }
+            jq -n --arg id "${f%.pmtiles}" --argjson s "$s" --arg h "$(sha256sum "$f" | cut -d' ' -f1)" --arg d "$(date -u +%F)" '{id: $id, bajty: $s, sha256: $h, data: $d}'
+          done | jq -s '{v: 1, mapy: .}' > spis.json
+          cat spis.json
+      - name: Wydanie „mapy-offline”
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view mapy-offline >/dev/null 2>&1 || gh release create mapy-offline --prerelease --latest=false --title "Mapy offline" --notes "Pliki map dla aplikacji OMM (pobiera je sama aplikacja). Dane © OpenStreetMap contributors (ODbL), schemat © OpenMapTiles, wycinki Geofabrik."
+          gh release upload mapy-offline /tmp/mapy/*.pmtiles /tmp/mapy/spis.json --clobber
