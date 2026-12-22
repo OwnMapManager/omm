@@ -82,3 +82,13 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
   a `to(strona, grupa)` kieruje tam następne kontrolki (`radios`, `chk`, `lnk`, `zwin`). Nowe ustawienie = `to(…)` + kontrolka – samo trafia
   do wyszukiwarki; bieżąca strona w `omm-set-open` (odświeżenie: `settingsDlg({top}, back)`). Test 12 pilnuje, że żaden klucz nie znika.
 - Pomoc: `HELP_PL` / `HELP_EN` – [ikona, temat, [[tytuł, treść]…]]; punkt do ok. 400 znaków, oba języki z tą samą liczbą punktów.
+
+## Mapa offline (v164)
+- Plik: PMTiles v3, zoom 0–14, schemat OpenMapTiles; `.github/workflows/mapa-offline.yml` (co miesiąc, 2. dnia) → wydanie
+  `mapy-offline`: `<id>.pmtiles` + `spis.json` (`{id, bajty, sha256, data}`). Kolejne województwo: dopisać do `matrix.woj`
+  (nazwa z Geofabrik) i do `OM_N` w aplikacji.
+- Odczyt: `omOpen` (nagłówek), `pmDir`, `pmId` (krzywa Hilberta), `omLocal`; poza plikiem `omNet` (OpenFreeMap). Zoom < 9 – najpierw
+  sieć (plik zna tylko swoje województwo). `omData` trzyma 40 kafli danych.
+- Rysowanie: `OmLayer` (podkład `Mapa offline`, `_om`), `omTile` → `omPaint` + `omLabels` (napisy liczone raz na kafel danych i mieszczące
+  się w nim, więc nie są ucinane). Wydruk i filmy: `drawTiles` woła `omTile` zamiast obrazka. Nocą własne kolory (bez filtra CSS).
+- Test: `tests/omm/testy/14-mapa-offline.test.mjs` na wycinku `tests/omm/dane/mapa-probka.pmtiles` (Łagiewniki).

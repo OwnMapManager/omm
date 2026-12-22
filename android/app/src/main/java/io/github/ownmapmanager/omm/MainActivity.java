@@ -33,6 +33,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(OmmRecNotifPlugin.class); // v94: powiadomienie nagrywania z dystansem i przyciskami
         registerPlugin(OmmNoWebViewPlugin.class); // zamiast wbudowanej „WebView” – bez podmiany ścieżki aplikacji
         registerPlugin(OmmSysPlugin.class); // v133: głośność multimediów, informacja o zamknięciu silnika strony
+        registerPlugin(OmmMapyPlugin.class); // v164: mapy offline – pobieranie pliku mapy i odczyt kafli
         super.onCreate(savedInstanceState);
         // Tylko https: żadnych treści po HTTP na stronie aplikacji (audyt v45, R02).
         getBridge().getWebView().getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);

@@ -22,7 +22,8 @@ idzie natywnie (CapacitorHttp) i CSP ich nie widzi – dlatego pełny spis jest 
 
 | Serwer | Po co | Co wysyła | Droga |
 |---|---|---|---|
-| tiles.openfreemap.org | kafle wektorowe – zieleń do tras, rodzaje miejsc w Szukaj | numery kafli | fetch |
+| github.com → release-assets.githubusercontent.com | mapy offline (spis.json, pliki .pmtiles) | nic poza prośbą o plik | natywnie (OmmMapy, CapacitorHttp) |
+| tiles.openfreemap.org | kafle wektorowe – zieleń do tras, rodzaje miejsc w Szukaj, „Mapa offline” poza pobranym obszarem (v164) | numery kafli | fetch |
 | overpass-api.de | zieleń – tylko zapasowo, gdy kafli wektorowych brak (od v119 bez luster kumi.systems i private.coffee) | prostokąt obszaru | natywnie (CapacitorHttp) albo fetch |
 | overpass.private.coffee | ZAPASOWY Overpass – tylko gdy overpass-api.de zawiedzie (od v146, pkt 511 – zgoda Pawła 1.12; overpass-api.de dawał HTTP 502): szukanie wzdłuż trasy, ciekawe miejsca pętli | linia trasy / prostokąt pętli + kategoria | natywnie (CapacitorHttp) albo fetch |
 | overpass.kumi.systems | trzeci serwer Overpass (v149, pkt 528) – tylko gdy overpass-api.de i overpass.private.coffee zawiodą | zapytanie Overpass (okolica punktu / trasy) | natywnie albo fetch |

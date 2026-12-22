@@ -5744,7 +5744,7 @@ body.navpick .navtop {
 /* v95: ciemna mapa po zmroku – odwrócone kolory podkładu (bez zdjęć lotniczych)
    v134 (pkt 458): filtr na każdym kaflu osobno, nie na całej warstwie – świeżo odsłonięty kafel jest ciemny od pierwszej
    klatki (filtr dużej, obróconej warstwy WebView przeliczał po kawałkach i przez chwilę było widać mapę dzienną) */
-html.mnight .leaflet-tile-pane .leaflet-tile {
+html.mnight .leaflet-tile-pane .leaflet-tile:not(.omt) {
   filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.7);
 }
 html.mnight .leaflet-container,
@@ -10414,6 +10414,24 @@ body.rectrk .leaflet-trkP-pane, body.rectrk .leaflet-trkW-pane { display: block 
 .bxp .bxb { overflow: auto; flex: 1 1 auto; min-height: 60px; padding-top: 4px; }
 .bxp .bxbt { display: flex; justify-content: space-around; border-top: 1px solid var(--line); padding-top: 4px; }
 body.boxed #fin, body.boxed #tools, body.boxed #tpal, body.boxed #sklchips, body.boxed #skgb { display: none !important; }
+/* v164 (pkt 595): mapa offline – wybór wyglądu w menu i okno pobierania */
+.omrow { display: flex; flex-direction: column; gap: 8px; padding: 6px 8px 10px; }
+.omst { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.omst button { display: flex !important; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; padding: 4px 8px !important; border: 1px solid var(--line) !important; border-radius: 10px !important; background: transparent !important; color: var(--txt) !important; font: 500 13.5px var(--ff), sans-serif !important; text-align: left; }
+.omst button.on { border: 2px solid var(--acc) !important; font-weight: 700 !important; }
+.omst canvas { width: 34px; height: 34px; border-radius: 7px; flex: none; }
+.omrow > button { display: flex !important; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; }
+.omd { display: flex; flex-direction: column; gap: 12px; }
+.omd p { margin: 0; font-size: 13.5px; color: var(--sub); }
+.omreg { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.omreg b { font-size: 16px; }
+.omreg small { font-size: 13px; color: var(--sub); }
+.omreg .ombts { display: flex; flex-wrap: wrap; gap: 8px; }
+.omreg .ombts button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin: 0; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--txt); font: 600 14px var(--ff), sans-serif; }
+.omreg .ombts button.okb { background: var(--acc); color: var(--bg); border-color: transparent; }
+.omreg .ombts button.danger { color: #d93025; }
+.ompr { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.ompr i { display: block; height: 100%; width: 0; background: var(--acc); }
 /* v163 (pkt 597–607): podpisy pól na mapie, długości boków, przyciski w pasku rysowania, okna w stylu aplikacji */
 .plb { pointer-events: none !important; }
 .plb > div { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; font: 700 13px/1.2 var(--ff), sans-serif; color: #202124; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 1px 2px #fff; }
@@ -10843,6 +10861,38 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  "Mapa offline (działa bez internetu)": "Offline map (works without internet)",
+  " · dane z ": " · data from ",
+  ". Działa już bez internetu.": ". It now works without internet.",
+  "Brak internetu": "No internet",
+  "Brak internetu – nie widać listy map do pobrania.": "No internet – the list of maps to download is not available.",
+  "Mapa pobrana: ": "Map downloaded: ",
+  "Mapa zapisana w telefonie działa bez internetu. Miejsca spoza pobranego obszaru doczytują się z sieci.": "A map saved on the phone works without internet. Places outside the downloaded area are loaded from the network.",
+  "Nie udało się pobrać listy map: ": "Could not get the list of maps: ",
+  "Nie udało się pobrać mapy: ": "Could not download the map: ",
+  "Obszar niepobrany": "Area not downloaded",
+  "Pobieram: ": "Downloading: ",
+  "Pobieranie działa w aplikacji na telefonie (od wersji v164).": "Downloading works in the phone app (from version v164).",
+  "Pobierz": "Download",
+  "Pobierz nowszą": "Download newer",
+  "Pobierz województwo do telefonu – mapa działa bez internetu": "Download a region to the phone – the map works without internet",
+  "Pobrane obszary…": "Downloaded areas…",
+  "Pokaż ją": "Show it",
+  "Przerwano. Następnym razem pobieranie ruszy od tego miejsca.": "Stopped. Next time the download will continue from this point.",
+  "Sprawdzam plik…": "Checking the file…",
+  "Sprawdzam, co można pobrać…": "Checking what can be downloaded…",
+  "Telefon korzysta z internetu komórkowego. Pobrać ": "The phone is using mobile data. Download ",
+  "Turystyczna": "Hiking",
+  "W słońcu": "Sunlight",
+  "W telefonie · ": "On the phone · ",
+  "W trakcie pobierania nie zamykaj OMM. Przerwane pobieranie ruszy później od tego samego miejsca. Szukanie adresów i wyznaczanie tras nadal wymaga internetu.": "Do not close OMM while downloading. A stopped download continues later from the same point. Searching for addresses and route planning still need internet.",
+  "Włącz mapę": "Turn on the map",
+  "Włącz mapę offline": "Turn on offline map",
+  "Zwykła": "Standard",
+  "to nie jest plik mapy": "this is not a map file",
+  "za stary silnik przeglądarki w telefonie (zaktualizuj „Android System WebView”)": "the browser engine on the phone is too old (update “Android System WebView”)",
+  "– potrzebny internet": "– internet needed",
+  "” z telefonu? Możesz ją pobrać ponownie.": "” from the phone? You can download it again.",
   "Pole powierzchni (m²)": "Area (m²)",
   "Długość lub obwód (m)": "Length or perimeter (m)",
   " (z obrysu)": " (from the outline)",
@@ -15097,7 +15147,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v163';
+const APP_VER = 'v164';
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -19556,6 +19606,7 @@ const offWrap = layer => layer;
 // v98 (Q10): nazwy podkładów dla laika (klucze zostają – zapisane w ustawieniach), fachowy skrót w nawiasie
 const BASE_LBL = {
   OpenStreetMap: 'Mapa (OpenStreetMap)',
+  'Mapa offline': 'Mapa offline (działa bez internetu)',
   'Ortofoto – Geoportal': 'Zdjęcia lotnicze (Geoportal, ortofoto)',
   'Satelita – Google (nieoficjalnie)': 'Zdjęcia satelitarne – Google (nieoficjalnie)',
   'Hybryda – Google (nieoficjalnie)': 'Zdjęcia satelitarne z nazwami – Google (nieoficjalnie)',
@@ -19566,6 +19617,31 @@ const BASE_LBL = {
   'USGS – zdjęcia lotnicze (USA)': 'Zdjęcia lotnicze USA (USGS)'
 };
 const baseLbl = k => _t(BASE_LBL[k] || k);
+// v164 (pkt 595): „Mapa offline” – kafle rysowane przez OMM z danych wektorowych (plik w telefonie, a poza pobranym
+// obszarem – z internetu); rysowanie i dane: sekcja „MAPA OFFLINE” niżej
+const OmLayer = L.TileLayer.extend({
+  initialize(o) {
+    L.TileLayer.prototype.initialize.call(this, '', o);
+    this._om = true;
+  },
+  getTileUrl: () => '',
+  createTile(c, done) {
+    const cv = document.createElement('canvas'),
+      k = (window.devicePixelRatio || 1) > 1.2 ? 2 : 1;
+    cv.width = cv.height = 256 * k;
+    cv.className = 'omt';
+    cv.complete = true; // Leaflet przerywa „niewczytane” obrazki – płótno nim nie jest
+    cv._nat = 1;
+    const z = c.z,
+      n = 2 ** z,
+      q = {x: ((c.x % n) + n) % n, y: c.y, z};
+    Promise.resolve()
+      .then(() => omTile(cv, q, k, () => cv.isConnected))
+      .then(() => done(null, cv))
+      .catch(e => (diag('mapa', 'Mapa offline: ' + ((e && e.message) || e), ''), done(null, cv)));
+    return cv;
+  }
+});
 const BASES = {
   OpenStreetMap: offWrap(
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -19575,6 +19651,7 @@ const BASES = {
     }),
     'osm'
   ),
+  'Mapa offline': new OmLayer({maxZoom: 21, keepBuffer: 2, attribution: '© OpenStreetMap contributors · © OpenMapTiles'}),
   'Ortofoto – Geoportal': offWrap(
     retry(new GeoOrto(geo('ORTO'), {maxZoom: 21, maxNativeZoom: 21, attribution: '© GUGiK', ...NOREF})),
     'orto'
@@ -19632,6 +19709,7 @@ const BASES = {
 // region każdej mapy (pl – tylko Polska, us – tylko USA, w – świat); w Ustawieniach → „Mapy pod ikoną mapy” można je ukryć
 const MAP_REG = {
   OpenStreetMap: 'w',
+  'Mapa offline': 'w',
   'Ortofoto – Geoportal': 'pl',
   'Satelita – Google (nieoficjalnie)': 'w',
   'Hybryda – Google (nieoficjalnie)': 'w',
@@ -20529,7 +20607,10 @@ function nightUpd() {
       now = Date.now();
     on = st.polar ? st.polar === 'night' : now < st.rise - 15 * 60000 || now > +st.set + 15 * 60000;
   }
-  document.documentElement.classList.toggle('mnight', on);
+  if (document.documentElement.classList.contains('mnight') !== on) {
+    document.documentElement.classList.toggle('mnight', on);
+    if (curBase && curBase._om) setTimeout(omRedraw); // v164: mapa offline ma własne nocne kolory
+  }
   // v132 (pkt 446): nocna mapa w nawigacji – panele, okna i paski też ciemne (te same kolory co motyw ciemny)
   const dark = tw || on;
   if (document.documentElement.classList.contains('dark') !== dark) {
@@ -20616,11 +20697,16 @@ function buildBMenu() {
       () => {
         setBase(n);
         m.style.display = 'none';
+        if (BASES[n]._om && !Object.keys(omMeta()).length) omDlg();
       },
       n === curKey ? 'on' : ''
     );
     bBox.append(n === curKey ? withStat(b, BASES[n]) : b);
     if (n === curKey && n === 'Sentinel-2 – satelita bez chmur') bBox.append(yearRow(n));
+    if (n === curKey && BASES[n]._om)
+      try {
+        bBox.append(omRow());
+      } catch (e) {} // przy starcie wyglądy są jeszcze niżej w kodzie – menu przy otwarciu buduje się od nowa
   });
   m.append(h('div', 'sec', _t('NAKŁADKI')));
   m.lastChild.style.cssText = 'font-weight:700;color:var(--txt)';
@@ -23414,7 +23500,7 @@ function settingsObj() {
 // telefonu albo chwili: ostatnie położenie i pogoda, blokada i szyfrowanie, wybrane foldery i Dysk, trwające nagrywanie
 // i plan, stan kopii, podpowiedzi, dziennik diagnostyczny, pamięci podręczne
 // v119 (pkt 347): bez ostatniego miejsca auta i pytań o nie (omm-auto-miejsce, omm-auto-pyt) – to położenie
-const PREFS_SKIP = /^omm-(exit-t|autofoto|auto-miejsce|auto-pyt|poz|slonce-ll|pogoda|lock|szyfr|dysk-|folder|diag|autokopia-(blad|stan|zmiany)|alg-pytanie|set-open|tut|tip|pierwszy|start$|zmiany|kopia-(reczna|cz|pyt)|plan$|plan-szkic|rec$|sport-przejazd|sport-log|park|bdlcap-|v66-|orto-wariant|imp$|backup|kosz|vt-|zdj-hosty|anim-q|auto-hist|ovc-n|sport-grupa-mig|uzycie|fotoradary)/;
+const PREFS_SKIP = /^omm-(mapy-off|exit-t|autofoto|auto-miejsce|auto-pyt|poz|slonce-ll|pogoda|lock|szyfr|dysk-|folder|diag|autokopia-(blad|stan|zmiany)|alg-pytanie|set-open|tut|tip|pierwszy|start$|zmiany|kopia-(reczna|cz|pyt)|plan$|plan-szkic|rec$|sport-przejazd|sport-log|park|bdlcap-|v66-|orto-wariant|imp$|backup|kosz|vt-|zdj-hosty|anim-q|auto-hist|ovc-n|sport-grupa-mig|uzycie|fotoradary)/;
 function prefsExport() {
   const o = {};
   try {
@@ -30867,7 +30953,7 @@ async function drawTiles(ctx, l, z, x0, y0, W, H, op, prog) {
       c.z = nz;
       try {
         const ok = l._offId && OFF.idx.has(offKey(l._offId, nz, c.x, y)); // kafel pobrany do telefonu
-        jobs.push({x, y, u: ok ? null : l.getTileUrl(c), k: ok ? offKey(l._offId, nz, c.x, y) : null});
+        jobs.push({x, y, c: l._om ? {x: c.x, y, z: nz} : null, u: ok ? null : l.getTileUrl(c), k: ok ? offKey(l._offId, nz, c.x, y) : null});
       } catch (e) {}
     }
   }
@@ -30876,7 +30962,21 @@ async function drawTiles(ctx, l, z, x0, y0, W, H, op, prog) {
     bad = 0,
     i = 0;
   const rp = l.options.referrerPolicy;
+  const omOne = async j => {
+    // v164: kafel mapy offline rysowany na miejscu
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 256;
+      if ((await omTile(cv, j.c, 1)) === false) bad++;
+      ctx.globalAlpha = op;
+      ctx.drawImage(cv, j.x * tp - x0, j.y * tp - y0, tp, tp);
+      ctx.globalAlpha = 1;
+    } catch (e) {
+      bad++;
+    }
+  };
   const one = j =>
+    j.c ? omOne(j) :
     new Promise(res => {
       const im = new Image();
       im.crossOrigin = 'anonymous';
@@ -32069,6 +32169,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Nagraj spacer","Czerwona kropka REC w prawym dolnym rogu zaczyna, ■ kończy i zapisuje. Działa przy zgaszonym ekranie."],
 ["Przyciski","Z lewej Punkt, Rysuj, Zmierz i Zdjęcie. Z prawej Trening, Moje i Podkład, u góry Szukaj i Moja pozycja. „PRYWATNY ▾” to tryb pracy i Ustawienia. Podpisy przycisków włączysz na stałe w Ustawieniach → Wygląd i język."]]],
 ["basemap","Mapa",[["Podkład i nakładki","Przycisk warstw po prawej: mapa zwykła, lotnicza, satelitarna, terenowa, rowerowa. Niżej nakładki w grupach: teren, działki i sieci, las i turystyka (szlaki, wiaty, „Zanocuj w lesie”), ochrona przyrody. Oko włącza i wyłącza. Działki i budynki widać dopiero po przybliżeniu."],
+["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie, ok. 110 MB, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu. Pod nazwą podkładu wybierasz wygląd: Zwykła, Turystyczna, Spokojna (do rysowania) albo W słońcu. Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie adresów i trasy nadal wymagają internetu."],
 ["Moja pozycja","Dotknięcie przenosi mapę do Ciebie. Zielona, bursztynowa lub czerwona plakietka ±N to dokładność GPS w metrach, jej dotknięcie otwiera Informacje GPS. Gdy mapa jest obrócona, na przycisku widać czerwoną strzałkę N – dotknięcie ustawia północ u góry."],
 ["Obracanie","Przekręć mapę wyraźnie dwoma palcami. Wyłączysz to w Ustawieniach → Mapa."],
 ["Informacje o miejscu","Przytrzymaj palec na mapie: adres, odległość, pogoda i słońce. „Więcej informacji” daje współrzędne w kilku układach, działkę ewidencyjną oraz Geoportal, Google Maps i Street View."],
@@ -32151,6 +32252,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Record a walk","The red REC dot in the bottom-right corner starts, ■ finishes and saves. It works with the screen off."],
 ["Buttons","On the left Point, Draw, Measure and Photo. On the right Workout, Mine and Base map; Search and My position at the top. “PRIVATE ▾” holds the work mode and Settings. To keep button labels on, go to Settings → Look and language."]]],
 ["basemap","Map",[["Base map and overlays","The layers button on the right: standard, aerial, satellite, terrain and cycling maps. Below are overlays in groups: terrain, parcels and utilities, forest and tourism (trails, shelters, forest camping), nature protection. The eye turns them on and off. Parcels and buildings appear only when zoomed in."],
+["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódź region, about 110 MB, best over Wi‑Fi). The map then works without internet. Under the base map name you choose the look: Standard, Hiking, Quiet (for drawing) or Sunlight. Places outside the downloaded area are loaded from the network. Address search and routes still need internet."],
 ["My position","A tap moves the map to you. The green, amber or red ±N badge is GPS accuracy in metres; tap it for GPS information. When the map is rotated the button shows a red N arrow – a tap puts north up."],
 ["Rotating","Turn the map clearly with two fingers. Switch it off in Settings → Map."],
 ["About a place","Press and hold the map: address, distance, weather and sun. “More information” gives coordinates in several systems, the land parcel, Geoportal, Google Maps and Street View."],
@@ -48795,7 +48897,10 @@ function mvtDecode(buf) {
       else if (x.f === 4) {
         const V = rd(x.s, x.e);
         let v = null;
-        for (let y; (y = V.next()); ) if (y.f === 1) v = str(y.s, y.e);
+        for (let y; (y = V.next()); )
+          if (y.f === 1) v = str(y.s, y.e);
+          else if (y.f === 4 || y.f === 5) v = y.v; // v164: liczby (np. rank)
+          else if (y.f === 6) v = y.v % 2 ? -(y.v + 1) / 2 : y.v / 2;
         L.vals.push(v);
       } else if (x.f === 2) L.feats.push([x.s, x.e]);
     }
@@ -48841,6 +48946,685 @@ function mvtRings(g) {
   }
   return rings;
 }
+// ================= v164 (pkt 595): MAPA OFFLINE =================
+// Dane: plik PMTiles (kafle wektorowe w schemacie OpenMapTiles, zoom 0–14) z wydania „mapy-offline” na GitHubie, robiony
+// co miesiąc z OpenStreetMap (.github/workflows/mapa-offline.yml). Pobiera i czyta go wtyczka OmmMapy (v164), rysuje OMM
+// na płótnie: cztery wyglądy, każdy dzień / noc. Miejsca spoza pobranych plików – te same dane z OpenFreeMap (internet).
+const OM_N = {lodzkie: 'Łódzkie'},
+  OM_SPIS = 'https://github.com/OwnMapManager/omm/releases/download/mapy-offline/spis.json',
+  OM_T = new Map(), // kafle danych w pamięci: „z/x/y” → Promise
+  OM_STY = [
+    ['zwykla', _t('Zwykła')],
+    ['turyst', _t('Turystyczna')],
+    ['spokoj', _t('Spokojna')],
+    ['slonce', _t('W słońcu')]
+  ];
+let OM_R = null, // otwarte pliki map: [{id, h, root, leaf}]
+  OM_DL = null, // trwające pobieranie: {id, done, total, check}
+  OM_DRAW = null; // odświeżenie otwartego okna map
+var OM_P = null; // zastępstwo wtyczki w testach
+const omPlug = () => OM_P || plug('OmmMapy');
+const omSty = () => {
+  const v = localStorage.getItem('omm-off-styl');
+  return OM_STY.some(x => x[0] === v) ? v : 'zwykla';
+};
+const omMeta = () => {
+  // pobrane mapy: {id: {sha256, data, bajty}}
+  try {
+    const o = JSON.parse(localStorage.getItem('omm-mapy-off') || '{}');
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  } catch (e) {
+    return {};
+  }
+};
+const omMetaSet = o => localStorage.setItem('omm-mapy-off', JSON.stringify(o));
+function omRedraw() {
+  if (curBase && curBase._om) curBase.redraw();
+}
+// ---- odczyt PMTiles ----
+async function omRead(id, off, len) {
+  const r = await omPlug().read({id, offset: off, length: len}),
+    b = atob(r.data),
+    u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+async function omGunzip(u) {
+  if (u[0] !== 0x1f || u[1] !== 0x8b) return u;
+  if (typeof DecompressionStream === 'undefined') throw new Error(_t('za stary silnik przeglądarki w telefonie (zaktualizuj „Android System WebView”)'));
+  return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+}
+function pmDir(u) {
+  // katalog PMTiles v3: [{id, off, len, run}]
+  let p = 0;
+  const vi = () => {
+    let r = 0,
+      m = 1,
+      b;
+    do {
+      b = u[p++];
+      r += (b & 0x7f) * m;
+      m *= 128;
+    } while (b & 0x80 && p < u.length);
+    return r;
+  };
+  const n = vi(),
+    e = [];
+  if (n > 2e6) throw new Error('PMTiles: katalog');
+  let id = 0;
+  for (let i = 0; i < n; i++) e.push({id: (id += vi()), run: 0, len: 0, off: 0});
+  for (let i = 0; i < n; i++) e[i].run = vi();
+  for (let i = 0; i < n; i++) e[i].len = vi();
+  for (let i = 0; i < n; i++) {
+    const v = vi();
+    e[i].off = v === 0 && i > 0 ? e[i - 1].off + e[i - 1].len : v - 1;
+  }
+  return e;
+}
+function pmId(z, x, y) {
+  // numer kafla na krzywej Hilberta
+  let acc = 0;
+  for (let i = 0; i < z; i++) acc += 4 ** i;
+  let d = 0;
+  for (let s = 2 ** (z - 1); s >= 1; s /= 2) {
+    const rx = x & s ? 1 : 0,
+      ry = y & s ? 1 : 0;
+    d += s * s * ((3 * rx) ^ ry);
+    if (!ry) {
+      if (rx) (x = s - 1 - x), (y = s - 1 - y);
+      [x, y] = [y, x];
+    }
+  }
+  return acc + d;
+}
+function pmFind(dir, id) {
+  let a = 0,
+    b = dir.length - 1,
+    k = -1;
+  while (a <= b) {
+    const m = (a + b) >> 1;
+    if (dir[m].id <= id) (k = m), (a = m + 1);
+    else b = m - 1;
+  }
+  const e = dir[k];
+  return e && (e.run === 0 || id < e.id + e.run) ? e : null;
+}
+async function omOpen(id) {
+  const u = await omRead(id, 0, 127),
+    v = new DataView(u.buffer),
+    n = o => Number(v.getBigUint64(o, true));
+  if (String.fromCharCode(...u.subarray(0, 7)) !== 'PMTiles' || u[7] !== 3) throw new Error(_t('to nie jest plik mapy'));
+  const h = {root: n(8), rootL: n(16), leaf: n(40), data: n(56), z0: u[100], z1: u[101], b: [102, 106, 110, 114].map(o => v.getInt32(o, true) / 1e7)}; // b: W, S, E, N
+  return {id, h, root: pmDir(await omGunzip(await omRead(id, h.root, h.rootL))), leaf: new Map()};
+}
+async function omFiles() {
+  // pliki map w telefonie, otwierane raz
+  if (OM_R) return OM_R;
+  const P0 = omPlug();
+  if (!P0) return (OM_R = []);
+  const out = [];
+  try {
+    for (const m of (await P0.list()).maps || [])
+      try {
+        out.push(await omOpen(m.id));
+      } catch (e) {
+        diag('mapa', 'Mapa offline ' + m.id + ': ' + ((e && e.message) || e), '');
+      }
+  } catch (e) {}
+  return (OM_R = out);
+}
+async function omLocal(z, x, y) {
+  for (const r of await omFiles()) {
+    if (z < r.h.z0 || z > r.h.z1) continue;
+    const n = 2 ** z,
+      lo = q => (q / n) * 360 - 180,
+      la = q => (Math.atan(Math.sinh(Math.PI * (1 - (2 * q) / n))) * 180) / Math.PI,
+      [W, S, E, N] = r.h.b;
+    if (lo(x) > E || lo(x + 1) < W || la(y + 1) > N || la(y) < S) continue;
+    const id = pmId(z, x, y);
+    let dir = r.root;
+    for (let lvl = 0; lvl < 4; lvl++) {
+      const e = pmFind(dir, id);
+      if (!e) break;
+      if (e.run) return omGunzip(await omRead(r.id, r.h.data + e.off, e.len));
+      let lf = r.leaf.get(e.off);
+      if (!lf) r.leaf.set(e.off, (lf = omRead(r.id, r.h.leaf + e.off, e.len).then(omGunzip).then(pmDir)));
+      dir = await lf;
+    }
+  }
+  return null;
+}
+async function omNet(z, x, y) {
+  if (navigator.onLine === false) return null;
+  const t = await vtTpl();
+  if (!t) return null;
+  const ac = new AbortController(),
+    tm = setTimeout(() => ac.abort(), 15000);
+  try {
+    const r = await fetch(t.replace('{z}', z).replace('{x}', x).replace('{y}', y), {signal: ac.signal});
+    return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(tm);
+  }
+}
+function omData(z, x, y) {
+  // kafel danych: z telefonu, a gdy go tam nie ma – z internetu (daleki widok odwrotnie: plik zna tylko swoje województwo)
+  const k = z + '/' + x + '/' + y;
+  let p = OM_T.get(k);
+  if (p) {
+    OM_T.delete(k);
+    OM_T.set(k, p);
+    return p;
+  }
+  p = (async () => {
+    const src = z < 9 ? [omNet, omLocal] : [omLocal, omNet];
+    for (const f of src) {
+      const u = await f(z, x, y);
+      if (u && u.length) return omParse(u);
+    }
+    OM_T.delete(k); // brak danych – przy następnym rysowaniu spróbuj ponownie
+    return null;
+  })();
+  p.catch(() => OM_T.delete(k));
+  OM_T.set(k, p);
+  while (OM_T.size > 40) OM_T.delete(OM_T.keys().next().value);
+  return p;
+}
+function omParse(u) {
+  // {warstwa: [{t: 1 punkt | 2 linia | 3 obszar, p: cechy, g: [[[x, y]…]…], b: [x0, y0, x1, y1]}]} – współrzędne 0–4096
+  const {layers, feat} = mvtDecode(u),
+    o = {};
+  layers.forEach(L => {
+    const k = 4096 / L.ext;
+    o[L.name] = L.feats.map(q => {
+      const f = feat(q),
+        p = {},
+        g = mvtRings(f.geom),
+        b = [1e9, 1e9, -1e9, -1e9];
+      for (let i = 0; i + 1 < f.tg.length; i += 2) p[L.keys[f.tg[i]]] = L.vals[f.tg[i + 1]];
+      g.forEach(r =>
+        r.forEach(a => {
+          if (k !== 1) (a[0] *= k), (a[1] *= k);
+          if (a[0] < b[0]) b[0] = a[0];
+          if (a[0] > b[2]) b[2] = a[0];
+          if (a[1] < b[1]) b[1] = a[1];
+          if (a[1] > b[3]) b[3] = a[1];
+        })
+      );
+      return {t: f.type, p, g, b};
+    });
+  });
+  o._lb = new Map(); // gotowe układy napisów: „z|wygląd|noc”
+  return o;
+}
+// ---- wyglądy (wybrane przez Pawła 22.12.2026: A zwykła, B2 turystyczna bez drzewek, C spokojna, D w słońcu) ----
+const OM_K = {
+  zwykla: [
+    {bg: '#f7f6f0', wood: '#cfe0be', grass: '#e2ecd0', farm: '#f3f0e2', wet: '#d6e6e0', sand: '#f2e8c4', res: '#efede6', water: '#a9cfe2', wl: '#7fb3cd', wt: '#3f7f9f', b: '#ddd8cc', bo: '#c4beb0', cas: '#b9b4a6', maj: '#f3b765', sec: '#f8dc8c', min: '#ffffff', tr: '#a77b3f', path: '#9a6a3a', cyc: '#3f78b5', rail: '#8c8c86', txt: '#2b3028', halo: '#fbfbf8', park: '#6d9a5a', num: '#8a8778'},
+    {bg: '#1f2420', wood: '#26382a', grass: '#2a3529', farm: '#242921', wet: '#26383a', sand: '#3a3626', res: '#292d29', water: '#24404f', wl: '#3d6a80', wt: '#7fb0c8', b: '#3a3f39', bo: '#4b5149', cas: '#141814', maj: '#b98b4c', sec: '#8f8148', min: '#5b625a', tr: '#a58a5c', path: '#a98f68', cyc: '#6f9fd0', rail: '#6d736b', txt: '#e6eadf', halo: '#1f2420', park: '#6f9a63', num: '#8e958a'}
+  ],
+  turyst: [
+    {bg: '#fbf7e6', wood: '#bfdea6', grass: '#d5e8ae', farm: '#fbf3cf', wet: '#bfe3d8', sand: '#f3dd9a', res: '#f3e6d3', water: '#86c5ea', wl: '#3f95cf', wt: '#1f6fa8', b: '#c9b49a', bo: '#9a8468', cas: '#8d7f63', maj: '#ea6a4a', sec: '#fbc54a', min: '#ffffff', tr: '#8a5a22', path: '#b0431e', cyc: '#2a63b8', rail: '#8c8c86', num: '#7a6a50', txt: '#26301f', halo: '#fffdf2', park: '#3f8a3a'},
+    {bg: '#22271f', wood: '#1f3d24', grass: '#2f4226', farm: '#2b2d1e', wet: '#1f3d3d', sand: '#4a4128', res: '#33322c', water: '#1d4d68', wl: '#4f9cc4', wt: '#8cc6e6', b: '#4c4438', bo: '#6b5f4c', cas: '#141814', maj: '#c9623f', sec: '#c79a3a', min: '#77765f', tr: '#d1a05c', path: '#d08a5a', cyc: '#7fb4ea', rail: '#6d736b', num: '#a39c86', txt: '#f0ecd9', halo: '#1b1f19', park: '#6f9a63'}
+  ],
+  spokoj: [
+    {bg: '#f8f8f6', wood: '#dde7d5', grass: '#e9f0e1', farm: '#f4f3ec', wet: '#e9f0ee', sand: '#f4f1e6', res: '#f3f3f0', water: '#c5dbe7', wl: '#8fb3c7', wt: '#5f8aa2', b: '#dddbd5', bo: '#bfbcb3', cas: '#b3b1a8', maj: '#ecd5a6', sec: '#f3e5bd', min: '#ffffff', tr: '#a08c68', path: '#a08c68', cyc: '#7f9fc2', rail: '#c4c4c0', num: '#8d8b81', txt: '#4c5048', halo: '#fbfbfa', park: '#b7cbb0'},
+    {bg: '#24272a', wood: '#272d2a', grass: '#282d2b', farm: '#252829', wet: '#262d2f', sand: '#2c2b28', res: '#282b2d', water: '#2a363e', wl: '#40535f', wt: '#7d97a6', b: '#303437', bo: '#3a3f42', cas: '#1d2022', maj: '#565b5f', sec: '#4b5054', min: '#3f4447', tr: '#6e695f', path: '#6e695f', cyc: '#5b7389', rail: '#4a4f52', num: '#7a8084', txt: '#aab0b3', halo: '#24272a', park: '#47564a'}
+  ],
+  slonce: [
+    {bg: '#ffffff', wood: '#a5d69a', grass: '#d3efb4', farm: '#fffbe3', wet: '#b4e6e0', sand: '#ffe694', res: '#f1f1ee', water: '#6cb8ee', wl: '#1c7cc7', wt: '#0b5a9a', b: '#b8b4aa', bo: '#6d695f', cas: '#4a473f', maj: '#ff8a2a', sec: '#ffd02e', min: '#ffffff', tr: '#7a3f00', path: '#a82a00', cyc: '#0b4fc0', rail: '#5c5c57', num: '#3d3a32', txt: '#000000', halo: '#ffffff', park: '#1d8a2a'},
+    {bg: '#0d0f0c', wood: '#12351a', grass: '#1c3015', farm: '#14160f', wet: '#0f3234', sand: '#3a3318', res: '#1b1c19', water: '#0b4c74', wl: '#4db4ee', wt: '#8fd2ff', b: '#4a4d47', bo: '#8b8f86', cas: '#000000', maj: '#ff9a3c', sec: '#ffd447', min: '#a9ada3', tr: '#ffb866', path: '#ff9a66', cyc: '#7cc0ff', rail: '#8b8f86', num: '#d4d7cd', txt: '#ffffff', halo: '#000000', park: '#6fce5f'}
+  ]
+};
+const OM_G = {zwykla: [1, 1, 1.4], turyst: [1.05, 1.03, 1.6], spokoj: [0.9, 0.95, 1], slonce: [1.3, 1.18, 2.2]}, // [grubość dróg, wielkość pisma, obwódka]
+  OM_W = {motorway: 7, trunk: 7, primary: 6.5, secondary: 6, tertiary: 5.4, minor: 4.6, service: 2.6, busway: 4, raceway: 4},
+  OM_POI = {fuel: '#b4552d', grocery: '#4f6d39', shop: '#4f6d39', place_of_worship: '#6b5a86', lodging: '#3f6f8f', campsite: '#3f6f8f', restaurant: '#b4552d', attraction: '#8a6a1f', monument: '#8a6a1f', castle: '#8a6a1f', museum: '#8a6a1f', shelter: '#7a5a36', picnic_site: '#7a5a36', drinking_water: '#2f7fa8', parking: '#3f6f8f', swimming_pool: '#2f7fa8', hospital: '#b4352d', pharmacy: '#4f6d39', fire_station: '#b4352d', police: '#3f6f8f', school: '#5d6259', railway: '#5d6259', post: '#8a6a1f'},
+  omRw = z => (z >= 19 ? 3.2 : z >= 18 ? 2.4 : z >= 17 ? 1.75 : z >= 16 ? 1.3 : z >= 15 ? 1 : z >= 14 ? 0.68 : z >= 13 ? 0.5 : z >= 12 ? 0.4 : 0.32);
+let OM_Q = Promise.resolve(); // kafle rysowane po kolei, z oddechem – palec na mapie nie czeka
+async function omTile(cv, c, k, alive) {
+  // rysuje kafel ekranowy 256 px (razy k); false = brak danych (napis „obszar niepobrany”)
+  // od zbliżenia 14 najdokładniejsze dane (drogi polne, ścieżki), dalej – kafel danych na 2×2 kafle ekranu (napisy mają więcej miejsca)
+  const dz = c.z >= 14 ? 14 : Math.max(0, c.z - 1),
+    q = 2 ** (c.z - dz),
+    dx = Math.floor(c.x / q),
+    dy = Math.floor(c.y / q),
+    T = await omData(dz, dx, dy);
+  if (T && document.fonts && document.fonts.load && !OM_K.font) {
+    OM_K.font = 1;
+    await Promise.all(['500', '600', '700'].map(w => document.fonts.load(w + ' 12px "OMM Outfit"', 'Łó').catch(() => {})));
+  }
+  const turn = OM_Q;
+  let free;
+  OM_Q = new Promise(r => (free = r));
+  await turn;
+  try {
+    if (alive && !alive()) return true; // kafel już zniknął z mapy
+    const sty = omSty(),
+      night = document.documentElement.classList.contains('mnight') ? 1 : 0,
+      x = cv.getContext('2d');
+    if (!T) return omEmpty(x, c, k, OM_K[sty][night]), false;
+    omPaint(x, T, c, dz, dx * q, dy * q, k, sty, night);
+    return true;
+  } finally {
+    setTimeout(free);
+  }
+}
+function omEmpty(x, c, k, K) {
+  x.setTransform(k, 0, 0, k, 0, 0);
+  x.fillStyle = K.bg;
+  x.fillRect(0, 0, 256, 256);
+  x.strokeStyle = K.num;
+  x.globalAlpha = 0.18;
+  x.lineWidth = 1;
+  x.beginPath();
+  for (let i = -256; i < 256; i += 32) x.moveTo(i, 256), x.lineTo(i + 256, 0);
+  x.stroke();
+  x.globalAlpha = 1;
+  if ((c.x + c.y) % 2) return;
+  x.fillStyle = K.txt;
+  x.font = '500 12px "OMM Outfit", sans-serif';
+  x.textAlign = 'center';
+  x.fillText(_t('Obszar niepobrany'), 128, 124);
+  x.fillText(_t('– potrzebny internet'), 128, 140);
+}
+function omPaint(x, T, c, dz, tx, ty, k, sty, night) {
+  const K = OM_K[sty][night],
+    [G, TS, CAS] = OM_G[sty],
+    z = c.z,
+    S = 256 * 2 ** (z - dz), // px ekranu na kafel danych
+    u = 4096 / S, // jednostek danych na px
+    ox = (c.x - tx) * 256,
+    oy = (c.y - ty) * 256,
+    m = 14 * u,
+    vb = [ox * u - m, oy * u - m, (ox + 256) * u + m, (oy + 256) * u + m],
+    F = l => (T[l] || []).filter(f => f.b[0] <= vb[2] && f.b[2] >= vb[0] && f.b[1] <= vb[3] && f.b[3] >= vb[1]);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.fillStyle = K.bg;
+  x.fillRect(0, 0, 256 * k, 256 * k);
+  x.setTransform(k / u, 0, 0, k / u, -ox * k, -oy * k);
+  x.lineJoin = 'round';
+  const path = f => {
+      if (f.d) return f.d;
+      const d = new Path2D();
+      f.g.forEach(r => r.forEach((q, i) => (i ? d.lineTo(q[0], q[1]) : d.moveTo(q[0], q[1]))));
+      return (f.d = d);
+    },
+    fill = (f, col) => ((x.fillStyle = col), x.fill(path(f), 'evenodd')),
+    line = (f, col, w, da) => {
+      x.strokeStyle = col;
+      x.lineWidth = w * u;
+      x.lineCap = da ? 'butt' : 'round';
+      x.setLineDash(da ? da.map(v => v * u) : []);
+      x.stroke(path(f));
+    };
+  const lu = F('landuse');
+  lu.forEach(f => /residential|industrial|commercial|retail|suburb|quarter|neighbourhood/.test(f.p.class) && fill(f, K.res));
+  F('landcover').forEach(f => fill(f, {wood: K.wood, grass: K.grass, farmland: K.farm, wetland: K.wet, sand: K.sand}[f.p.class] || K.grass));
+  lu.forEach(f => /cemetery|pitch|playground/.test(f.p.class) && fill(f, K.grass));
+  if (z >= 11) F('park').forEach(f => f.t === 3 && line(f, K.park + '99', z >= 14 ? 2 : 1.2, [7, 4]));
+  F('water').forEach(f => f.t === 3 && fill(f, K.water));
+  F('waterway').forEach(f => line(f, K.wl, (f.p.class === 'river' ? 3 : 1.3) * Math.min(1.6, omRw(z) + 0.2)));
+  if (z >= 14)
+    F('building').forEach(f => {
+      fill(f, K.b);
+      if (z >= 15) line(f, K.bo, sty === 'slonce' ? 0.9 : 0.6);
+    });
+  F('boundary').forEach(f => f.p.admin_level <= 4 && line(f, K.num, f.p.admin_level <= 2 ? 1.6 : 0.9, [8, 4, 2, 4]));
+  const rw = omRw(z) * G,
+    tr = F('transportation').filter(f => f.t === 2),
+    big = /motorway|trunk|primary/,
+    mid = /secondary|tertiary/,
+    W = f => (OM_W[f.p.class] ? Math.max(OM_W[f.p.class] * rw, 0.7) : 0),
+    foot = Math.max(0.75, Math.min(1.5, omRw(z))) * G * (sty === 'turyst' ? 1.15 : 1);
+  if (z >= 12) tr.forEach(f => W(f) && line(f, K.cas, W(f) + CAS * Math.min(1, omRw(z) + 0.2)));
+  if (z >= 13)
+    tr.forEach(f => {
+      if (f.p.class === 'track') line(f, K.tr, 1.5 * foot, [7, 3]);
+      else if (f.p.class === 'path') f.p.subclass === 'cycleway' || f.p.bicycle === 'designated' ? line(f, K.cyc, 1.6 * foot, [5, 2.5]) : line(f, K.path, 1.3 * foot, [2.5, 2.5]);
+    });
+  tr.forEach(f => W(f) && !big.test(f.p.class) && line(f, mid.test(f.p.class) ? K.sec : K.min, W(f)));
+  tr.forEach(f => W(f) && big.test(f.p.class) && line(f, K.maj, W(f)));
+  tr.forEach(f => {
+    if (!/rail|transit/.test(f.p.class) || z < 10) return;
+    line(f, K.rail, z >= 14 ? 2.4 : 1.4);
+    if (z >= 14) line(f, K.bg, 1.2, [6, 6]);
+  });
+  // napisy
+  x.setTransform(k, 0, 0, k, -ox * k, -oy * k);
+  x.setLineDash([]);
+  x.lineCap = 'round';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  omLabels(x, T, z, S, sty, night).forEach(o => {
+    if (o.b[0] > ox + 260 || o.b[2] < ox - 4 || o.b[1] > oy + 260 || o.b[3] < oy - 4) return;
+    if (o.r) {
+      x.beginPath();
+      x.arc(o.x, o.y, o.r, 0, 7);
+      x.fillStyle = o.c;
+      x.fill();
+      x.lineWidth = 1.4;
+      x.strokeStyle = K.halo;
+      x.stroke();
+      return;
+    }
+    x.font = o.f;
+    x.lineWidth = 3;
+    x.strokeStyle = K.halo;
+    x.fillStyle = o.c;
+    if (o.a) {
+      x.save();
+      x.translate(o.x, o.y);
+      x.rotate(o.a);
+      x.strokeText(o.s, 0, 0);
+      x.fillText(o.s, 0, 0);
+      x.restore();
+    } else {
+      x.strokeText(o.s, o.x, o.y);
+      x.fillText(o.s, o.x, o.y);
+    }
+  });
+}
+function omLabels(x, T, z, S, sty, night) {
+  // układ napisów liczony raz na kafel danych (współrzędne px w kaflu); każdy napis mieści się w swoim kaflu,
+  // więc nic nie jest ucięte na granicy kafli ekranowych
+  const key = z + '|' + sty + '|' + night;
+  if (T._lb.has(key)) return T._lb.get(key);
+  const K = OM_K[sty][night],
+    TS = OM_G[sty][1] * (z >= 18 ? 1.2 : z >= 17 ? 1.12 : z >= 16 ? 1.05 : 1),
+    out = [],
+    box = [],
+    k = S / 4096,
+    by = l => T[l] || [],
+    pt = f => {
+      const q = f.g[0] && f.g[0][0];
+      return q && q[0] >= 0 && q[0] < 4096 && q[1] >= 0 && q[1] < 4096 ? [q[0] * k, q[1] * k] : null;
+    },
+    free = (a, b, c, d) => {
+      if (a < 1 || b < 1 || c > S - 1 || d > S - 1) return false;
+      for (const q of box) if (a < q[2] && c > q[0] && b < q[3] && d > q[1]) return false;
+      box.push([a, b, c, d]);
+      return true;
+    },
+    txt = (s, a, b, fs, wt, col, clamp) => {
+      fs *= TS;
+      if (sty === 'slonce') wt = Math.min(700, wt + 200);
+      const f = wt + ' ' + fs.toFixed(1) + 'px "OMM Outfit", sans-serif';
+      x.font = f;
+      const w = x.measureText(s).width / 2 + 3,
+        h0 = fs * 0.62;
+      if (clamp) (a = Math.max(w + 1, Math.min(S - w - 1, a))), (b = Math.max(h0 + 1, Math.min(S - h0 - 1, b)));
+      if (!free(a - w, b - h0, a + w, b + h0)) return false;
+      out.push({s, x: a, y: b, f, c: col, b: [a - w, b - h0, a + w, b + h0]});
+      return true;
+    },
+    nm = p => (LANG === 'pl' && p['name:pl']) || p.name || p['name:latin'] || '';
+  x.save();
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  // miejscowości
+  const PC = {continent: [0, 1, 0], country: [1, 2, 15], state: [2, 5, 12], province: [2, 5, 12], city: [3, 5, 17], town: [4, 8, 14.5], village: [5, 11, 13], suburb: [6, 12, 13], borough: [6, 12, 13], quarter: [7, 13, 12.5], neighbourhood: [8, 14, 12.5], hamlet: [7, 12, 12.5], isolated_dwelling: [9, 14, 11.5], island: [7, 12, 12]};
+  by('place')
+    .map(f => [PC[f.p.class], f])
+    .filter(([c, f]) => c && c[2] && z >= c[1] && nm(f.p))
+    .sort((a, b) => a[0][0] - b[0][0] || (a[1].p.rank || 99) - (b[1].p.rank || 99))
+    .forEach(([c, f]) => {
+      const q = pt(f);
+      if (!q || (c[0] < 3 && z > 8) || (c[0] === 3 && z > 15)) return;
+      const fs = c[2] + (z >= 14 && c[0] < 6 ? 4 : z >= 14 ? 1.5 : 0);
+      txt(nm(f.p), q[0], q[1], Math.min(fs, 19), 600, K.txt, true);
+    });
+  if (z >= 11) by('mountain_peak').forEach(f => {
+    const q = pt(f);
+    if (q && nm(f.p)) txt('▲ ' + nm(f.p) + (f.p.ele ? ' ' + f.p.ele : ''), q[0], q[1], 11, 600, K.tr);
+  });
+  // punkty: sklepy, kościoły, stacje…
+  if (z >= 15)
+    by('poi')
+      .filter(f => OM_POI[f.p.class])
+      .sort((a, b) => (a.p.rank || 99) - (b.p.rank || 99))
+      .forEach(f => {
+        const q = pt(f);
+        if (!q || !free(q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5)) return;
+        out.push({r: z >= 17 ? 4.6 : 3.6, x: q[0], y: q[1], c: OM_POI[f.p.class], b: [q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6]});
+        const n = nm(f.p);
+        if (n && n.length < 30 && f.p.class !== 'parking') txt(n, q[0], q[1] + 12, 10.5, 500, K.txt);
+      });
+  // ulice i numery dróg – wzdłuż linii, w najdłuższym kawałku; na dużym zbliżeniu powtarzane
+  const last = new Map();
+  if (z >= 11)
+    by('transportation_name')
+      .slice()
+      .sort((a, b) => (OM_W[b.p.class] || 1) - (OM_W[a.p.class] || 1))
+      .forEach(f => {
+        const s = z < 14 ? f.p.ref : nm(f.p) || f.p.ref;
+        if (!s) return;
+        const L0 = f.g.slice().sort((a, b) => b.length - a.length)[0];
+        if (!L0 || L0.length < 2) return;
+        const D = [0];
+        for (let i = 1; i < L0.length; i++) D.push(D[i - 1] + Math.hypot(L0[i][0] - L0[i - 1][0], L0[i][1] - L0[i - 1][1]) * k);
+        const tot = D[D.length - 1],
+          fs = 11 * TS,
+          fo = (sty === 'slonce' ? 700 : 500) + ' ' + fs.toFixed(1) + 'px "OMM Outfit", sans-serif';
+        x.font = fo;
+        const w = x.measureText(s).width;
+        if (tot < w + 12) return;
+        const n = Math.max(1, Math.round(tot / 420)),
+          fr = n === 1 ? [0.5, 0.3, 0.7] : Array.from({length: n}, (_, i) => (i + 0.5) / n);
+        for (const t of fr) {
+          const at = v => {
+              let i = D.findIndex(d => d >= v);
+              if (i < 1) i = 1;
+              const r = (v - D[i - 1]) / (D[i] - D[i - 1] || 1);
+              return [(L0[i - 1][0] + (L0[i][0] - L0[i - 1][0]) * r) * k, (L0[i - 1][1] + (L0[i][1] - L0[i - 1][1]) * r) * k];
+            },
+            A = at(Math.max(0, tot * t - w / 2)),
+            B = at(Math.min(tot, tot * t + w / 2)),
+            M = at(tot * t),
+            a = (A[0] + B[0]) / 2,
+            b = (A[1] + B[1]) / 2;
+          if (Math.hypot(A[0] - B[0], A[1] - B[1]) < w * 0.9 || Math.hypot(M[0] - a, M[1] - b) > 5) continue; // zakręt – napis nie leżałby na ulicy
+          if ((last.get(s) || []).some(q => Math.hypot(q[0] - a, q[1] - b) < 260)) continue;
+          let an = Math.atan2(B[1] - A[1], B[0] - A[0]);
+          if (an > Math.PI / 2) an -= Math.PI;
+          if (an < -Math.PI / 2) an += Math.PI;
+          const hw = (Math.abs(Math.cos(an)) * w) / 2 + 6,
+            hh = (Math.abs(Math.sin(an)) * w) / 2 + 6;
+          if (!free(a - hw, b - hh, a + hw, b + hh)) continue;
+          out.push({s, x: a, y: b, a: an || 1e-9, f: fo, c: K.txt, b: [a - hw, b - hh, a + hw, b + hh]});
+          last.set(s, [...(last.get(s) || []), [a, b]]);
+          if (n === 1) break;
+        }
+      });
+  if (z >= 15)
+    by('housenumber').forEach(f => {
+      const q = pt(f);
+      if (q && f.p.housenumber) txt(String(f.p.housenumber).slice(0, 8), q[0], q[1], z >= 17 ? 10 : 8.5, z >= 17 ? 500 : 400, K.num);
+    });
+  by('water_name').forEach(f => {
+    const q = f.t === 1 && pt(f);
+    if (q && nm(f.p)) txt(nm(f.p), q[0], q[1], 11, 500, K.wt);
+  });
+  x.restore();
+  if (T._lb.size > 3) T._lb.delete(T._lb.keys().next().value);
+  T._lb.set(key, out);
+  return out;
+}
+// ---- menu Podkład: wygląd i pobrane obszary ----
+function omSwatch(sty) {
+  // mała próbka wyglądu: las, woda, droga, ścieżka
+  const c = document.createElement('canvas'),
+    K = OM_K[sty][document.documentElement.classList.contains('mnight') ? 1 : 0],
+    x = c.getContext('2d');
+  c.width = c.height = 68;
+  x.fillStyle = K.bg;
+  x.fillRect(0, 0, 68, 68);
+  x.fillStyle = K.wood;
+  x.fillRect(0, 0, 68, 30);
+  x.fillStyle = K.water;
+  x.beginPath();
+  x.arc(12, 60, 20, 0, 7);
+  x.fill();
+  const l = (col, w, d, y0, y1) => {
+    x.strokeStyle = col;
+    x.lineWidth = w;
+    x.setLineDash(d);
+    x.beginPath();
+    x.moveTo(-4, y0);
+    x.lineTo(72, y1);
+    x.stroke();
+  };
+  l(K.cas, 13, [], 40, 26);
+  l(K.sec, 9, [], 40, 26);
+  l(K.path, 3, [6, 5], 6, 18);
+  return c;
+}
+function omRow() {
+  const w = h('div', 'omrow'),
+    g = h('div', 'omst');
+  OM_STY.forEach(([k, t]) => {
+    const b = B('', () => {
+      localStorage.setItem('omm-off-styl', k);
+      omRedraw();
+      buildBMenu();
+    }, k === omSty() ? 'on' : '');
+    b.append(omSwatch(k), h('span', null, t));
+    g.append(b);
+  });
+  w.append(g, BI('dl', _t('Pobrane obszary…'), () => (($('bmenu').style.display = 'none'), omDlg())));
+  return w;
+}
+const omMB = b => Math.max(1, Math.round(b / 1048576)) + ' MB';
+async function omSpis() {
+  // spis map do pobrania (wydanie na GitHubie – tylko natywnie, przeglądarka nie dostałaby zgody serwera)
+  const H = plug('CapacitorHttp');
+  if (!H) return null;
+  const r = await H.get({url: OM_SPIS, connectTimeout: 15000, readTimeout: 15000});
+  if (r.status >= 400) throw new Error('HTTP ' + r.status);
+  const j = typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
+  return ((j && j.mapy) || []).filter(m => m && OM_N[m.id] && /^[0-9a-f]{64}$/.test(m.sha256) && m.bajty > 0);
+}
+async function omGet(m) {
+  // pobranie mapy w tle – okno można zamknąć, postęp zostaje w oknie i na dole ekranu
+  const P0 = omPlug();
+  if (!P0 || OM_DL) return;
+  try {
+    const c = navigator.connection;
+    if (c && c.type === 'cellular' && !(await askYes(_t('Telefon korzysta z internetu komórkowego. Pobrać ') + omMB(m.bajty) + '?', _t('Pobierz')))) return;
+  } catch (e) {}
+  OM_DL = {id: m.id, done: 0, total: m.bajty};
+  if (OM_DRAW) OM_DRAW();
+  let ls = null;
+  try {
+    ls = await P0.addListener('postep', e => {
+      if (!OM_DL) return;
+      Object.assign(OM_DL, e);
+      if (OM_DRAW) OM_DRAW(true);
+    });
+    await P0.download({id: m.id, sha256: m.sha256, bytes: m.bajty});
+    omMetaSet({...omMeta(), [m.id]: {sha256: m.sha256, data: m.data, bajty: m.bajty}});
+    OM_R = null;
+    OM_T.clear();
+    omRedraw();
+    diag('mapa', 'Mapa offline pobrana: ' + m.id, omMB(m.bajty) + ' · ' + m.data);
+    if (curBase && curBase._om) toastMsg(_t('Mapa pobrana: ') + OM_N[m.id] + _t('. Działa już bez internetu.'));
+    else toastAct(_t('Mapa pobrana: ') + OM_N[m.id], _t('Pokaż ją'), () => setBase('Mapa offline'));
+  } catch (e) {
+    const t = String((e && e.message) || e);
+    diag('mapa', 'Mapa offline – pobieranie: ' + t, m.id);
+    toastMsg(/PRZERWANO/.test((e && e.code) || '') ? _t('Przerwano. Następnym razem pobieranie ruszy od tego miejsca.') : _t('Nie udało się pobrać mapy: ') + t);
+  } finally {
+    if (ls && ls.remove) ls.remove();
+    OM_DL = null;
+    if (OM_DRAW) OM_DRAW();
+  }
+}
+async function omDlg() {
+  let L0 = null,
+    err = '',
+    inst = {};
+  const w = h('div', 'omd'),
+    P0 = omPlug();
+  const files = async () => {
+    inst = {};
+    if (P0) ((await P0.list()).maps || []).forEach(m => (inst[m.id] = m));
+  };
+  const draw = step => {
+    if (step && OM_DL) {
+      // sam postęp – bez przebudowy przycisków pod palcem
+      const i = w.querySelector('.ompr i'),
+        s = w.querySelector('.omps');
+      if (i && s) {
+        i.style.width = ((OM_DL.done / OM_DL.total) * 100).toFixed(1) + '%';
+        s.textContent = OM_DL.check ? _t('Sprawdzam plik…') : _t('Pobieram: ') + omMB(OM_DL.done) + ' / ' + omMB(OM_DL.total);
+        return;
+      }
+    }
+    w.innerHTML = '';
+    w.append(h('p', null, _t('Mapa zapisana w telefonie działa bez internetu. Miejsca spoza pobranego obszaru doczytują się z sieci.')));
+    if (!P0) return void w.append(h('p', null, _t('Pobieranie działa w aplikacji na telefonie (od wersji v164).')));
+    const ids = [...new Set([...(L0 || []).map(m => m.id), ...Object.keys(inst)])];
+    ids.forEach(id => {
+      const m = (L0 || []).find(q => q.id === id),
+        on = inst[id],
+        mt = omMeta()[id],
+        fresh = on && m && mt && mt.sha256 !== m.sha256,
+        c = h('div', 'omreg'),
+        bs = h('div', 'ombts');
+      c.append(h('b', null, OM_N[id] || id));
+      if (OM_DL && OM_DL.id === id) {
+        const pr = h('div', 'ompr');
+        pr.append(h('i'));
+        c.append(h('small', 'omps'), pr);
+        bs.append(BI('x', _t('Przerwij'), () => P0.cancel()));
+      } else if (on) {
+        c.append(h('small', null, _t('W telefonie · ') + omMB(on.bytes) + (mt && mt.data ? _t(' · dane z ') + new Date(mt.data).toLocaleDateString(LOC) : '')));
+        if (fresh) bs.append(BI('restore', _t('Pobierz nowszą') + ' (' + omMB(m.bajty) + ')', () => omGet(m), 'okb'));
+        if (!(curBase && curBase._om)) bs.append(BI('layer', _t('Włącz mapę'), () => (setBase('Mapa offline'), draw()), fresh ? '' : 'okb'));
+        bs.append(
+          BI('del', _t('Usuń'), async () => {
+            if (!(await askYes(_t('Usunąć mapę „') + (OM_N[id] || id) + _t('” z telefonu? Możesz ją pobrać ponownie.'), _t('Usuń'), true))) return;
+            await P0.remove({id});
+            const o = omMeta();
+            delete o[id];
+            omMetaSet(o);
+            OM_R = null;
+            OM_T.clear();
+            omRedraw();
+            await files();
+            draw();
+          }, 'danger')
+        );
+      } else {
+        c.append(h('small', null, omMB(m.bajty) + _t(' · dane z ') + new Date(m.data).toLocaleDateString(LOC)));
+        bs.append(BI('dl', _t('Pobierz'), () => omGet(m), 'okb'));
+      }
+      c.append(bs);
+      w.append(c);
+    });
+    if (!ids.length || err) w.append(h('p', null, err || _t('Sprawdzam, co można pobrać…')));
+    w.append(h('p', null, _t('W trakcie pobierania nie zamykaj OMM. Przerwane pobieranie ruszy później od tego samego miejsca. Szukanie adresów i wyznaczanie tras nadal wymaga internetu.')));
+    if (OM_DL) draw(true);
+  };
+  OM_DRAW = async step => {
+    if (!step) await files().catch(() => {});
+    draw(step);
+  };
+  await files().catch(() => {});
+  draw();
+  if (P0)
+    omSpis()
+      .then(r => (L0 = r || []))
+      .catch(e => ((L0 = []), (err = navigator.onLine === false ? _t('Brak internetu – nie widać listy map do pobrania.') : _t('Nie udało się pobrać listy map: ') + ((e && e.message) || e))))
+      .then(() => draw());
+  await dlg({title: _t('Mapy offline'), body: () => w, btns: [{t: _t('Zamknij'), v: null}]});
+  OM_DRAW = null;
+}
+// brak internetu, a mapa jest w telefonie – podpowiedź jednym dotknięciem (nie w trakcie jazdy ani nagrywania)
+window.addEventListener('offline', () => {
+  if (NAV || REC || (curBase && curBase._om) || !Object.keys(omMeta()).length) return;
+  toastAct(_t('Brak internetu'), _t('Włącz mapę offline'), () => setBase('Mapa offline'));
+});
 // v109 (pkt 280): ocena otoczenia – waga obszaru: 1 = zieleń, przez którą się jedzie (park, las, łąka, zieleniec,
 // rezerwat, zarośla); 0,5 = miłe sąsiedztwo, nie cel (ogródki działkowe, ogrody, trawniki, cmentarze, pola, woda);
 // ujemne = brzydko (przemysł, kolej, handel). Do tego duże ulice (linie) – jazda wzdłuż nich to minus.
@@ -52713,6 +53497,7 @@ function memTrim(why, hard) {
     });
   } catch (e) {}
   if (hard) MEM_HARD = true;
+  OM_T.clear();
   diag('pamiec', why, n + _t(' kafli w pamięci') + (hard ? _t(' – zwolnione') : _t(' – przycięte do widoku')));
 }
 // v147 (pkt 517): po wybudzeniu ekranu / powrocie do OMM w nawigacji mapa od razu ustawiona i z kaflami – kamera na
@@ -65082,6 +65867,7 @@ function settingsDlg(keep, old) {
     if (await askYes(_t('Przywrócić fabryczny układ poleceń dla trybu ') + (isW() ? _t('Praca') : _t('Prywatny')) + '?')) (sklReset(), toastMsg(_t('Przywrócono układ fabryczny')));
   });
   to('mapa');
+  lnk('dl', _t('Mapy offline'), _t('Pobierz województwo do telefonu – mapa działa bez internetu'), () => omDlg());
   lnk('layer', _t('Podkłady i nakładki w menu'), _t('Co jest na liście pod ikoną warstw, kolejność i podkład startowy'), () => idz('mapy'));
   to('mapy');
   sec.append(
