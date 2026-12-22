@@ -10414,6 +10414,37 @@ body.rectrk .leaflet-trkP-pane, body.rectrk .leaflet-trkW-pane { display: block 
 .bxp .bxb { overflow: auto; flex: 1 1 auto; min-height: 60px; padding-top: 4px; }
 .bxp .bxbt { display: flex; justify-content: space-around; border-top: 1px solid var(--line); padding-top: 4px; }
 body.boxed #fin, body.boxed #tools, body.boxed #tpal, body.boxed #sklchips, body.boxed #skgb { display: none !important; }
+/* v163 (pkt 597–607): podpisy pól na mapie, długości boków, przyciski w pasku rysowania, okna w stylu aplikacji */
+.plb { pointer-events: none !important; }
+.plb > div { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; font: 700 13px/1.2 var(--ff), sans-serif; color: #202124; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 1px 2px #fff; }
+.plb.ico > div { transform: translate(-50%, 16px); }
+.plb small { display: block; font-size: 12px; font-weight: 600; }
+.sdl { pointer-events: none !important; }
+.sdl > div { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 11.5px/1 var(--ff), sans-serif; color: #202124; background: rgba(255, 255, 255, 0.9); border-radius: 6px; padding: 3px 5px; box-shadow: 0 1px 2px #0005; }
+#ibts { display: none; gap: 8px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+#ibts.on { display: flex; }
+#ibts button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--txt); font: 600 13.5px var(--ff), sans-serif; }
+#ibts button[hidden] { display: none; }
+#ibts button:disabled { opacity: 0.5; }
+.bxp { background: var(--bg, #fff) !important; }
+.bxp .bxbt button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 0; min-height: 46px; border: 0 !important; background: transparent !important; color: var(--txt) !important; font: 600 14px var(--ff), sans-serif !important; }
+.bxp .lged input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--txt); font: 15px var(--ff), sans-serif; box-sizing: border-box; }
+.bxp label { margin-top: 8px; }
+body.popon .skllb { display: none !important; }
+.serb { display: flex !important; width: 100%; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 8px 0 2px !important; }
+.shn { display: flex; flex-direction: column; gap: 8px; }
+.shn .shnd { font-size: 14px; color: var(--sub); }
+.shn label.shck { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14.5px; }
+.shn label.shck input { width: 22px; height: 22px; flex: none; margin: 0; }
+.exl { display: flex; flex-direction: column; gap: 8px; }
+.exl > button, .lyd .lyda > button, .lyd .ctlw > button.bic { display: flex !important; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 12px !important; background: transparent !important; color: var(--txt) !important; font: 500 14.5px var(--ff), sans-serif !important; text-align: left; }
+.exl > button > svg { width: 20px !important; height: 20px !important; flex: none; }
+.exl > button .ic, .lyd .lyda > button .ic, .lyd .ctlw > button .ic { flex: none; }
+.exl > button span b { display: block; font-weight: 600; }
+.exl > button span small { display: block; font-size: 12.5px; color: var(--sub); margin-top: 1px; }
+.lyd .ctlw > button.bic span { font: inherit !important; }
+.lyd .lyda > button.danger { color: #d93025 !important; }
+.lyd .lyda { flex-direction: column; }
 .vh.tip { background: rgba(255, 255, 255, 0.85) !important; color: #c62828; border: 2px solid #c62828 !important; display: grid; place-items: center; width: 30px !important; height: 30px !important; margin: -2px; }
 .vh.mv { background: #fff !important; color: #202124; border: 2px solid #202124 !important; display: grid; place-items: center; width: 30px !important; height: 30px !important; margin: -2px; box-shadow: 0 1px 4px #0006; }
 /* v129 (pkt 409): grupy w menu podkładów i nakładek – nagłówek zwijany, wiersze z „zebrą” i liniami */
@@ -10619,7 +10650,7 @@ html.sk-krawedzie #ktabs button { padding: 0 10px !important; gap: 6px; font-siz
 <div id="fchip"><button id="fchipb"></button><button id="fchipx" title="Pokaż wszystko">✕</button></div>
 <button id="mchip" title="Mapa i widok"></button>
 <div id="fcchip"><button id="fcchipb">Pokaż wszystko</button></div>
-<div id="info"><span id="itx"></span><button id="pbtn">Profil ▲</button><button id="cmeb">📡 Moja pozycja</button></div>
+<div id="info"><span id="itx"></span><button id="pbtn">Profil ▲</button><button id="cmeb">📡 Moja pozycja</button><span id="ibts"><button id="gbtn"></button><button id="rbtn"></button></span></div>
 <div id="prof"><div class="ph"><b>Profil wysokości</b><button id="pclose" title="Zamknij">✕</button></div><svg id="psv"></svg><div id="pread"></div><div id="pst"></div></div>
 <button class="ib" id="bbtn" title="Podkład mapy"><svg viewBox="-0.5 -0.5 49 27"><path fill="currentColor" d="M29.1 17.8L28.5 20.1L28.3 18.5L29.1 17.8ZM41.5 17.8L42.8 20.2L42.4 22.4L41.2 22.5L40.8 21.5L40.5 21.9L39.9 21.2L37.7 21.8L37.6 19.4L38.5 19.0L39.2 17.9L39.7 18.0L40.0 17.3L40.6 17.4L40.5 18.0L41.1 18.6L41.4 17.3L41.5 17.8ZM40.3 15.4L40.5 15.8L40.8 15.5L41.7 15.9L42.5 17.2L41.7 16.6L40.7 16.8L40.8 16.2L39.8 15.3L40.3 15.4ZM38.1 14.8L37.9 15.9L37.1 15.7L36.9 14.9L38.0 13.8L38.1 14.8ZM46.4 1.8L47.7 2.3L47.3 2.7L46.4 2.4L46.1 2.6L46.3 3.0L44.2 3.5L43.3 5.2L43.2 4.1L44.3 3.0L43.1 3.7L41.4 3.7L40.4 4.5L41.3 5.0L40.8 6.1L39.4 7.4L39.6 8.3L39.3 8.5L39.1 7.5L38.5 7.6L38.6 7.2L38.1 7.5L38.7 7.9L38.3 8.4L38.6 9.7L37.9 10.7L36.5 11.3L37.0 12.5L36.4 13.5L35.7 12.5L36.3 14.9L34.6 10.7L33.1 12.0L32.7 13.6L32.1 11.0L31.2 10.2L30.1 10.1L28.8 9.3L29.3 10.5L29.9 10.0L30.4 10.8L29.8 11.8L28.2 12.7L26.7 9.3L28.1 12.9L29.2 13.1L27.6 16.0L27.8 18.0L27.0 19.0L26.7 20.7L25.8 21.7L24.9 21.8L24.0 18.6L24.2 17.2L23.7 14.4L23.0 13.9L21.2 14.2L20.2 12.8L20.1 10.9L21.6 8.2L23.7 7.9L23.8 8.6L24.9 9.3L25.3 8.8L26.9 9.1L27.2 8.0L26.1 8.0L25.9 7.5L28.0 7.0L27.3 6.4L27.6 6.0L26.9 6.5L26.5 6.1L26.2 7.2L25.4 7.3L25.4 8.1L24.2 6.3L24.9 7.3L24.5 7.8L23.6 6.5L22.8 6.8L22.1 8.0L21.2 8.0L21.1 6.8L22.2 6.6L21.8 5.7L23.5 4.7L23.5 4.1L23.9 4.7L25.0 4.6L25.5 3.7L26.3 3.5L25.2 3.4L25.8 2.5L25.4 2.4L24.1 4.4L23.8 3.6L23.2 3.8L23.2 3.0L25.7 1.4L27.8 2.0L27.7 2.3L26.8 2.2L27.3 2.7L28.3 2.3L28.2 1.8L28.6 2.2L30.5 1.6L31.5 1.9L31.3 1.4L32.1 1.0L32.1 2.3L32.4 1.0L33.3 1.2L33.1 0.8L36.3 0.1L37.6 0.4L37.0 0.7L39.3 0.9L39.9 1.4L41.1 1.0L46.4 1.8ZM10.3 1.6L10.8 2.1L11.4 1.6L11.6 2.0L10.0 3.1L10.1 4.1L11.4 4.4L11.7 5.2L12.2 4.2L12.0 3.0L12.6 3.0L13.4 3.8L13.8 3.4L15.0 5.0L13.5 5.4L12.9 6.0L13.7 5.6L13.8 6.2L14.4 6.2L13.7 6.7L13.8 6.3L13.4 6.4L12.3 7.9L12.2 7.5L12.3 8.2L11.6 9.0L11.7 10.2L11.2 9.3L9.5 9.6L9.6 11.4L10.1 11.5L10.8 11.0L10.5 12.1L11.3 12.2L11.5 13.4L12.2 13.5L12.8 12.7L12.8 13.4L13.1 12.8L14.1 13.1L15.6 14.3L15.7 15.1L17.1 15.7L17.8 16.6L16.9 19.4L16.0 20.0L15.2 21.8L14.6 21.7L14.8 22.3L13.7 23.1L13.6 24.5L12.9 25.6L12.4 25.3L12.3 24.2L13.0 19.0L11.6 16.3L12.0 13.5L11.6 13.7L10.7 12.6L8.6 11.6L7.2 9.0L7.8 10.6L7.4 10.3L5.8 7.3L6.0 5.6L4.5 3.9L2.8 3.3L2.2 3.7L2.3 3.2L0.4 4.6L1.5 3.7L0.4 3.4L1.0 2.6L0.2 2.5ZM0.2 2.3L0.8 2.3L0.2 1.9L1.5 1.3L7.9 2.1L9.6 2.1L9.7 1.2L10.3 1.6ZM7.2 0.9L8.2 1.0L8.9 1.6L6.9 1.7L7.4 1.5L6.5 1.2L7.2 0.9ZM10.9 0.9L12.8 1.3L14.1 2.3L13.3 2.3L13.6 3.1L12.0 2.7L12.7 2.0L10.6 1.5L10.4 1.1L10.9 0.9ZM18.8 0.0L20.8 0.0L19.7 0.0L20.0 0.0L19.5 0.3L19.8 0.7L19.1 1.1L19.5 1.4L18.9 1.5L19.4 1.5L17.1 2.4L16.4 3.5L15.5 2.8L15.2 2.1L15.6 1.6L15.1 1.6L15.5 1.4L14.6 0.5L12.6 0.0L18.8 0.0Z"/></svg><span>Mapa</span></button>
 <button class="ib" id="gps" title="Moja pozycja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -10658,7 +10689,7 @@ html.sk-krawedzie #ktabs button { padding: 0 10px !important; gap: 6px; font-siz
   <div id="sh"><button id="modeb" title="Przełącz tryb: prywatny / praca"></button><span class="shsp"></span><button id="setb" class="ibt" title="Ustawienia" aria-label="Ustawienia"></button><button id="infob" class="ibt" title="O aplikacji" aria-label="O aplikacji"></button><button id="closes" class="ibt" title="Zamknij" aria-label="Zamknij"></button></div>
   <div id="stabs" class="atabs"><div class="stab" data-k="mapy"><button class="stl">Mapy</button><button class="std" id="mapb" title="Wybierz mapę" aria-label="Wybierz mapę"></button></div><div class="stab" data-k="slady"><button class="stl">Ślady GPS</button><button class="std" id="trkb" title="Wybierz warstwę śladów" aria-label="Wybierz warstwę śladów"></button></div><div class="stab" data-k="plan"><button class="stl">Planowanie</button></div><div class="stab" data-k="foto"><button class="stl">Zdjęcia</button></div></div>
   <div id="mname"><b id="mtitle"></b><button id="mpick"></button><div id="msub"></div></div>
-  <div id="sa"><button id="impb"></button><button id="fotb"></button><button id="selb"></button><button id="fltb"></button><button id="addl"></button><button id="addg" style="display:none">＋ Grupa</button><button id="projb" style="display:none"></button></div>
+  <div id="sa"><button id="impb"></button><button id="fotb"></button><button id="selb"></button><button id="fltb"></button><button id="mshb"></button><button id="addl"></button><button id="addg" style="display:none">＋ Grupa</button><button id="projb" style="display:none"></button></div>
   <div id="tsa"><button id="trecb"></button><button id="timp"></button><button id="tsumb"></button><button id="tselb"></button><button id="tadd"></button></div>
   <div id="list"></div>
   <div id="selbar"><span id="selc"></span><button id="selsh"></button><button id="selmv"></button><button id="selic"></button><button id="selnm"></button><button id="sellk"></button><button id="seldel"></button><button id="selx"></button></div>
@@ -10812,6 +10843,59 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  "Pole powierzchni (m²)": "Area (m²)",
+  "Długość lub obwód (m)": "Length or perimeter (m)",
+  " (z obrysu)": " (from the outline)",
+  "+ moja pozycja": "+ my position",
+  ". Połączyć je prostą linią?": " apart. Join them with a straight line?",
+  "<br>Boki: ": "<br>Sides: ",
+  "Bez nazwy": "No name",
+  "Dodaj punkt w miejscu, w którym stoisz": "Add a point where you are standing",
+  "Dodano punkt w Twoim miejscu": "Point added at your position",
+  "Dotknij miejsca, w którym ma stanąć punkt": "Tap where the point should go",
+  "Dotknij środka okręgu, potem brzegu albo wpisz promień; ✓ zapisuje": "Tap the centre of the circle, then its edge, or type the radius; ✓ saves",
+  "Dotykaj mapy – każde dotknięcie stawia taki sam punkt; ✓ gdy skończysz": "Tap the map – each tap places the same point; ✓ when done",
+  "Google Earth i Moje Mapy Google": "Google Earth and Google My Maps",
+  "Kolor: ": "Colour: ",
+  "Linia zapisana – jak ją nazwać?": "Line saved – what to call it?",
+  "Najpierw dotknij miejsca, w którym ma być środek okręgu.": "First tap where the centre of the circle should be.",
+  "Nie rozumiem tej wartości. Wpisz np. 500 albo 0,5 km.": "I don’t understand this value. Type e.g. 500 or 0.5 km.",
+  "Obraz lub wydruk": "Image or printout",
+  "Początek i koniec śladu dzieli ": "The start and end of the track are ",
+  "Podpis na mapie (nazwa i wymiar)": "Label on the map (name and size)",
+  "Pokaż nazwę i długość na mapie": "Show name and length on the map",
+  "Pokaż nazwę i powierzchnię na mapie": "Show name and area on the map",
+  "Pokaż podpisy pól i linii na mapie": "Show labels of fields and lines on the map",
+  "Pole zapisane – jak je nazwać?": "Area saved – what to call it?",
+  "Postaw kolejne takie same": "Place more like this",
+  "Program GIS (np. QGIS)": "GIS software (e.g. QGIS)",
+  "Promień w metrach (można dopisać km):": "Radius in metres (you can add km):",
+  "Promień w stopach (można dopisać mi):": "Radius in feet (you can add mi):",
+  "Ta mapa jest pusta.": "This map is empty.",
+  "Tabela do Excela": "Table for Excel",
+  "Ten punkt już jest – przejdź do następnego narożnika.": "This point is already there – walk to the next corner.",
+  "Ten ślad nie obejmuje żadnego pola – obejdź je dookoła.": "This track does not enclose any area – walk all the way around it.",
+  "Udostępnij tę mapę – obraz, wydruk albo plik": "Share this map – image, printout or file",
+  "Udostępnij tę mapę…": "Share this map…",
+  "Udostępnij „": "Share “",
+  "Ukryj podpis na mapie": "Hide label on the map",
+  "Ukryj podpisy pól i linii na mapie": "Hide labels of fields and lines on the map",
+  "Wpisz promień": "Type radius",
+  "Zapisz jako pole": "Save as a field",
+  "Zapisz ślad jako pole (powierzchnia)": "Save the track as a field (area)",
+  "Zapisz ślad „": "Save track “",
+  "Zegarek, nawigacja, inne mapy": "Watch, navigation, other maps",
+  "Zmień kolor": "Change colour",
+  "np. Ogrodzenie": "e.g. Fence",
+  "np. Ziemniaki": "e.g. Potatoes",
+  "plik CSV – lista z nazwami, współrzędnymi i wymiarami": "CSV file – a list with names, coordinates and sizes",
+  "plik GPX – punkty i linie": "GPX file – points and lines",
+  "plik GeoJSON – pełne dane": "GeoJSON file – full data",
+  "plik KML – kształty, punkty, kolory i opisy": "KML file – shapes, points, colours and descriptions",
+  "zaznaczasz kadr na mapie; dla każdego, bez żadnej aplikacji": "you mark a frame on the map; for anyone, no app needed",
+  "Środek jest. Dotknij brzegu okręgu albo wpisz promień": "Centre set. Tap the edge of the circle or type the radius",
+  "Środek w Twoim miejscu": "Centre at your position",
+  "” jako pole": "” as a field",
   "Podsum.": "Summary",
   "Dotknij nazwy trybu i wybierz Ustawienia. Na górze „O aplikacji” z pomocą i tym samouczkiem oraz wyszukiwarka, niżej kategorie z bieżącą wartością. Najszybciej wpisać, czego szukasz, np. „głos” albo „kopia”.": "Tap the mode name and choose Settings. At the top “About” with help and this tutorial, and a search box; below, categories with the current value. The quickest way is to type what you need, e.g. “voice” or “backup”.",
   "Alarmy": "Alarms",
@@ -15013,7 +15097,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v162';
+const APP_VER = 'v163';
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -20758,6 +20842,7 @@ function cleanItem(it) {
   ['nf', 'ns'].forEach(k => own(it, k) && (it[k] === true && (it.t === 'poly' || it.t === 'circle') ? 0 : delete it[k]));
   if (it.nf && it.ns) delete it.ns;
   if (own(it, 'sz')) it.sz = Math.round(safeNum(it.sz, 0, 3, 1));
+  if (own(it, 'lb') && (typeof it.lb !== 'boolean' || !['line', 'arrow', 'poly', 'circle'].includes(it.t))) delete it.lb; // v163 (pkt 598): podpis na mapie
   if (own(it, 'fw') && it.fw !== 'n') delete it.fw;
   if (own(it, 'bg')) it.bg = it.bg !== false;
   if (own(it, 'ra')) {
@@ -20856,6 +20941,7 @@ function cleanMap(m) {
         l.f = Array.isArray(l.f) ? [...new Set(l.f.filter(x => typeof x === 'string').map(x => x.trim().slice(0, 60)).filter(Boolean))].slice(0, 20) : [];
         if (!l.f.length) delete l.f;
       }
+      if (own(l, 'lb') && l.lb !== true) delete l.lb; // v163 (pkt 598): podpisy kształtów w całej warstwie
       if (own(l, 'alarm')) {
         if (l.alarm === true) l.alarm = true;
         else delete l.alarm;
@@ -21358,6 +21444,188 @@ const fa = a => {
   if (u === 'km2') return nf(a / 1e6, 4) + ' km²';
   return a >= 10000 ? nf(a / 10000, 3) + ' ha (' + Math.round(a) + ' m²)' : nf(a, 1) + ' m² (' + nf(a / 10000, 4) + ' ha)';
 };
+// v163 (pkt 598, 601): krótkie wartości na mapę (podpis pola, długość boku)
+const faS = a => {
+  if (IMP) return a >= 4046.856 ? nf(a / 4046.856, 2) + ' ac' : nf(a * 10.7639, 0) + ' ft²';
+  const u = localStorage.getItem('omm-pow') || 'auto';
+  if (u === 'm2') return nf(a, 0) + ' m²';
+  if (u === 'ar') return nf(a / 100, 1) + ' a';
+  if (u === 'km2') return nf(a / 1e6, 3) + ' km²';
+  return u === 'ha' || a >= 10000 ? nf(a / 10000, 2) + ' ha' : nf(a, 0) + ' m²';
+};
+const fmS = m =>
+  IMP ? (m < 304.8 ? nf(m * FT, 0) + ' ft' : nf(m / MI, 2) + ' mi') : m < 100 ? nf(m, 1) + ' m' : m < 1000 ? nf(m, 0) + ' m' : nf(m / 1000, 2) + ' km';
+const hasLb = it => isArea(it) || isLn(it);
+const itLb = it => {
+  // podpis na mapie: ustawienie obiektu, a gdy go nie ma – warstwy
+  if (!hasLb(it)) return false;
+  if (typeof it.lb === 'boolean') return it.lb;
+  const f = findL(it.l);
+  return !!(f && f.l.lb);
+};
+function lbLines(it) {
+  // [nazwa, wartość]; nazwa nadana przy zapisie pomiaru („Powierzchnia 1,2 ha”) już zawiera wynik – tylko wartość
+  const v = isLn(it) ? fmS(dist(it.p)) : faS(it.t === 'circle' ? Math.PI * it.r * it.r : area(it.p)),
+    n = it.nm && !it.nm.startsWith(_t('Powierzchnia') + ' ') && !it.nm.startsWith(_t('Odległość') + ' ') ? it.nm : '';
+  return n ? [n.length > 28 ? n.slice(0, 27) + '…' : n, v] : [v];
+}
+const lbAt = it => {
+  // miejsce podpisu: linia – połowa długości, okrąg – środek, wielokąt – środek ciężkości (jak ikona obszaru)
+  if (it.t === 'circle') return it.p[0];
+  if (it.t !== 'poly') {
+    const D = dist(it.p) / 2;
+    let s = 0;
+    for (let i = 1; i < it.p.length; i++) {
+      const a = it.p[i - 1],
+        b = it.p[i],
+        d = map.distance(a, b);
+      if (s + d >= D && d) return [a[0] + ((b[0] - a[0]) * (D - s)) / d, a[1] + ((b[1] - a[1]) * (D - s)) / d];
+      s += d;
+    }
+    return it.p[0];
+  }
+  let A = 0,
+    x = 0,
+    y = 0;
+  const [y0, x0] = it.p[0];
+  it.p.forEach((a, i) => {
+    const b = it.p[(i + 1) % it.p.length],
+      c = (a[1] - x0) * (b[0] - y0) - (b[1] - x0) * (a[0] - y0);
+    A += c;
+    x += (a[1] + b[1] - 2 * x0) * c;
+    y += (a[0] + b[0] - 2 * y0) * c;
+  });
+  return A ? [y0 + y / (3 * A), x0 + x / (3 * A)] : it.p[0];
+};
+let PLB = []; // podpisy na mapie: [{m, a, b}] – chowane, gdy kształt jest na ekranie za mały
+function plbUpd() {
+  PLB.forEach(o => {
+    const e = o.m.getElement && o.m.getElement();
+    if (e) e.style.visibility = map.latLngToContainerPoint(o.a).distanceTo(map.latLngToContainerPoint(o.b)) < 64 ? 'hidden' : '';
+  });
+}
+function plbAdd(it, pane, ic) {
+  const [a, b] = lbLines(it),
+    m = L.marker(lbAt(it), {pane, interactive: false, keyboard: false, icon: L.divIcon({className: 'plb' + (ic ? ' ico' : ''), iconSize: [0, 0], iconAnchor: [0, 0], html: '<div>' + (b ? esc(a) + '<small>' + esc(b) + '</small>' : esc(a)) + '</div>'})}).addTo(grp),
+    bb = L.latLngBounds(it.t === 'circle' ? ring(it.p[0], it.r, 8) : it.p);
+  PLB.push({m, a: bb.getSouthWest(), b: bb.getNorthEast()});
+}
+// v163 (pkt 601): długości boków przy rysowaniu, pomiarze i edycji – etykieta obok środka boku, na zewnątrz kształtu
+function sideLabs(pts, closed, g, len) {
+  const n = pts.length,
+    segs = closed && n > 2 ? n : n - 1;
+  if (segs < 1 || segs > 60) return;
+  const X = pts.map(q => map.latLngToContainerPoint(q)),
+    cx = X.reduce((s, q) => s + q.x, 0) / n,
+    cy = X.reduce((s, q) => s + q.y, 0) / n;
+  for (let i = 0; i < segs; i++) {
+    const a = X[i],
+      b = X[(i + 1) % n],
+      dx = b.x - a.x,
+      dy = b.y - a.y,
+      d = Math.hypot(dx, dy);
+    if (d < 40) continue;
+    const mx = (a.x + b.x) / 2,
+      my = (a.y + b.y) / 2;
+    let ox = -dy / d,
+      oy = dx / d;
+    if (n > 2 ? (mx - cx) * ox + (my - cy) * oy < 0 : oy > 0) (ox = -ox), (oy = -oy);
+    const k = 13 + 13 * Math.abs(ox), // poziomy napis: przy pionowym boku dalej od linii
+      ll = map.containerPointToLatLng([mx + ox * k, my + oy * k]);
+    L.marker(ll, {pane: 'tmpP', interactive: false, keyboard: false, icon: L.divIcon({className: 'sdl', iconSize: [0, 0], iconAnchor: [0, 0], html: '<div>' + esc(fmS(len || map.distance(pts[i], pts[(i + 1) % n]))) + '</div>'})}).addTo(g);
+  }
+}
+// v163 (pkt 598, 604): nazwa zaraz po narysowaniu (kształt jest już zapisany – zamknięcie okna niczego nie traci)
+async function shapeNameDlg(it, def) {
+  let nm, ck;
+  const v = await dlg({
+    title: isLn(it) ? _t('Linia zapisana – jak ją nazwać?') : _t('Pole zapisane – jak je nazwać?'),
+    body: () => {
+      const w = h('div', 'shn'),
+        i = h('div', 'shnd'),
+        l = h('label', 'shck');
+      i.innerHTML = describe(it);
+      nm = h('input');
+      nm.type = 'text';
+      nm.maxLength = 200;
+      nm.value = def || it.nm || '';
+      nm.placeholder = isLn(it) ? _t('np. Ogrodzenie') : _t('np. Ziemniaki');
+      nm.setAttribute('aria-label', _t('Nazwa'));
+      ck = h('input');
+      ck.type = 'checkbox';
+      ck.checked = localStorage.getItem('omm-podpis-ksz') !== '0';
+      l.append(ck, h('span', null, isLn(it) ? _t('Pokaż nazwę i długość na mapie') : _t('Pokaż nazwę i powierzchnię na mapie')));
+      w.append(i, nm, l);
+      setTimeout(() => nm.focus(), 60);
+      return w;
+    },
+    btns: [
+      {t: _t('Bez nazwy'), v: null},
+      {t: _t('Zapisz'), v: 'ok', c: 'okb'}
+    ]
+  });
+  if (v !== 'ok' || !P.items.includes(it)) return;
+  localStorage.setItem('omm-podpis-ksz', ck.checked ? '1' : '0');
+  const t = nm.value.trim();
+  if (t) it.nm = t;
+  it.lb = ck.checked;
+  touch(it);
+  save();
+  render();
+  sheetIfOpen();
+}
+// v163 (pkt 607): kolor z listy obiektów
+const hasCol = it => !(it.t === 'pin' && !(ICONS[it.i] && ICONS[it.i].col)) && it.t !== 'legend';
+const itemColorDlg = it =>
+  dlg({
+    title: _t('Kolor: ') + (nameOf(it) || _t('Obiekt')),
+    body: fin => styCtlColors(it.c, c => {
+      it.c = c;
+      touch(it);
+      save();
+      render();
+      sheetIfOpen();
+      fin(null);
+    }, 6),
+    btns: [{t: _t('Zamknij'), v: null}]
+  });
+// v163 (pkt 606): jedno okno udostępniania mapy / warstwy – formaty opisane po ludzku
+async function mapShareDlg(items, name, print) {
+  if (!items.length) return tell(print ? _t('Ta mapa jest pusta.') : _t('Ta warstwa jest pusta.'));
+  const v = await dlg({
+    title: _t('Udostępnij „') + name + '”',
+    body: fin => {
+      const w = h('div', 'exl');
+      [
+        print && ['print', _t('Obraz lub wydruk'), _t('zaznaczasz kadr na mapie; dla każdego, bez żadnej aplikacji')],
+        ['KML', _t('Google Earth i Moje Mapy Google'), _t('plik KML – kształty, punkty, kolory i opisy')],
+        ['GPX', _t('Zegarek, nawigacja, inne mapy'), _t('plik GPX – punkty i linie')],
+        ['CSV', _t('Tabela do Excela'), _t('plik CSV – lista z nazwami, współrzędnymi i wymiarami')],
+        ['GeoJSON', _t('Program GIS (np. QGIS)'), _t('plik GeoJSON – pełne dane')]
+      ]
+        .filter(Boolean)
+        .forEach(([k, a, b]) => {
+          const x = h('button'),
+            s = h('span');
+          x.type = 'button';
+          x.dataset.f = k;
+          x.innerHTML = k === 'print' ? ICON.print : ico('share', 20);
+          s.append(h('b', null, a), h('small', null, b));
+          x.append(s);
+          x.onclick = () => fin(k);
+          w.append(x);
+        });
+      return w;
+    },
+    btns: [{t: _t('Anuluj'), v: null}]
+  });
+  if (!v) return;
+  if (v === 'print') return $('prnb').onclick();
+  exportItems(items, name, v);
+}
+map.on('zoomend', plbUpd);
+map.on('popupopen', () => document.body.classList.add('popon')); // v163 (pkt 597): podpis przycisku nie zasłania ✕ okienka
+map.on('popupclose', () => document.body.classList.remove('popon'));
 // ---------- okno obiektu (po dotknięciu punktu, linii lub obszaru) ----------
 function describe(it) {
   if (isLn(it))
@@ -21369,7 +21637,13 @@ function describe(it) {
       '°'
     );
   if (it.t === 'poly')
-    return _t('Powierzchnia: ') + fa(area(it.p)) + _t('<br>Obwód: ') + fm(dist([...it.p, it.p[0]]));
+    return (
+      _t('Powierzchnia: ') +
+      fa(area(it.p)) +
+      _t('<br>Obwód: ') +
+      fm(dist([...it.p, it.p[0]])) +
+      (it.p.length <= 12 ? _t('<br>Boki: ') + it.p.map((q, i) => fmS(map.distance(q, it.p[(i + 1) % it.p.length]))).join(' · ') : '')
+    );
   if (it.t === 'circle') return _t('Promień: ') + fm(it.r) + _t('<br>Powierzchnia: ') + fa(Math.PI * it.r * it.r);
   return (
     (it.t === 'num' ? _t('Numer: ') + esc(it.no) + '<br>' : '') +
@@ -21427,7 +21701,7 @@ async function itemNote(it, latlng) {
   map.closePopup();
   openItemPopup(it, latlng);
 }
-function openItemPopup(it, latlng) {
+function openItemPopup(it, latlng, fresh) {
   const f = findL(it.l),
     box = h('div'),
     hd = h('div', 'tph'),
@@ -21769,9 +22043,35 @@ function openItemPopup(it, latlng) {
     }
   }
   // v98 (Q5): jedna belka akcji – główna (Nawiguj / Odwiedzone) w kolorze, 2–3 częste, reszta w „Więcej”
-  row.querySelector('button') && row.firstChild.classList.add('okb');
-  const bar = actBar([...row.children, ...ib.children], 4);
-  box.append(hd, sub, body, bar, sec);
+  let acts = [...row.children, ...ib.children];
+  if (hasLb(it)) {
+    const lb = BI('fields', itLb(it) ? _t('Ukryj podpis na mapie') : _t('Podpis na mapie (nazwa i wymiar)'), () => {
+      it.lb = !itLb(it);
+      touch(it);
+      sv();
+      map.closePopup();
+      openItemPopup(it, latlng);
+    });
+    acts.splice(3, 0, lb);
+  }
+  if (!isPt(it) && !it.rt && !P.plan) {
+    // v163 (pkt 604): kształt – najpierw Edytuj i Kolor, Nawiguj dalej
+    const e0 = ib.children[1],
+      ed = BI('edit', _t('Edytuj'), () => startEdit(it)),
+      nv = row.firstChild,
+      kl = acts.find(b => b.textContent === _t('Kolor'));
+    acts = [ed, kl, nv, ...acts.filter(b => b !== e0 && b !== nv && b !== kl)].filter(Boolean);
+  }
+  let again = null;
+  if (it.t === 'pin' && !P.plan && !isFotoPin(it)) {
+    // v163 (pkt 600): kolejne takie same punkty bez wybierania od nowa
+    const b = BI('plus', _t('Postaw kolejne takie same'), () => pinSeries(it), fresh ? 'serb' : '');
+    if (fresh) again = b;
+    else acts.splice(4, 0, b);
+  }
+  acts[0] && acts[0].classList.add('okb');
+  const bar = actBar(acts, 4);
+  box.append(hd, sub, body, ...(again ? [again] : []), bar, sec);
   box.addEventListener('click', e => e.stopPropagation()); // kliknięcia w menu obiektu nie mogą zamykać okna
   pop.setLatLng(latlng).setContent(box).openOn(map);
   focusSet({k: 'it', l: it.l, pop}); // v99 (Q1): tryb skupienia
@@ -21892,6 +22192,7 @@ function render() {
   // „duchy” pod ikoną grupy – grupowanie wyglądało, jakby nie działało, a przybliżanie nic nie zmieniało)
   cluHidden = [];
   FOTO_HID = [];
+  PLB = [];
   const HS = hidSet();
   updChip(HS);
   P.items.forEach(it => {
@@ -21994,6 +22295,7 @@ function render() {
         L.marker(it.t === 'circle' ? l.getLatLng() : l.getCenter(), {pane, icon: pinDivIcon({i: it.i}, 30)})
           .on('click', click)
           .addTo(grp);
+      if (itLb(it)) plbAdd(it, pane, aic || it.n || it.t === 'circle');
       if (it.t === 'arrow') {
         // grot strzałki obrócony wzdłuż ostatniego odcinka
         const a = map.latLngToLayerPoint(it.p[it.p.length - 2]),
@@ -22039,6 +22341,7 @@ function render() {
       console.warn(_t('Pominięto uszkodzony obiekt'), it && it.id, e);
     }
   });
+  plbUpd();
   if (trkDrawOn) trkRefCheck(); // punkty śladów powiązane z obiektami tej mapy
   renderGhost(); // plan / zwykła mapa „w tle” (v59)
   if (FLD_READY) {
@@ -22392,22 +22695,7 @@ async function itemDelete(it) {
   sheetIfOpen();
   return true;
 }
-function xmenu(btn, l) {
-  const m = xmenuAs(false);
-  m.innerHTML = '';
-  ['GPX', 'KML', 'GeoJSON', 'CSV'].forEach(f =>
-    m.append(
-      B(f, () => {
-        exportLayer(l, f);
-        m.style.display = 'none';
-      })
-    )
-  );
-  const r = btn.getBoundingClientRect();
-  m.style.display = 'block';
-  m.style.left = Math.min(r.left, innerWidth - 100) + 'px';
-  m.style.top = Math.max(4, r.top - m.offsetHeight - 4) + 'px';
-}
+const xmenu = (btn, l) => mapShareDlg(layerItems(l), l.name);
 
 // ---------- zdjęcia przy obiektach (linki, np. z Moich Map Google) ----------
 // zdjęcie: link http(s) albo zdjęcie zapisane w OMM („omm:NAZWA.jpg”)
@@ -26632,10 +26920,10 @@ async function mergeLayer(g, l, toId) {
 }
 // pasek akcji panelu (Mapy i Ślady GPS): same ikony, nazwa w podpowiedzi (przytrzymanie) i dla czytnika ekranu;
 // włączona funkcja (zaznaczanie, filtr) – podświetlona ikona, liczba w kółku
-const SAK = {addl: 'addLayer', tadd: 'addLayer', impb: 'imp', timp: 'imp', fotb: 'photo', projb: 'save', selb: 'sel', tselb: 'sel', fltb: 'filter', tsumb: 'stats'};
+const SAK = {addl: 'addLayer', tadd: 'addLayer', impb: 'imp', timp: 'imp', fotb: 'photo', projb: 'save', selb: 'sel', tselb: 'sel', fltb: 'filter', tsumb: 'stats', mshb: 'share'};
 // krótki podpis pod ikoną (bardzo mały); pełna nazwa w podpowiedzi
 // v102 (test person): „Import” → „Wczytaj…” (słowo zrozumiałe dla każdego)
-const SAL = {addl: _t('Warstwa'), tadd: _t('Warstwa'), impb: _t('Wczytaj plik'), timp: _t('Wczytaj GPX'), fotb: _t('Zdjęcia'), projb: _t('Kopia'), selb: _t('Zaznacz'), tselb: _t('Zaznacz'), fltb: _t('Filtr'), tsumb: _t('Podsum.')};
+const SAL = {addl: _t('Warstwa'), tadd: _t('Warstwa'), impb: _t('Wczytaj plik'), timp: _t('Wczytaj GPX'), fotb: _t('Zdjęcia'), projb: _t('Kopia'), selb: _t('Zaznacz'), tselb: _t('Zaznacz'), mshb: _t('Udostępnij'), fltb: _t('Filtr'), tsumb: _t('Podsum.')};
 const sab = (id, t, on, n) => {
   const b = $(id);
   b.innerHTML = ico(SAK[id], 22) + '<small>' + SAL[id] + '</small>' + (n ? '<i class="nb">' + n + '</i>' : '');
@@ -26802,6 +27090,8 @@ function sheet() {
     HSL = hidSet();
   sab('fltb', HSL.size ? _t('Filtr (ukryte: ') + HSL.size + ')' : _t('Filtr'), HSL.size > 0, HSL.size);
   sab('addl', _t('Dodaj warstwę'));
+  sab('mshb', _t('Udostępnij tę mapę – obraz, wydruk albo plik'));
+  $('mshb').onclick = () => mapShareDlg(P.items, P.name, true);
   sab('impb', _t('Wczytaj plik do tej mapy (KML, KMZ, GPX, GeoJSON, CSV)'));
   sab('fotb', _t('Zdjęcia'));
   sab('projb', _t('Kopia zapasowa'));
@@ -26925,6 +27215,12 @@ function sheet() {
               // v98 (Q11): jedno okno warstwy – nazwa, krycie, alarm, pola danych, operacje na obiektach, kolejność, usuń
               const anchor = e && e.currentTarget;
               layerDlg(l, ctl, [
+                its.some(hasLb) && ['fields', l.lb ? _t('Ukryj podpisy pól i linii na mapie') : _t('Pokaż podpisy pól i linii na mapie'), () => {
+                  if (l.lb) delete l.lb;
+                  else l.lb = true;
+                  its.forEach(i => own(i, 'lb') && (delete i.lb, touch(i)));
+                  sv();
+                }],
                 ['share', _t('Udostępnij / eksport'), () => xmenu(anchor, l)],
                 ['filter', _t('Sortuj: ') + sortLbl(MSORT, l.sort), () => sortPick(MSORT, l, sv)],
                 li > 0 && ['up', _t('Wyżej'), () => mv(g.layers, li, -1)],
@@ -27100,6 +27396,8 @@ function sheet() {
                 b =>
                   rowMenu(b, [
                     ['pin', _t('Pokaż na mapie'), () => focusItem(it)],
+                    ['edit', _t('Zmień nazwę'), () => itemRename(it)],
+                    hasCol(it) && ['color', _t('Zmień kolor'), () => itemColorDlg(it)],
                     ['layer', _t('Przenieś do innej warstwy'), () => massMove([it])],
                     ['link', _t('Pokaż też na mapie…'), () => lkShowOn([it])],
                     [
@@ -28261,6 +28559,12 @@ $('mapb').onclick = () => {
     })
   );
   m.append(
+    BI('share', _t('Udostępnij tę mapę…'), () => {
+      m.style.display = 'none';
+      mapShareDlg(P.items, P.name, true);
+    })
+  );
+  m.append(
     BI('plus', _t('Nowa mapa'), () => {
       m.style.display = 'none';
       mapNew();
@@ -28596,19 +28900,18 @@ const LABEL = {
   print: _t('Wydruk kadru do grafiki')
 };
 const GROUPS = {
-  draw: ['dot', 'line', 'circle', 'poly', 'call', 'legend'], // v67: kropka także w trybie prywatnym; v125: dymek i legenda
-  drawW: ['dot', 'num', 'text', 'arrow', 'seg', 'line', 'poly', 'call', 'legend'],
+  draw: ['poly', 'line', 'circle', 'dot', 'num', 'text', 'arrow', 'seg', 'call', 'legend'], // v163 (pkt 605): te same narzędzia w obu trybach
   data: ['measure', 'marea', 'azimuth', 'dh', 'profile', 'height', 'coord', 'azgo', 'print'] // „Zaplanuj trasę” – osobny przycisk (v59); v72: wydruk
 };
 const DRAW_ALL = ['pin', 'line', 'circle', 'poly', 'dot', 'num', 'seg', 'arrow', 'text', 'call', 'legend'];
-const drawList = () => (isW() ? GROUPS.drawW : GROUPS.draw);
+const drawList = () => GROUPS.draw;
 const PINS = IGROUPS.flatMap(g => g.ids);
 const HINT = {
   plan: _t('Dotknij startu trasy'),
-  pin: _t('Dotykaj mapy, by stawiać punkty; ✓ gdy skończysz'),
+  pin: _t('Dotknij miejsca, w którym ma stanąć punkt'),
   line: _t('Dotykaj punktów linii; ✓ zapisuje linię i kończy rysowanie'),
   poly: _t('Dotykaj wierzchołków; ✓ zapisuje wielokąt i kończy rysowanie'),
-  circle: _t('Dotknij środka i punktu na obwodzie; potem kolejny okrąg'),
+  circle: _t('Dotknij środka okręgu, potem brzegu albo wpisz promień; ✓ zapisuje'),
   dot: _t('Dotykaj mapy, by stawiać kropki; ✓ gdy skończysz'),
   num: _t('Dotykaj mapy – kolejne numery; ✓ gdy skończysz'),
   seg: _t('Dotknij początku i końca odcinka; potem kolejny'),
@@ -29002,12 +29305,13 @@ function styColor(c) {
 function ui() {
   // v67: ✓ ✕ ↶ wysuwają się w lewo z paska narzędzi (pasek „fin”), w narzędziach jednym dotknięciem – tylko ✕
   const fin = $('fin'),
-    q = QUICK.includes(mode) || mode === 'pin'; // v131 (pkt 426): punkt – jedno dotknięcie, bez ✓ i ↶
+    q = QUICK.includes(mode) || (mode === 'pin' && !SERIA); // v131 (pkt 426): punkt – jedno dotknięcie, bez ✓ i ↶
   fin.classList.toggle('show', !!mode);
   fin.classList.toggle('quick', q);
   $('done').dataset.l = ['measure', 'marea', 'azimuth', 'dh', 'height', 'coord', 'profile'].includes(mode) ? _t('Gotowe') : _t('Zapisz'); // v161 (pkt 591): pomiar niczego nie zapisuje
   document.body.classList.toggle('skmode', !!mode); // v112: wygląd „Mapa i krawędzie” – narzędzia widoczne tylko w trakcie pracy
   map.getContainer().style.cursor = mode ? 'crosshair' : '';
+  infoBts();
   const sm = styMode(),
     ds =
       (!(edit && edit.box) && ['line', 'poly', 'circle', 'dot', 'num', 'text', 'seg', 'arrow'].includes(sm)) ||
@@ -29051,6 +29355,97 @@ function ui() {
   tb.classList.toggle('on', !!hid);
 }
 var UI_LAST = null;
+// v163 (pkt 600): seria takich samych punktów {i, c, sz, o, nm, l}
+var SERIA = null;
+function pinSeries(it) {
+  map.closePopup();
+  $('sheet').style.display = 'none';
+  setMode('pin', true);
+  SERIA = {i: it.i, c: it.c, o: it.o, ...(it.sz != null ? {sz: it.sz} : {}), ...(it.nm ? {nm: it.nm} : {}), l: it.l};
+  if (viewKind() === 'trk') PIN_DEST = {k: 'map', told: 1};
+  ui();
+  info.style.display = 'block';
+  info.textContent = _t('Dotykaj mapy – każde dotknięcie stawia taki sam punkt; ✓ gdy skończysz');
+}
+// v163 (pkt 602, 603): przyciski w pasku rysowania – narożnik w moim miejscu, promień z klawiatury
+const GPS_M = ['line', 'poly', 'marea', 'measure', 'circle'];
+const SIDES = L.layerGroup().addTo(map); // długości boków przy edycji
+function infoBts() {
+  const g = GPS_M.includes(mode),
+    r = mode === 'circle' || (mode === 'edit' && edit && edit.it.t === 'circle');
+  $('gbtn').hidden = !g;
+  $('rbtn').hidden = !r;
+  $('ibts').classList.toggle('on', g || r);
+}
+function drawTap(p) {
+  // kolejny punkt kształtu / pomiaru; okrąg: środek, potem brzeg (kolejne dotknięcia zmieniają promień)
+  if (mode === 'circle' && cur.length) cur = [cur[0], p];
+  else cur.push(p);
+  preview();
+}
+async function addMyPos() {
+  const m = mode;
+  if (!GPS_M.includes(m)) return;
+  $('gbtn').disabled = true;
+  info.textContent = _t('Ustalam pozycję GPS…');
+  const p = await getMyPos().catch(() => null);
+  $('gbtn').disabled = false;
+  if (mode !== m) return;
+  const back = () => (cur.length ? preview() : (info.textContent = hintTxt()));
+  if (!p) return back(), toastMsg(_t('Nie udało się ustalić pozycji GPS.'));
+  const q = [p[0], p[1]];
+  if (cur.length && map.distance(cur[cur.length - 1], q) < 1) return back(), toastMsg(_t('Ten punkt już jest – przejdź do następnego narożnika.'));
+  drawTap(q);
+  if (!map.getBounds().pad(-0.1).contains(q)) map.setView(q, Math.max(map.getZoom(), 17));
+  toastMsg((m === 'circle' && cur.length === 1 ? _t('Środek w Twoim miejscu') : _t('Dodano punkt w Twoim miejscu')) + (p[2] ? ' (±' + fel(p[2]) + ')' : ''));
+}
+function parseLen(t) {
+  // „500”, „0,5 km”, „1200 ft” → metry (bez jednostki: metry albo stopy, zależnie od ustawień)
+  const m = /^\s*(\d+(?:[\s\u00a0]\d{3})*(?:[.,]\d+)?)\s*(km|m|ft|mi)?\s*$/i.exec(String(t || ''));
+  if (!m) return null;
+  const v = +m[1].replace(/[\s\u00a0]/g, '').replace(',', '.'),
+    u = (m[2] || (IMP ? 'ft' : 'm')).toLowerCase(),
+    r = u === 'km' ? v * 1000 : u === 'ft' ? v / FT : u === 'mi' ? v * MI : v;
+  return r >= 0.5 && r <= 2e6 ? r : null;
+}
+async function askRadius() {
+  const ed = mode === 'edit' && edit ? edit.it : null;
+  if (!ed && (mode !== 'circle' || !cur.length)) return toastMsg(_t('Najpierw dotknij miejsca, w którym ma być środek okręgu.'));
+  const r0 = ed ? ed.r : cur.length > 1 ? cur.r || map.distance(cur[0], cur[1]) : 0,
+    t = await askText(IMP ? _t('Promień w stopach (można dopisać mi):') : _t('Promień w metrach (można dopisać km):'), r0 ? String(Math.round(IMP ? r0 * FT : r0)) : '');
+  if (t === null) return;
+  const r = parseLen(t);
+  if (!r) return toastMsg(_t('Nie rozumiem tej wartości. Wpisz np. 500 albo 0,5 km.'));
+  if (ed) {
+    if (!edit || edit.it !== ed) return;
+    edit.hist.push(editSnap(ed));
+    ed.r = r;
+    render();
+    drawHandles();
+    editInfo();
+  } else {
+    if (mode !== 'circle' || !cur.length) return;
+    cur = [cur[0], ring(cur[0], r, 4)[1]];
+    cur.r = r;
+    preview();
+  }
+  const b = L.latLngBounds(ring(ed ? ed.p[0] : cur[0], r, 8));
+  // okrąg poza ekranem albo za mały, żeby go zobaczyć – pokaż cały
+  if (!map.getBounds().contains(b) || map.latLngToContainerPoint(b.getSouthWest()).distanceTo(map.latLngToContainerPoint(b.getNorthEast())) < 120) map.fitBounds(b, {padding: [50, 110]});
+}
+function sideEdit() {
+  SIDES.clearLayers();
+  if (!edit || isPt(edit.it)) return;
+  const it = edit.it;
+  if (it.t === 'circle') sideLabs([it.p[0], ring(it.p[0], it.r, 4)[1]], false, SIDES, it.r);
+  else sideLabs(it.p, it.t === 'poly', SIDES);
+}
+map.on('zoomend', () => cur.length > 1 && [...GPS_M, 'seg', 'arrow'].includes(mode) && preview());
+$('gbtn').innerHTML = ico('gps', 18) + '<span>' + esc(_t('+ moja pozycja')) + '</span>';
+$('gbtn').title = _t('Dodaj punkt w miejscu, w którym stoisz');
+$('rbtn').innerHTML = ico('edit', 18) + '<span>' + esc(_t('Wpisz promień')) + '</span>';
+$('gbtn').onclick = e => (e.stopPropagation(), addMyPos());
+$('rbtn').onclick = e => (e.stopPropagation(), askRadius());
 var TOOLT = null;
 function toolsOpen(on) {
   // v60: rozwinięty pasek sam się zwija po ok. 4 s bez dotyku (otwarte podmenu wstrzymuje odliczanie)
@@ -29084,6 +29479,9 @@ function clearAll() {
   cur = [];
   sess = [];
   pcm = null;
+  SERIA = null;
+  SIDES.clearLayers();
+  infoBts();
   tmp.clearLayers();
   info.style.display = 'none';
   $('pbtn').style.display = 'none';
@@ -29093,6 +29491,7 @@ function dropEdit() {
   if (!edit) return;
   map.off('zoomend moveend', editView);
   const e = edit;
+  SIDES.clearLayers();
   if (e.isNew) P.items = P.items.filter(x => x !== e.it); // nowy dymek / legenda – „Anuluj” nic nie zostawia
   else editRestore(e.it, e.orig);
   editStyOut(e);
@@ -29380,8 +29779,9 @@ function preview() {
       dashArray: '6 6'
     };
   if (mode === 'circle' && cur.length === 2) {
-    const r = map.distance(cur[0], cur[1]);
+    const r = cur.r || map.distance(cur[0], cur[1]);
     L.circle(cur[0], {...s, radius: r}).addTo(tmp);
+    L.polyline(cur, {pane: 'tmpP', color: curColor, weight: 2, dashArray: '3 5'}).addTo(tmp);
     info.textContent = _t('Promień: ') + fm(r) + _t(' | pole: ') + fa(Math.PI * r * r);
   } else if ((mode === 'poly' || mode === 'marea') && cur.length > 2) {
     L.polygon(cur, s).addTo(tmp);
@@ -29394,8 +29794,9 @@ function preview() {
       _t(' | azymut: ') +
       brg(cur[cur.length - 2], cur[cur.length - 1]).toFixed(1) +
       '°';
-  } else info.textContent = _t('Punktów: 1');
+  } else info.textContent = mode === 'circle' ? _t('Środek jest. Dotknij brzegu okręgu albo wpisz promień') : _t('Punktów: 1');
   vtx();
+  if (cur.length > 1 && [...GPS_M, 'seg', 'arrow'].includes(mode)) sideLabs(cur, mode === 'poly' || mode === 'marea', tmp, mode === 'circle' ? cur.r : 0);
 }
 const SN = {
   pin: _t('Punkty'),
@@ -29426,7 +29827,7 @@ function commit() {
     l: P.active,
     ...style()
   };
-  if (mode === 'circle') it.r = map.distance(cur[0], cur[1]);
+  if (mode === 'circle') it.r = cur.r || map.distance(cur[0], cur[1]);
   if (mode === 'poly' || mode === 'circle') Object.assign(it, shapeSty());
   if (['line', 'seg', 'arrow', 'poly', 'circle'].includes(mode)) it.sz = curSz; // v125 (pkt 381): grubość także dla obrysu
   it.cr = it.up = Date.now();
@@ -29512,7 +29913,13 @@ async function placePoint(p) {
   a.l.vis = true;
   a.g.vis = true;
   const it = {id: uid(), t: mode, p: [p], l: P.active, ...style(), cr: Date.now(), up: Date.now()};
-  if (mode === 'pin') {
+  if (SERIA) {
+    Object.assign(it, SERIA);
+    if (!findL(it.l)) it.l = P.active;
+    const f = findL(it.l);
+    f.l.vis = f.g.vis = true;
+    unhideCat(it.i);
+  } else if (mode === 'pin') {
     it.i = pinIcon;
     unhideCat(pinIcon);
     if (ICONS[pinIcon] && ICONS[pinIcon].col) it.sz = curSz; // pinezka w kolorze ma też rozmiar
@@ -29526,14 +29933,14 @@ async function placePoint(p) {
   sess.push(it.id);
   save();
   render();
-  if (mode === 'pin') {
+  if (mode === 'pin' && !SERIA) {
     // v131 (pkt 426): „Punkt” stawia jeden punkt i od razu kończy – parametry w dymku przy punkcie
     mode = null;
     clearAll();
     ui();
     info.style.display = 'none';
     diag('punkt', _t('wstawiono punkt'), it.i || '');
-    return void setTimeout(() => openItemPopup(it, L.latLng(p)), 80);
+    return void setTimeout(() => openItemPopup(it, L.latLng(p), true), 80);
   }
   info.textContent = sessInfo() + (mode === 'num' ? _t(' · następny nr ') + nextNo() : '');
 }
@@ -30129,6 +30536,7 @@ function liveUpd() {
     l.setLatLng(it.p[0]);
     l.setRadius(it.r);
   } else l.setLatLngs(it.p);
+  sideEdit();
 }
 function editView() {
   // po przesunięciu / przybliżeniu mapy: uchwyty w połowie odcinków i „+” zależą od skali (dymek: uchwyt ramki)
@@ -30137,6 +30545,7 @@ function editView() {
 }
 function drawHandles() {
   tmp.clearLayers();
+  sideEdit();
   if (!edit) return;
   const it = edit.it,
     snap = () => edit.hist.push(editSnap(it));
@@ -30338,6 +30747,7 @@ function editUndo() {
 function editDone(save_) {
   const it = edit.it,
     e = edit;
+  SIDES.clearLayers();
   map.off('zoomend moveend', editView);
   if (save_ && e.box && (it.t === 'call' ? !String(it.tx || '').trim() : !lgRows(it).length)) {
     // pusty dymek / legenda bez opisów – nie zostaje na mapie
@@ -30514,6 +30924,30 @@ async function drawTiles(ctx, l, z, x0, y0, W, H, op, prog) {
   );
   return {bad, n: jobs.length};
 }
+function drawLb(ctx, it, pr, k, op) {
+  // v163 (pkt 598): podpis kształtu na wydruku – jak na mapie (pomijany, gdy kształt jest za mały)
+  const bb = L.latLngBounds(it.t === 'circle' ? ring(it.p[0], it.r, 8) : it.p),
+    [x1, y1] = pr([bb.getSouth(), bb.getWest()]),
+    [x2, y2] = pr([bb.getNorth(), bb.getEast()]);
+  if (Math.hypot(x2 - x1, y2 - y1) < 64 * k) return;
+  const T = lbLines(it),
+    [x, y] = pr(lbAt(it)),
+    y0 = y + (it.t === 'circle' || (isArea(it) && icOfItem(it)) ? 24 * k : T.length > 1 ? -8 * k : 0);
+  ctx.save();
+  ctx.globalAlpha = op;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3.5 * k;
+  ctx.strokeStyle = 'rgba(255,255,255,.92)';
+  ctx.fillStyle = '#202124';
+  T.forEach((t, i) => {
+    ctx.font = (i ? '600 ' + 12 * k : '700 ' + 13 * k) + 'px system-ui,sans-serif';
+    ctx.strokeText(t, x, y0 + i * 16 * k);
+    ctx.fillText(t, x, y0 + i * 16 * k);
+  });
+  ctx.restore();
+}
 function drawIt(ctx, it, pr, k, z, op, kl = k) {
   const c = it.c || '#e53935';
   ctx.lineJoin = ctx.lineCap = 'round';
@@ -30546,6 +30980,7 @@ function drawIt(ctx, it, pr, k, z, op, kl = k) {
       ctx.fillStyle = c;
       ctx.fill();
     }
+    if (itLb(it)) drawLb(ctx, it, pr, k, op);
   } else if (it.t === 'poly' || it.t === 'circle') {
     if (it.t === 'poly') path(it.p, true);
     else {
@@ -30565,6 +31000,7 @@ function drawIt(ctx, it, pr, k, z, op, kl = k) {
       ctx.lineWidth = (it.sz != null ? LW[it.sz] : 4) * kl; // v125 (pkt 381): grubość obrysu jak na mapie
       ctx.stroke();
     }
+    if (itLb(it)) drawLb(ctx, it, pr, k, op);
     if (icOfItem(it) && ICIMG[it.i]) {
       let cx, cy;
       if (it.t === 'circle') [cx, cy] = pr(it.p[0]);
@@ -30948,7 +31384,7 @@ map.on('click', e => {
     placeLegend(p);
     return;
   }
-  if (mode === 'circle' || mode === 'seg' || mode === 'arrow') {
+  if (mode === 'seg' || mode === 'arrow') {
     cur.push(p);
     if (cur.length === 2) {
       commit();
@@ -30964,8 +31400,7 @@ map.on('click', e => {
     if (cur.length === 2) pairBubble();
     return;
   }
-  cur.push(p);
-  preview();
+  drawTap(p);
 });
 const isDraw = () => DRAW_ALL.includes(mode);
 $('undo').innerHTML = ico('fundo', 22);
@@ -31044,10 +31479,13 @@ $('done').onclick = () => {
   }
   if (['line', 'poly', 'circle', 'seg', 'arrow'].includes(mode)) {
     // ✓ zapisuje rysowany kształt i od razu kończy rysowanie (kolejny kształt: znów ołówek)
+    const nw = cur.length && mode !== 'seg' && mode !== 'arrow';
     if (cur.length && !commit()) return;
+    const it = nw && P.items.find(x => x.id === sess[sess.length - 1]);
     mode = null;
     clearAll();
     ui();
+    if (it) shapeNameDlg(it);
     return;
   }
   if (['measure', 'marea', 'azimuth', 'dh'].includes(mode) && cur.length > 1) {
@@ -31637,7 +32075,10 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Punkty blisko siebie","Przy oddaleniu łączą się w jedną ikonę z liczbą. Dotknięcie przybliża albo pokazuje listę."],
 ["Tryb skupienia","Po otwarciu okienka śladu, trasy albo punktu reszta danych chowa się na ten czas. „Pokaż wszystko” u góry je przywraca."]]],
 ["pin","Punkty, rysunki i pomiary",[["Okienko obiektu","Dotknij punktu lub kształtu: nazwa, opis, ikona, kolor, warstwa, Nawiguj. „Więcej” ma edycję kształtu, przeniesienie i usunięcie."],
-["Rysowanie","Rysuj: kropka, linia, okrąg, wielokąt, dymek z opisem, legenda. ↶ cofa, ✕ przerywa, ✓ zapisuje."],
+["Rysowanie","Rysuj: wielokąt, linia, okrąg, kropka, numery, tekst, strzałka, dymek, legenda. Widać długość każdego boku. ↶ cofa, ✕ przerywa, ✓ zapisuje i pyta o nazwę. W okręgu możesz wpisać promień."],
+["Pola i działki","Nazwa i powierzchnia mogą stać na mapie: zaznacz to przy zapisie, potem w okienku pola → Więcej, a dla całej warstwy w ⋮ przy warstwie. Obejście pola: rysuj wielokąt i w każdym narożniku dotknij „+ moja pozycja”, albo nagraj ślad dookoła i w jego menu wybierz „Zapisz ślad jako pole”. Działka: przytrzymaj mapę → Więcej informacji → Pokaż działkę → Zapisz jako pole."],
+["Kilka takich samych punktów","Po postawieniu punktu dotknij „Postaw kolejne takie same” i dotykaj mapy; ✓ kończy."],
+["Udostępnianie mapy","Moje → Udostępnij: obraz lub wydruk, plik do Google Earth, do zegarka albo tabela do Excela z powierzchniami."],
 ["Pomiary","Zmierz: odległość, powierzchnia, azymut, różnica i profil wysokości, współrzędne. „Gotowe” pokazuje wynik, a „Zapisz na mapie” zostawia zmierzoną linię albo obszar jako obiekt. „Udostępnij” wysyła obraz lub tekst."],
 ["Idź na azymut","Zmierz → Idź na azymut: podaj stopnie i odległość, wskaż cel na mapie albo idź bez celu po linii kursu."],
 ["Gdzie jestem (SOS)","Zmierz → Współrzędne punktu → Moja pozycja: współrzędne do wysłania, przycisk 112 i godzina zachodu słońca."]]],
@@ -31716,7 +32157,10 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Points close together","When zoomed out they merge into one icon with a number. A tap zooms in or shows a list."],
 ["Focus mode","When you open a track, route or point window, the rest of your data hides for that time. “Show all” at the top brings it back."]]],
 ["pin","Points, drawings and measurements",[["Object window","Tap a point or shape: name, description, icon, colour, layer, Navigate. “More” has shape editing, moving and deleting."],
-["Drawing","Draw: dot, line, circle, polygon, callout, legend. ↶ undoes, ✕ cancels, ✓ saves."],
+["Drawing","Draw: polygon, line, circle, dot, numbers, text, arrow, callout, legend. The length of every side is shown. ↶ undoes, ✕ cancels, ✓ saves and asks for a name. For a circle you can type the radius."],
+["Fields and parcels","A name and area can stay on the map: tick it when saving, later in the field window → More, or for a whole layer in ⋮ next to the layer. Walking a field: draw a polygon and tap “+ my position” at each corner, or record a track around it and choose “Save the track as a field” in its menu. Parcel (Poland): hold the map → More information → Show parcel → Save as a field."],
+["Several identical points","After placing a point tap “Place more like this” and keep tapping the map; ✓ ends."],
+["Sharing a map","Mine → Share: image or printout, a file for Google Earth or a watch, or an Excel table with areas."],
 ["Measuring","Measure: distance, area, bearing, elevation difference and profile, coordinates. “Done” shows the result and “Save on map” keeps the measured line or area as an object. “Share” sends an image or text."],
 ["Walk on a bearing","Measure → Walk on a bearing: enter degrees and distance, pick the target on the map or walk without a target along the course line."],
 ["Where am I (SOS)","Measure → Point coordinates → My position: coordinates to send, an emergency-call button and the sunset time."]]],
@@ -39248,11 +39692,13 @@ async function trkData(t) {
       {t: _t('Skopiuj zaznaczone na mapę…'), v: 'cp'},
       ...(wps.length ? [{t: _t('Przenieś punkty na mapę…'), v: 'mv'}] : []),
       {t: _t('Zapisz ślad jako trasę (do nawigacji)'), v: 'pl'},
+      {t: _t('Zapisz ślad jako pole (powierzchnia)'), v: 'fld'},
       {t: _t('Zamknij'), v: null}
     ]
   });
   if (!v) return;
   if (v === 'pl') return trkToPlan(t);
+  if (v === 'fld') return trkToField(t);
   const list = wps.filter(x => sel.has(x));
   if (!list.length && !(trk && v === 'cp')) return tell(_t('Nie zaznaczono niczego do skopiowania.'));
   if (trk && v === 'cp') {
@@ -39269,6 +39715,28 @@ async function trkData(t) {
     if (!list.length) return toastMsg(_t('Skopiowano ślad na mapę „') + d.m.name + '”');
   }
   return trkWpToMap(t, list, false);
+}
+// v163 (pkt 603): obejście pola z nagrywaniem → wielokąt z powierzchnią (ślad zostaje bez zmian)
+async function trkToField(t) {
+  const q = (t.pts || []).map(x => [+x[0].toFixed(6), +x[1].toFixed(6)]),
+    p = dpSimple(q, 2).map(x => [x[0], x[1]]);
+  if (p.length > 3 && hav(p[0], p[p.length - 1]) < 10) p.pop();
+  if (p.length < 3 || area(p) < 1) return tell(_t('Ten ślad nie obejmuje żadnego pola – obejdź je dookoła.'));
+  const gap = hav(q[0], q[q.length - 1]);
+  if (gap > 50 && !(await askYes(_t('Początek i koniec śladu dzieli ') + fm(gap) + _t('. Połączyć je prostą linią?'), _t('Połącz')))) return;
+  const d = await pickMapLayer(_t('Zapisz ślad „') + (t.nm || _t('Ślad')) + _t('” jako pole'));
+  if (!d) return;
+  const it = {id: uid(), t: 'poly', p, l: d.l, ...style(), ...shapeSty(), sz: curSz, nm: (t.nm || _t('Ślad')).slice(0, 200), cr: Date.now(), up: Date.now()};
+  d.m.items.push(it);
+  const f = lookL(d.m, d.l);
+  if (f) f.l.vis = f.g.vis = true;
+  save();
+  if (d.m !== P) openMap(d.m.id);
+  else render();
+  viewSetKind('map');
+  map.closePopup();
+  map.fitBounds(L.latLngBounds(p), {padding: [60, 90]});
+  shapeNameDlg(it);
 }
 // v96: ślad → zaplanowana trasa do prowadzenia, z edycją w planerze. Punkty planera w miejscach zakrętów (i co
 // najwyżej co ok. 400 m), odcinki między nimi dokładnie po śladzie (bez postojów); po przesunięciu punktu przelicza
@@ -52807,6 +53275,26 @@ function coordPopup(c, title, isMe, pin) {
       t.title = _t('Dotknij, by skopiować');
       t.onclick = () => copyText(p.id);
       parc.append(t);
+      if (p.poly && p.poly.length > 3) {
+        // v163 (pkt 599): powierzchnia działki i zapis jako pole
+        const q = p.poly.slice(0, -1);
+        parc.append(
+          h('div', 'cpparca', _t('Powierzchnia: ') + fa(area(q)) + _t(' (z obrysu)')),
+          BI('save', _t('Zapisz jako pole'), () => {
+            const f = findL(P.active) || allL()[0];
+            if (!f) return tell(_t('Brak warstwy na mapie – dodaj warstwę w panelu.'));
+            const it = {id: uid(), t: 'poly', p: q.map(a => a.slice()), l: f.l.id, ...style(), ...shapeSty(), sz: curSz, nm: _t('Działka ') + p.nr, n: _t('obręb ') + p.obreb + ' · ' + p.id, cr: Date.now(), up: Date.now()};
+            f.l.vis = f.g.vis = true;
+            P.items.push(it);
+            save();
+            render();
+            sheetIfOpen();
+            map.closePopup();
+            map.fitBounds(L.latLngBounds(q), {padding: [70, 160], maxZoom: 19});
+            shapeNameDlg(it);
+          }, 'cplink')
+        );
+      }
       if (CPOP_PARCEL) map.removeLayer(CPOP_PARCEL);
       if (p.poly) CPOP_PARCEL = L.polygon(p.poly, {color: '#d9480f', weight: 2.5, fill: true, fillOpacity: 0.08, dashArray: '6 4', interactive: false}).addTo(map);
     } catch (e) {
@@ -59589,11 +60077,16 @@ function toCSV(items) {
     if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // bez formuł w arkuszu
     return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
-  const head = [_t('Nazwa'), _t('Typ'), _t('Szerokość'), _t('Długość'), _t('Warstwa'), _t('Ikona'), _t('Komentarz'), _t('Ocena'), _t('Utworzono'), ...fields],
+  const nf1 = v => v.toFixed(1).replace('.', LANG === 'pl' ? ',' : '.');
+  const head = [_t('Nazwa'), _t('Typ'), _t('Szerokość'), _t('Długość'), _t('Warstwa'), _t('Ikona'), _t('Komentarz'), _t('Ocena'), _t('Utworzono'), _t('Pole powierzchni (m²)'), _t('Długość lub obwód (m)'), ...fields],
     rows = items.map(it => {
       const f = findL(it.l),
         c = itemAt(it);
-      return [it.nm || AN[it.id], NAMES[it.t], c[0].toFixed(6), c[1].toFixed(6), f ? f.l.name : '', it.t === 'pin' ? (ICONS[it.i] ? ICONS[it.i].n : it.i) : '', it.n || '', it.ra || '', it.cr ? new Date(it.cr).toISOString().slice(0, 16).replace('T', ' ') : '', ...fields.map(k => (it.fv && it.fv[k]) || '')];
+      return [it.nm || AN[it.id], NAMES[it.t], c[0].toFixed(6), c[1].toFixed(6), f ? f.l.name : '', it.t === 'pin' ? (ICONS[it.i] ? ICONS[it.i].n : it.i) : '', it.n || '', it.ra || '', it.cr ? new Date(it.cr).toISOString().slice(0, 16).replace('T', ' ') : '',
+        // v163 (pkt 606): wymiary kształtów do arkusza
+        isArea(it) ? nf1(it.t === 'circle' ? Math.PI * it.r * it.r : area(it.p)) : '',
+        isPt(it) ? '' : nf1(it.t === 'circle' ? 2 * Math.PI * it.r : dist(it.t === 'poly' ? [...it.p, it.p[0]] : it.p)),
+        ...fields.map(k => (it.fv && it.fv[k]) || '')];
     });
   return '﻿' + [head, ...rows].map(r => r.map(q).join(';')).join('\r\n');
 }
