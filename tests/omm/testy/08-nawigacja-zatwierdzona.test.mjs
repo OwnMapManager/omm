@@ -418,6 +418,42 @@ export const testy = {
     const w = await page.evaluate(() => [plWords(488), plWords(50, true), plWords(120, true), refSay('S14'), plWords(95)]);
     sprawdz(w.join('|') === 'czterysta osiemdziesiąt osiem|pięćdziesięciu|stu dwudziestu|S czternaście|dziewięćdziesiąt pięć', `liczebniki: ${w.join('|')}`);
   },
+  // v165 (pkt 609): średnia ponad limit w odcinkowym – raz głos i jasny ekran, powtórka po zejściu do limitu
+  async 'odcinkowy: ostrzeżenie o za wysokiej średniej'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 200; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      navStart(P[200], 'Cel', P, {prof: 'auto'});
+      await new Promise(r => setTimeout(r, 1700));
+      const A = {k: 'avg', i: 0, e: 190, v: 90},
+        n = () => window.__said.filter(t => /Średnia za wysoka/.test(t)).length,
+        o = {},
+        tick = kmh => {
+          // 60 s w odcinku z podaną średnią
+          NAV.cams = [A];
+          NAV.j = 100;
+          A.j0 = 0;
+          A.t0 = Date.now() - ((NAV.suf[0] - NAV.suf[100]) / (kmh / 3.6)) * 1000;
+          navCamTick();
+          return n();
+        };
+      A.saidIn = 1;
+      NAV.bri = 'przyciemniaj';
+      NAV.wakeT = 0;
+      window.__said.length = 0;
+      o.a = tick(88);
+      o.w0 = NAV.wakeT;
+      o.b = tick(96);
+      o.w1 = NAV.wakeT > Date.now() + 10000;
+      o.c = tick(97);
+      o.d = tick(85);
+      o.e = tick(99);
+      o.t = window.__said.join(' | ');
+      return o;
+    });
+    sprawdz([r.a, r.b, r.c, r.d, r.e].join() === '0,1,1,1,2' && !r.w0 && r.w1 && /dziewięćdziesiąt sześć/.test(r.t), JSON.stringify(r));
+  },
   // v160 (pkt 570): po nawigacji autem bez nagrywania – miejsce auta przy celu (nie w strefie dom/praca)
   async 'miejsce auta po nawigacji samochodem'({page, url}) {
     sprawdz(await start(page, url), 'nawigacja się nie włączyła');

@@ -48,7 +48,40 @@ export const testy = {
       return o;
     });
     sprawdz(r.ids.join() === '0,1,2,3,4,5', 'krzywa Hilberta: ' + r.ids);
-    sprawdz(r.war > 6 && r.ul.includes('Okólna') && r.nr > 3 && r.brak === null, JSON.stringify(r));
+    sprawdz(r.war > 6 && r.ul.includes('Okólna') && r.nr > 3 && r.brak.length === 0, JSON.stringify(r));
+  },
+  async 'granica województw: środek z telefonu, skraj z internetu, bez sieci kawałki z obu plików'({page, url}) {
+    await otworz(page, url);
+    await wgraj(page);
+    const r = await page.evaluate(async () => {
+      const n = 2 ** 14,
+        x = Math.floor(((19.472 + 180) / 360) * n),
+        y = Math.floor(((1 - Math.asinh(Math.tan((51.842 * Math.PI) / 180)) / Math.PI) / 2) * n),
+        o = {net: 0},
+        P1 = OM_P,
+        meta = g => omMetaSet({lodzkie: {sha256: 'a', data: '2026-12-22', bajty: 1, granica: g}}),
+        ile = T => T.transportation.length;
+      OM_P = {...P1, list: async () => ({maps: [{id: 'lodzkie'}, {id: 'slaskie'}]})};
+      let siec = null;
+      omNet = async () => (o.net++, siec);
+      const jeden = ile(omParse((await omLocal(14, x, y))[0].u));
+      // cały kafel w województwie – bez pytania sieci
+      meta([[19, 51.5], [20, 51.5], [20, 52], [19, 52], [19, 51.5]]);
+      OM_T.clear();
+      o.srodek = ile(await omData(14, x, y)) / jeden;
+      o.n1 = o.net;
+      // granica przecina kafel, sieci nie ma – suma kawałków
+      meta([[19, 51.5], [19.472, 51.5], [19.472, 52], [19, 52], [19, 51.5]]);
+      OM_T.clear();
+      o.skraj = ile(await omData(14, x, y)) / jeden;
+      o.n2 = o.net;
+      // z siecią – cały kafel z internetu
+      siec = (await omLocal(14, x, y))[0].u;
+      OM_T.clear();
+      o.zsieci = ile(await omData(14, x, y)) / jeden;
+      return o;
+    });
+    sprawdz(r.srodek === 1 && r.n1 === 0 && r.skraj === 2 && r.n2 === 1 && r.zsieci === 1, JSON.stringify(r));
   },
   async 'cztery wyglądy, dzień i noc: las i droga w swoich kolorach, bez filtra nocnego'({page, url}) {
     await otworz(page, url);
@@ -151,6 +184,29 @@ export const testy = {
     sprawdz(r.styl === 'Zwykła,Turystyczna,Spokojna,W słońcu' && r.zap === 'spokoj', JSON.stringify(r));
     sprawdz(r.przed === 'Pobierz' && r.trwa === 'Przerwij' && r.w === '50%' && r.q.sha256[0] === 'b' && r.q.bytes === 113e6, JSON.stringify(r));
     sprawdz(r.po === 'Usuń' && r.meta === '2026-12-22' && /^Pobierz nowszą \(108 MB\)\|Usuń$/.test(r.now) && !r.kopia, JSON.stringify(r));
+  },
+  async 'podkład się nie wczytuje, a mapa jest w telefonie – podpowiedź raz, nie w nawigacji'({page, url}) {
+    await otworz(page, url);
+    const r = await page.evaluate(() => {
+      const o = {n: 0};
+      toastAct = (a, b, f) => (o.n++, (o.t = b), (o.f = f));
+      const zle = k => {
+        curBase.fire('tileload', {});
+        for (let i = 0; i < k; i++) curBase.fire('tileerror', {});
+        return o.n;
+      };
+      OM_HINT = 0;
+      omMetaSet({});
+      o.bez = zle(6);
+      omMetaSet({lodzkie: {}});
+      o.malo = zle(3);
+      o.jest = zle(5);
+      o.znow = zle(5);
+      o.f();
+      o.k = curKey;
+      return o;
+    });
+    sprawdz(r.bez === 0 && r.malo === 0 && r.jest === 1 && r.znow === 1 && r.k === 'Mapa offline', JSON.stringify(r));
   },
   async 'wydruk i filmy rysują mapę offline'({page, url}) {
     await otworz(page, url);

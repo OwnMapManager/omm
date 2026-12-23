@@ -4,7 +4,8 @@
 # Przy budowaniu pobieramy łańcuch (z serwera + brakujące ogniwa z adresów „CA Issuers” w certyfikatach) i zapisujemy
 # CERTYFIKATY WYSTAWCÓW (bez certyfikatu serwera) jako dodatkowe zaufane tylko dla domeny mapy.geoportal.gov.pl
 # (res/xml/network_security_config.xml). Inne domeny – wyłącznie systemowy magazyn Androida.
-# Gdy pobranie się nie uda – konfiguracja bez dodatku (jak dotąd), budowanie idzie dalej.
+# v165 (pkt 608): gdy pobranie się nie uda (od 22.12.2026 serwer nie odpowiada GitHubowi), używamy certyfikatów wystawców
+# zapisanych w repozytorium (scripts/geoportal-ca.pem – z v160, Certum, ważne do 2039 i 2043). Brak obu = błąd i brak wydania.
 set -u
 HOST=${GEO_HOST:-mapy.geoportal.gov.pl}
 RES=android/app/src/main/res
@@ -47,7 +48,12 @@ if [ $ok = 1 ]; then
     cat "$W/i$i.pem" >> "$W/ca.pem"
     cur="$W/i$i.pem"
   done
-  if grep -q 'BEGIN CERTIFICATE' "$W/ca.pem"; then
+fi
+if ! grep -qs 'BEGIN CERTIFICATE' "$W/ca.pem"; then
+  echo "::notice::Geoportal: serwer nie odpowiedział – używam certyfikatów z repozytorium"
+  cp scripts/geoportal-ca.pem "$W/ca.pem"
+fi
+if grep -q 'BEGIN CERTIFICATE' "$W/ca.pem"; then
     cp "$W/ca.pem" "$OUT"
     echo "Geoportal: dodatkowe certyfikaty wystawców:"
     awk '/BEGIN/{n++; on=1} on{print > "'"$W"'/o" n ".pem"} /END/{on=0}' "$OUT"
@@ -61,9 +67,6 @@ if [ $ok = 1 ]; then
         </trust-anchors>
     </domain-config>"
     exit 0
-  fi
 fi
-echo "::warning::Geoportal: nie udało się pobrać łańcucha certyfikatów – konfiguracja bez dodatku"
-rm -f "$OUT"
-base_xml "" ""
-exit 0
+echo "::error::Geoportal: brak certyfikatów wystawców (serwer i scripts/geoportal-ca.pem) – wydanie przerwane"
+exit 1

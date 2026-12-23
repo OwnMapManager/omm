@@ -56,6 +56,9 @@ Co (stan v153/v154):
   (`NAV.camHold`). Liczby słownie w głosie (`plWords`, `refSay`, `limSay`: „ograniczenie do pięćdziesięciu”, „w drogę
   numer czterysta osiemdziesiąt osiem”). Miejsce auta po nawigacji samochodem bez REC (`navCarPark`: postój ≥ 8 s
   ≤ 300 m od celu po dojeździe albo przy ✕; nie w strefach dom/praca).
+- **v165 (pkt 609, zgoda Pawła 23.12)**: w odcinkowym, gdy średnia przekroczy limit (o ≥ 1 km/h, po 15 s) – raz głos
+  „Średnia za wysoka, dziewięćdziesiąt sześć” (wyciszony – wibracja) i jasny ekran przy „przyciemniaj”; powtórka po zejściu
+  średniej do limitu − 1 i ponownym przekroczeniu.
 - **v161 (pkt 580, 581, 588, zgoda Pawła 22.12)**: kilka urządzeń na jednym skrzyżowaniu (≤ 120 m trasy; fotoradary
   ≤ 60 m) = jedno ostrzeżenie; urządzenie z kierunkiem w OSM (`from` → `to`/`force`/`device`, pole az w bazie) odpada, gdy
   kierunek dojazdu różni się o ≥ 75°, bez kierunku ostrzega zawsze. Po zamknięciu aplikacji w trasie nawigacja wraca

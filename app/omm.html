@@ -10861,6 +10861,9 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  "Mapa się nie wczytuje": "The map is not loading",
+  "Średnia za wysoka, ": "Average speed too high, ",
+  "średnia w odcinkowym": "average speed check",
   "Mapa offline (działa bez internetu)": "Offline map (works without internet)",
   " · dane z ": " · data from ",
   ". Działa już bez internetu.": ". It now works without internet.",
@@ -15147,7 +15150,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v164';
+const APP_VER = 'v165';
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -32169,7 +32172,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Nagraj spacer","Czerwona kropka REC w prawym dolnym rogu zaczyna, ■ kończy i zapisuje. Działa przy zgaszonym ekranie."],
 ["Przyciski","Z lewej Punkt, Rysuj, Zmierz i Zdjęcie. Z prawej Trening, Moje i Podkład, u góry Szukaj i Moja pozycja. „PRYWATNY ▾” to tryb pracy i Ustawienia. Podpisy przycisków włączysz na stałe w Ustawieniach → Wygląd i język."]]],
 ["basemap","Mapa",[["Podkład i nakładki","Przycisk warstw po prawej: mapa zwykła, lotnicza, satelitarna, terenowa, rowerowa. Niżej nakładki w grupach: teren, działki i sieci, las i turystyka (szlaki, wiaty, „Zanocuj w lesie”), ochrona przyrody. Oko włącza i wyłącza. Działki i budynki widać dopiero po przybliżeniu."],
-["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie, ok. 110 MB, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu. Pod nazwą podkładu wybierasz wygląd: Zwykła, Turystyczna, Spokojna (do rysowania) albo W słońcu. Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie adresów i trasy nadal wymagają internetu."],
+["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie i śląskie, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu. Pod nazwą podkładu wybierasz wygląd: Zwykła, Turystyczna, Spokojna (do rysowania) albo W słońcu. Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie adresów i trasy nadal wymagają internetu."],
 ["Moja pozycja","Dotknięcie przenosi mapę do Ciebie. Zielona, bursztynowa lub czerwona plakietka ±N to dokładność GPS w metrach, jej dotknięcie otwiera Informacje GPS. Gdy mapa jest obrócona, na przycisku widać czerwoną strzałkę N – dotknięcie ustawia północ u góry."],
 ["Obracanie","Przekręć mapę wyraźnie dwoma palcami. Wyłączysz to w Ustawieniach → Mapa."],
 ["Informacje o miejscu","Przytrzymaj palec na mapie: adres, odległość, pogoda i słońce. „Więcej informacji” daje współrzędne w kilku układach, działkę ewidencyjną oraz Geoportal, Google Maps i Street View."],
@@ -32252,7 +32255,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Record a walk","The red REC dot in the bottom-right corner starts, ■ finishes and saves. It works with the screen off."],
 ["Buttons","On the left Point, Draw, Measure and Photo. On the right Workout, Mine and Base map; Search and My position at the top. “PRIVATE ▾” holds the work mode and Settings. To keep button labels on, go to Settings → Look and language."]]],
 ["basemap","Map",[["Base map and overlays","The layers button on the right: standard, aerial, satellite, terrain and cycling maps. Below are overlays in groups: terrain, parcels and utilities, forest and tourism (trails, shelters, forest camping), nature protection. The eye turns them on and off. Parcels and buildings appear only when zoomed in."],
-["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódź region, about 110 MB, best over Wi‑Fi). The map then works without internet. Under the base map name you choose the look: Standard, Hiking, Quiet (for drawing) or Sunlight. Places outside the downloaded area are loaded from the network. Address search and routes still need internet."],
+["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódź and Silesia regions, best over Wi‑Fi). The map then works without internet. Under the base map name you choose the look: Standard, Hiking, Quiet (for drawing) or Sunlight. Places outside the downloaded area are loaded from the network. Address search and routes still need internet."],
 ["My position","A tap moves the map to you. The green, amber or red ±N badge is GPS accuracy in metres; tap it for GPS information. When the map is rotated the button shows a red N arrow – a tap puts north up."],
 ["Rotating","Turn the map clearly with two fingers. Switch it off in Settings → Map."],
 ["About a place","Press and hold the map: address, distance, weather and sun. “More information” gives coordinates in several systems, the land parcel, Geoportal, Google Maps and Street View."],
@@ -48950,7 +48953,7 @@ function mvtRings(g) {
 // Dane: plik PMTiles (kafle wektorowe w schemacie OpenMapTiles, zoom 0–14) z wydania „mapy-offline” na GitHubie, robiony
 // co miesiąc z OpenStreetMap (.github/workflows/mapa-offline.yml). Pobiera i czyta go wtyczka OmmMapy (v164), rysuje OMM
 // na płótnie: cztery wyglądy, każdy dzień / noc. Miejsca spoza pobranych plików – te same dane z OpenFreeMap (internet).
-const OM_N = {lodzkie: 'Łódzkie'},
+const OM_N = {lodzkie: 'Łódzkie', slaskie: 'Śląskie'},
   OM_SPIS = 'https://github.com/OwnMapManager/omm/releases/download/mapy-offline/spis.json',
   OM_T = new Map(), // kafle danych w pamięci: „z/x/y” → Promise
   OM_STY = [
@@ -49074,6 +49077,8 @@ async function omFiles() {
   return (OM_R = out);
 }
 async function omLocal(z, x, y) {
+  // kawałki kafla ze wszystkich pobranych plików: [{id, u}] (na granicy województw jest po trochu w każdym)
+  const out = [];
   for (const r of await omFiles()) {
     if (z < r.h.z0 || z > r.h.z1) continue;
     const n = 2 ** z,
@@ -49086,20 +49091,45 @@ async function omLocal(z, x, y) {
     for (let lvl = 0; lvl < 4; lvl++) {
       const e = pmFind(dir, id);
       if (!e) break;
-      if (e.run) return omGunzip(await omRead(r.id, r.h.data + e.off, e.len));
+      if (e.run) {
+        out.push({id: r.id, u: await omGunzip(await omRead(r.id, r.h.data + e.off, e.len))});
+        break;
+      }
       let lf = r.leaf.get(e.off);
       if (!lf) r.leaf.set(e.off, (lf = omRead(r.id, r.h.leaf + e.off, e.len).then(omGunzip).then(pmDir)));
       dir = await lf;
     }
   }
-  return null;
+  return out;
+}
+function omFull(id, z, x, y) {
+  // czy kafel leży w całości w województwie (granica ze spisu); bez granicy – nie wiadomo, czyli nie
+  const g = (omMeta()[id] || {}).granica;
+  if (!Array.isArray(g) || g.length < 4) return false;
+  const n = 2 ** z,
+    lo = q => (q / n) * 360 - 180,
+    la = q => (Math.atan(Math.sinh(Math.PI * (1 - (2 * q) / n))) * 180) / Math.PI,
+    [W, E, N, S] = [lo(x), lo(x + 1), la(y), la(y + 1)],
+    inP = (a, b) => {
+      let c = false;
+      for (let i = 0, j = g.length - 1; i < g.length; j = i++) if (g[i][1] > b !== g[j][1] > b && a < ((g[j][0] - g[i][0]) * (b - g[i][1])) / (g[j][1] - g[i][1]) + g[i][0]) c = !c;
+      return c;
+    };
+  if (g.some(q => q[0] > W && q[0] < E && q[1] > S && q[1] < N)) return false;
+  return inP(W, N) && inP(E, N) && inP(W, S) && inP(E, S);
+}
+function omJoin(L) {
+  // złączenie kawałków jednego kafla (te same drogi z obu plików pokrywają się, a powtórzone napisy odpadają w układzie)
+  const o = L[0];
+  L.slice(1).forEach(q => Object.keys(q).forEach(k => k !== '_lb' && (o[k] = (o[k] || []).concat(q[k]))));
+  return o;
 }
 async function omNet(z, x, y) {
   if (navigator.onLine === false) return null;
   const t = await vtTpl();
   if (!t) return null;
   const ac = new AbortController(),
-    tm = setTimeout(() => ac.abort(), 15000);
+    tm = setTimeout(() => ac.abort(), 6000);
   try {
     const r = await fetch(t.replace('{z}', z).replace('{x}', x).replace('{y}', y), {signal: ac.signal});
     return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
@@ -49119,10 +49149,14 @@ function omData(z, x, y) {
     return p;
   }
   p = (async () => {
-    const src = z < 9 ? [omNet, omLocal] : [omLocal, omNet];
-    for (const f of src) {
-      const u = await f(z, x, y);
-      if (u && u.length) return omParse(u);
+    // środek województwa – tylko z telefonu; skraj – cały kafel z internetu, a bez niego kawałki z pobranych plików
+    const L = (await omLocal(z, x, y)).filter(q => q.u.length);
+    if (z >= 9 && L.some(q => omFull(q.id, z, x, y))) return omParse(L.find(q => omFull(q.id, z, x, y)).u);
+    const u = await omNet(z, x, y);
+    if (u && u.length) return omParse(u);
+    if (L.length) {
+      if (navigator.onLine !== false) setTimeout(() => OM_T.delete(k), 60000); // chwilowy brak sieci – za minutę spróbuj całego
+      return omJoin(L.map(q => omParse(q.u)));
     }
     OM_T.delete(k); // brak danych – przy następnym rysowaniu spróbuj ponownie
     return null;
@@ -49379,13 +49413,20 @@ function omLabels(x, T, z, S, sty, night) {
     if (q && nm(f.p)) txt('▲ ' + nm(f.p) + (f.p.ele ? ' ' + f.p.ele : ''), q[0], q[1], 11, 600, K.tr);
   });
   // punkty: sklepy, kościoły, stacje…
+  // v165: w gęstym centrum drobne punkty (sklepy, parkingi…) co najmniej `gap` px od siebie; na wsi zostają wszystkie
+  const gap = z >= 18 ? 0 : z >= 17 ? 24 : z >= 16 ? 52 : 84,
+    sm = [];
   if (z >= 15)
     by('poi')
       .filter(f => OM_POI[f.p.class])
       .sort((a, b) => (a.p.rank || 99) - (b.p.rank || 99))
       .forEach(f => {
         const q = pt(f);
-        if (!q || !free(q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5)) return;
+        if (!q) return;
+        const mn = /^(grocery|shop|parking|restaurant|post|pharmacy|school|lodging|railway)$/.test(f.p.class);
+        if (mn && sm.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < gap)) return;
+        if (!free(q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5)) return;
+        if (mn) sm.push(q);
         out.push({r: z >= 17 ? 4.6 : 3.6, x: q[0], y: q[1], c: OM_POI[f.p.class], b: [q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6]});
         const n = nm(f.p);
         if (n && n.length < 30 && f.p.class !== 'parking') txt(n, q[0], q[1] + 12, 10.5, 500, K.txt);
@@ -49522,7 +49563,7 @@ async function omGet(m) {
       if (OM_DRAW) OM_DRAW(true);
     });
     await P0.download({id: m.id, sha256: m.sha256, bytes: m.bajty});
-    omMetaSet({...omMeta(), [m.id]: {sha256: m.sha256, data: m.data, bajty: m.bajty}});
+    omMetaSet({...omMeta(), [m.id]: {sha256: m.sha256, data: m.data, bajty: m.bajty, granica: m.granica}});
     OM_R = null;
     OM_T.clear();
     omRedraw();
@@ -49614,17 +49655,35 @@ async function omDlg() {
   draw();
   if (P0)
     omSpis()
-      .then(r => (L0 = r || []))
+      .then(r => {
+        L0 = r || [];
+        // mapa pobrana w v164 nie miała jeszcze granicy województwa
+        const o = omMeta();
+        let ch = false;
+        L0.forEach(m => o[m.id] && !o[m.id].granica && m.granica && ((o[m.id].granica = m.granica), (ch = true)));
+        if (ch) omMetaSet(o);
+      })
       .catch(e => ((L0 = []), (err = navigator.onLine === false ? _t('Brak internetu – nie widać listy map do pobrania.') : _t('Nie udało się pobrać listy map: ') + ((e && e.message) || e))))
       .then(() => draw());
   await dlg({title: _t('Mapy offline'), body: () => w, btns: [{t: _t('Zamknij'), v: null}]});
   OM_DRAW = null;
 }
 // brak internetu, a mapa jest w telefonie – podpowiedź jednym dotknięciem (nie w trakcie jazdy ani nagrywania)
-window.addEventListener('offline', () => {
-  if (NAV || REC || (curBase && curBase._om) || !Object.keys(omMeta()).length) return;
-  toastAct(_t('Brak internetu'), _t('Włącz mapę offline'), () => setBase('Mapa offline'));
+// WebView nie zgłasza braku sieci (navigator.onLine zostaje „true” – sprawdzone na emulatorze), więc patrzymy na kafle:
+// co najmniej 4 błędy z rzędu bez żadnego wczytanego
+let OM_BAD = 0,
+  OM_HINT = 0;
+function omHint() {
+  if (NAV || REC || TRN || document.hidden || !curBase || curBase._om || !Object.keys(omMeta()).length || Date.now() - OM_HINT < 600000) return;
+  OM_HINT = Date.now();
+  toastAct(_t('Mapa się nie wczytuje'), _t('Włącz mapę offline'), () => setBase('Mapa offline'));
+}
+Object.values(BASES).forEach(l => {
+  if (l._om || !l.on) return;
+  l.on('tileload', () => (OM_BAD = 0));
+  l.on('tileerror', () => l === curBase && ++OM_BAD >= 4 && omHint());
 });
+window.addEventListener('offline', omHint);
 // v109 (pkt 280): ocena otoczenia – waga obszaru: 1 = zieleń, przez którą się jedzie (park, las, łąka, zieleniec,
 // rezerwat, zarośla); 0,5 = miłe sąsiedztwo, nie cel (ogródki działkowe, ogrody, trawniki, cmentarze, pola, woda);
 // ujemne = brzydko (przemysł, kolej, handel). Do tego duże ulice (linie) – jazda wzdłuż nich to minus.
@@ -52641,6 +52700,16 @@ function navCamTick() {
       av = s > 5 ? (d / s) * 3.6 : v * 3.6;
     A.av = av;
     hot = !!(A.v && av > A.v);
+    // v165 (pkt 609, zgoda Pawła 23.12): średnia ponad limit – raz głos (przy wyciszonym wibracja) i jasny ekran;
+    // powtórka dopiero po zejściu do limitu i ponownym przekroczeniu. Pierwsze 15 s średnia skacze – bez ostrzeżeń
+    if (A.v && s > 15) {
+      if (av >= A.v + 1 && !A.over) {
+        A.over = 1;
+        say(_t('Średnia za wysoka, ') + (LANG === 'pl' ? plWords(av) : Math.round(av)) + '.');
+        if (muted()) gBuzz([250, 120, 250]);
+        if (typeof dimWake === 'function' && me.bri === 'przyciemniaj') dimWake(_t('średnia w odcinkowym'));
+      } else if (av <= A.v - 1) A.over = 0;
+    }
     tx = _t('Odcinkowy') + (A.v ? ' ' + A.v : '') + ' · ' + _t('śr. ') + Math.round(av) + ' km/h · ' + fkm(at(A.e));
   }
   me.cams.forEach(c => {

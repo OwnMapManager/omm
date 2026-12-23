@@ -92,3 +92,6 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - Rysowanie: `OmLayer` (podkład `Mapa offline`, `_om`), `omTile` → `omPaint` + `omLabels` (napisy liczone raz na kafel danych i mieszczące
   się w nim, więc nie są ucinane). Wydruk i filmy: `drawTiles` woła `omTile` zamiast obrazka. Nocą własne kolory (bez filtra CSS).
 - Test: `tests/omm/testy/14-mapa-offline.test.mjs` na wycinku `tests/omm/dane/mapa-probka.pmtiles` (Łagiewniki).
+- v165: skraj województwa – `omFull` (granica ze spisu) → cały kafel z sieci, bez niej `omJoin` kawałków. WebView nie zgłasza braku
+  sieci (`navigator.onLine` zostaje `true`), podpowiedź „Włącz mapę offline” patrzy na błędy kafli (`omHint`). Próba na prawdziwym
+  Androidzie: workflow „Próba na emulatorze” (`tests/emulator/mapa.mjs`, zrzuty w dzienniku jako base64, linie `ZRZUT`).

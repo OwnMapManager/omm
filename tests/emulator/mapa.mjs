@@ -1,0 +1,157 @@
+// Próba mapy offline na emulatorze (workflow „Próba na emulatorze”) – sterowanie WebView przez Playwright (_android).
+import {_android} from 'playwright-core';
+import {execSync} from 'child_process';
+
+const PKG = 'io.github.ownmapmanager.omm',
+  sh = c => execSync('adb shell ' + c, {encoding: 'utf8'}).trim(),
+  czekaj = ms => new Promise(r => setTimeout(r, ms)),
+  log = (...a) => console.log('PROBA', ...a);
+let zle = 0;
+const ok = (w, t) => (log(w ? 'OK  ' : 'ZLE ', t), w || zle++);
+const [dev] = await _android.devices();
+dev.setDefaultTimeout(60000);
+log('Android', sh('getprop ro.build.version.release'), '· WebView', (sh('dumpsys webviewupdate').match(/Current WebView package[^\n]*/) || [''])[0]);
+async function start() {
+  sh('am force-stop ' + PKG);
+  await czekaj(1000);
+  sh(`am start -n ${PKG}/.MainActivity`);
+  // stary WebView potrafi jeszcze chwilę być na liście – próbuj, aż trafi się żywy
+  let p;
+  for (let i = 0; ; i++)
+    try {
+      await czekaj(3000);
+      p = await (await dev.webView({pkg: PKG})).page();
+      await p.waitForFunction(() => typeof omDlg === 'function' && typeof map === 'object', null, {timeout: 40000});
+      break;
+    } catch (e) {
+      if (i > 5) throw e;
+    }
+  await czekaj(4000);
+  return p;
+}
+async function zrzut(n) {
+  sh(`screencap -p /sdcard/z.png`);
+  execSync('adb pull /sdcard/z.png /tmp/z.png && convert /tmp/z.png -resize 400x -quality 62 /tmp/z.jpg', {stdio: 'ignore'});
+  const b = execSync('base64 -w0 /tmp/z.jpg', {encoding: 'utf8', maxBuffer: 1e8});
+  for (let i = 0; i < b.length; i += 6000) console.log(`ZRZUT ${n} ${b.slice(i, i + 6000)}`);
+}
+const klik = (p, t) =>
+  p.evaluate(t => {
+    const b = [...document.querySelectorAll('.omreg button, .dbox button')].filter(b => b.textContent.trim().startsWith(t) && b.offsetWidth).pop();
+    if (b) b.click();
+    return !!b;
+  }, t);
+const okno = (p, nr) =>
+  p.evaluate(n => {
+    const c = [...document.querySelectorAll('.omreg')].find(c => c.querySelector('b').textContent === n);
+    return c ? c.textContent : '';
+  }, nr);
+async function pobierz(p, nazwa, przerwij) {
+  // przycisk „Pobierz” w karcie województwa; pytanie o sieć komórkową potwierdzane
+  await p.waitForFunction(n => [...document.querySelectorAll('.omreg')].some(c => c.querySelector('b').textContent === n && /Pobierz/.test(c.textContent)), nazwa, {timeout: 60000});
+  await p.evaluate(n => [...document.querySelectorAll('.omreg')].find(c => c.querySelector('b').textContent === n).querySelector('button').click(), nazwa);
+  await czekaj(1500);
+  if (!(await p.evaluate(() => !!OM_DL))) await klik(p, 'Pobierz'), await czekaj(500);
+  const t0 = Date.now();
+  let pierwszy = null;
+  for (;;) {
+    const s = await p.evaluate(() => OM_DL && {d: OM_DL.done, t: OM_DL.total});
+    if (!s) break;
+    if (pierwszy == null && s.d > 0) pierwszy = s.d;
+    if (przerwij && s.d > przerwij) {
+      await zrzut('postep');
+      await klik(p, 'Przerwij');
+      await czekaj(3000);
+      return {przerwane: s.d};
+    }
+    if (Date.now() - t0 > 8 * 60000) throw new Error('za długo');
+    await czekaj(150);
+  }
+  return {pierwszy, s: Math.round((Date.now() - t0) / 1000)};
+}
+const mapa = (p, la, lo, z, styl) =>
+  p.evaluate(async ([la, lo, z, styl]) => {
+    document.querySelectorAll('.dbox button').forEach(b => b.textContent.trim() === 'Zamknij' && b.click());
+    localStorage.setItem('omm-off-styl', styl);
+    map.setView([la, lo], z, {animate: false});
+    OM_T.clear();
+    if (curKey !== 'Mapa offline') setBase('Mapa offline');
+    else omRedraw();
+    const t = performance.now();
+    await new Promise(r => {
+      const f = () => (!curBase.isLoading() ? r() : setTimeout(f, 20));
+      setTimeout(f, 80);
+    });
+    const ms = Math.round(performance.now() - t),
+      cs = [...document.querySelectorAll('canvas.omt')],
+      kol = new Set();
+    cs.forEach(c => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      for (let i = 0; i < d.length; i += 404) kol.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]);
+    });
+    return {ms, kafli: cs.length, kolorow: kol.size, pliki: (await omFiles()).map(r => r.id).join(), online: navigator.onLine};
+  }, [la, lo, z, styl]);
+
+let p = await start();
+await p.evaluate(() => (localStorage.setItem('omm-tut', 'karty'), localStorage.setItem('omm-podpisy', '0'), localStorage.setItem('omm-lang', 'pl')));
+await p.reload();
+await p.waitForFunction(() => typeof omDlg === 'function' && typeof LANG === 'string' && LANG === 'pl', null, {timeout: 60000});
+await czekaj(4000);
+await p.evaluate(() => void omDlg());
+await czekaj(9000);
+log('okno po 9 s:', await p.evaluate(() => (document.querySelector('.omd') || {}).textContent || 'brak okna'));
+log('spis:', await p.evaluate(async () => {
+  const o = {online: navigator.onLine, wtyczki: [!!omPlug(), !!plug('CapacitorHttp')]};
+  try {
+    const r = await plug('CapacitorHttp').get({url: OM_SPIS, connectTimeout: 15000, readTimeout: 15000});
+    Object.assign(o, {st: r.status, typ: typeof r.data, pocz: String(typeof r.data === 'string' ? r.data : JSON.stringify(r.data)).slice(0, 80), nagl: (r.headers || {})['Content-Type'] || (r.headers || {})['content-type']});
+  } catch (e) {
+    o.blad = String((e && e.message) || e);
+  }
+  return JSON.stringify(o);
+}));
+await zrzut('start');
+const a = await pobierz(p, 'Łódzkie', 25e6);
+ok(a.przerwane > 25e6, 'przerwane po ' + Math.round(a.przerwane / 1e6) + ' MB; okno: ' + (await okno(p, 'Łódzkie')));
+const b = await pobierz(p, 'Łódzkie');
+ok(b.pierwszy >= 20e6, 'wznowione od ' + Math.round(b.pierwszy / 1e6) + ' MB, dokończone w ' + b.s + ' s; okno: ' + (await okno(p, 'Łódzkie')));
+const c = await pobierz(p, 'Śląskie');
+await czekaj(1000);
+ok(/W telefonie/.test(await okno(p, 'Śląskie')), 'śląskie w ' + c.s + ' s; okno: ' + (await okno(p, 'Śląskie')));
+await zrzut('okno');
+log('pliki:', sh(`run-as ${PKG} ls -la no_backup/mapy`).replace(/\n/g, ' | '));
+
+await czekaj(15000); // WebView zapisuje localStorage z opóźnieniem
+sh('cmd connectivity airplane-mode enable');
+sh('svc wifi disable');
+sh('svc data disable');
+await czekaj(6000);
+log('samolotowy:', sh('settings get global airplane_mode_on'), '·', (sh('dumpsys connectivity').match(/Active default network: \S+/) || ['?'])[0]);
+p = await start(); // zimny start bez internetu
+const siec = await p.evaluate(async () => {
+  const t = performance.now();
+  try {
+    await fetch('https://tiles.openfreemap.org/planet', {cache: 'no-store'});
+    return 'JEST';
+  } catch (e) {
+    return 'brak po ' + Math.round(performance.now() - t) + ' ms';
+  }
+});
+ok(siec !== 'JEST', 'sieć: ' + siec);
+for (const [n, la, lo, z, st] of [
+  ['lodz', 51.842, 19.472, 15, 'zwykla'],
+  ['marcinow', 51.7524, 18.8551, 14, 'turyst'],
+  ['katowice', 50.2594, 19.0216, 15, 'zwykla'],
+  ['beskidy', 49.6839, 19.0302, 13, 'turyst'],
+  ['granica', 50.985, 19.17, 12, 'zwykla'],
+  ['daleko', 50.9, 19.2, 8, 'zwykla']
+]) {
+  const r = await mapa(p, la, lo, z, st);
+  ok(r.kolorow > 12 && r.pliki === 'lodzkie,slaskie', n + ' ' + JSON.stringify(r));
+  await czekaj(700);
+  await zrzut(n);
+}
+sh('cmd connectivity airplane-mode disable');
+log(zle ? 'BŁĘDÓW: ' + zle : 'WSZYSTKO DZIAŁA');
+await dev.close();
+process.exit(zle ? 1 : 0);
