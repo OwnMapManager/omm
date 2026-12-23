@@ -26,8 +26,12 @@ jobs:
       contents: read
     strategy:
       matrix:
-        woj: [lodzkie]
+        woj: [lodzkie, slaskie]
     steps:
+      - name: Pobierz kod
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Java
         run: java -version && echo "$JAVA_HOME_21_X64" && df -h . && free -g
       - name: Planetiler
@@ -42,7 +46,9 @@ jobs:
           mkdir -p data/sources
           curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o "data/sources/$WOJ.osm.pbf" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf"
           curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf.md5" | awk -v f="data/sources/$WOJ.osm.pbf" '{print $1"  "f}' | md5sum -c -
-          ls -la data/sources
+          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o g.poly "https://download.geofabrik.de/europe/poland/$WOJ.poly"
+          python3 scripts/granica.py g.poly > "$WOJ.granica.json"
+          ls -la data/sources *.granica.json
       - name: Kafle
         env:
           WOJ: ${{ matrix.woj }}
@@ -56,7 +62,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mapa-${{ matrix.woj }}
-          path: ${{ matrix.woj }}.pmtiles
+          path: |
+            ${{ matrix.woj }}.pmtiles
+            ${{ matrix.woj }}.granica.json
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
@@ -80,9 +88,10 @@ jobs:
           for f in *.pmtiles; do
             [ "$(head -c 7 "$f")" = "PMTiles" ] || { echo "to nie jest PMTiles: $f"; exit 1; }
             s=$(stat -c %s "$f"); [ "$s" -gt 20000000 ] && [ "$s" -lt 900000000 ] || { echo "podejrzany rozmiar $f: $s"; exit 1; }
-            jq -n --arg id "${f%.pmtiles}" --argjson s "$s" --arg h "$(sha256sum "$f" | cut -d' ' -f1)" --arg d "$(date -u +%F)" '{id: $id, bajty: $s, sha256: $h, data: $d}'
-          done | jq -s '{v: 1, mapy: .}' > spis.json
-          cat spis.json
+            jq -n --arg id "${f%.pmtiles}" --argjson s "$s" --arg h "$(sha256sum "$f" | cut -d' ' -f1)" --arg d "$(date -u +%F)" --slurpfile g "${f%.pmtiles}.granica.json" \
+              'if ($g[0] | type == "array" and length > 10 and all(.[]; length == 2 and all(.[]; type == "number"))) then {id: $id, bajty: $s, sha256: $h, data: $d, granica: $g[0]} else error("zła granica") end'
+          done | jq -s -c '{v: 1, mapy: .}' > spis.json
+          ls -la; cut -c1-600 spis.json
       - name: Wydanie „mapy-offline”
         env:
           GH_TOKEN: ${{ github.token }}
