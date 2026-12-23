@@ -59,6 +59,13 @@ Co (stan v153/v154):
 - **v165 (pkt 609, zgoda Pawła 23.12)**: w odcinkowym, gdy średnia przekroczy limit (o ≥ 1 km/h, po 15 s) – raz głos
   „Średnia za wysoka, dziewięćdziesiąt sześć” (wyciszony – wibracja) i jasny ekran przy „przyciemniaj”; powtórka po zejściu
   średniej do limitu − 1 i ponownym przekroczeniu.
+- **v166 (pkt 610–612, zgoda Pawła 23.12)**: niebieska, przezroczysta tablica drogowa (wariant A2, `.nzn`, `navZnShow`) pod
+  paskiem karty na prawo od strzałki – tylko autem przy rondzie, zjeździe i rozwidleniu z drogowskazem albo pasami w danych:
+  numer drogi, kierunek (z kilku miast to, które powtarza się dalej na trasie – to samo mówi głos), „zjazd 3 z ronda /
+  trzymaj się prawej / zjazd 36”, strzałki pasów 32×40 (właściwe jasne); od ok. minuty jazdy przed (1–3 km) do minięcia,
+  przyciski mapy zjeżdżają pod nią. Jasność, kompas i wyciszenie stuknięciem zostają na następną nawigację (wyciszenie
+  treningu osobno; „na 15 minut / 1 godzinę / do końca” jednorazowe). „Bez płatnych” obejmuje przeliczanie i Objazd.
+  Plakietka odcinkowego pod średnią pokazuje „koniec za 3,2 km” (pkt 613).
 - **v161 (pkt 580, 581, 588, zgoda Pawła 22.12)**: kilka urządzeń na jednym skrzyżowaniu (≤ 120 m trasy; fotoradary
   ≤ 60 m) = jedno ostrzeżenie; urządzenie z kierunkiem w OSM (`from` → `to`/`force`/`device`, pole az w bazie) odpada, gdy
   kierunek dojazdu różni się o ≥ 75°, bez kierunku ostrzega zawsze. Po zamknięciu aplikacji w trasie nawigacja wraca
@@ -84,7 +91,7 @@ Co (stan v153/v154):
   po ok. 5 s; kompas = strzałka N w kropli „Moja pozycja”; zoom w nawigacji krokami.
 - **Nawigacja z nagrywaniem**: kropla Nagraj pokazuje ■, a jej etykieta pauzę i czas nagrania (v153).
 Test: tests/omm/testy/11-v161.test.mjs (wznowienie, kamery – skrzyżowanie i kierunek), tests/omm/testy/08-nawigacja-zatwierdzona.test.mjs (karta L, zjazd z trasy + głos, przygaszanie, budzenie przed
-manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd (też trasa przez omijany odcinek), krótkie komunikaty, cisza w rozmowie, fotoradary (dane udawane; baza w telefonie i znak pod kartą), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
+manewrem / na postoju / co dystans, nakładki w nagrywaniu i w Pracy, Objazd (też trasa przez omijany odcinek), krótkie komunikaty, cisza w rozmowie, tablica z pasami, pamiętane ustawienia, bez płatnych, fotoradary (dane udawane; baza w telefonie i znak pod kartą), nawigacja z nagrywaniem; zrzut karty tests/omm/zrzuty/nawigacja-karta.png) oraz tests/omm/testy/04-nawigacja.test.mjs (start
 i koniec, kamera, kompas).
 Ręcznie (tylko przy zmianach w okolicy): głos w telefonie (przyciszanie muzyki, Android Auto), przygaszanie przy
 zablokowanym ekranie, przeliczanie trasy po zjeździe samochodem (serwer tras).

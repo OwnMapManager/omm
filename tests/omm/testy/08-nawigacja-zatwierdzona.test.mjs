@@ -450,9 +450,123 @@ export const testy = {
       o.d = tick(85);
       o.e = tick(99);
       o.t = window.__said.join(' | ');
+      o.pl = NAV.camEl.innerText.replace(/\s+/g, ' ');
       return o;
     });
     sprawdz([r.a, r.b, r.c, r.d, r.e].join() === '0,1,1,1,2' && !r.w0 && r.w1 && /dziewięćdziesiąt sześć/.test(r.t), JSON.stringify(r));
+    sprawdz(/śr\. 99 koniec za \d+ m$/i.test(r.pl), `do końca odcinkowego (pkt 613): ${r.pl}`);
+  },
+  // v166 (pkt 612, wybór A2): tablica z numerem drogi, kierunkiem i pasami; miasto to, które powtarza się dalej na trasie
+  async 'tablica przed zjazdem: droga, kierunek, pasy, znika po minięciu'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [];
+      for (let k = 0; k <= 200; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      const L = [{directions: 2}, {directions: 2}, {directions: 32, active: 32}],
+        M = [
+          {typ: 26, rx: 3, i: 40, nm: [], tw: [], br: []},
+          {typ: 27, i: 42, nm: [], tw: ['Gdańsk', 'Katowice'], br: ['A1', 'E75']},
+          {typ: 20, i: 100, nm: [], tw: ['Bielsko-Biała', 'Katowice'], br: ['S1'], exn: ['36'], la: navLanes(L)},
+          {typ: 24, i: 120, nm: [], tw: [], br: [], la: navLanes([{directions: 2, active: 2}, {directions: 32}])},
+          {typ: 23, i: 140, nm: [], tw: ['Katowice'], br: []},
+          {typ: 24, i: 160, nm: [], tw: [], br: []}
+        ].map(m => ({txt: '', pre: '', ...m}));
+      navSigns(M);
+      navStart(P[200], 'Cel', P, {prof: 'auto', man: M.map(m => ({...m, q: P[m.i]}))});
+      await new Promise(r => setTimeout(r, 800));
+      const el = () => document.querySelector('.navcard .nzn'),
+        on = () => !!el() && el().classList.contains('on'),
+        ix = NAV.man.map(m => Math.round(hav(NAV.path[m.i], P[0]) / 50)),
+        o = {zn: M.map(m => (m.zn ? [m.zn.b, m.zn.c, m.zn.x, m.zn.l && m.zn.l.length].join('|') : '')), tw: M[2].tw[0], ix};
+      const at = async k => { await window.__step(50.06, 19.93 + k * 0.0007, 90, 12); await window.__step(50.06, 19.93 + (k + 0.3) * 0.0007, 90, 12); };
+      for (let k = 0; k <= 10; k++) await at(k);
+      o.daleko = on();
+      for (let k = 11; k <= 30; k++) await at(k);
+      o.blisko = on() && el().innerText.replace(/\s+/g, ' ');
+      for (let k = 31; k <= 46; k++) await at(k);
+      o.po = on();
+      for (let k = 47; k <= 92; k++) await at(k);
+      o.zjazd = el().innerText.replace(/\s+/g, ' ');
+      o.pasy = [...el().querySelectorAll('svg')].map(x => (x.classList.contains('on') ? 1 : 0)).join('');
+      await new Promise(r => setTimeout(r, 500));
+      const z = el().getBoundingClientRect(),
+        a = document.querySelector('.navcard .navtop').getBoundingClientRect();
+      o.obok = z.left >= a.right && z.right <= innerWidth;
+      const mid = [...document.querySelectorAll('.skd, .skb')].filter(e => e.offsetParent && e.getBoundingClientRect().left > innerWidth / 2);
+      o.nachodzi = mid.some(e => { const q = e.getBoundingClientRect(); return q.top < z.bottom && q.bottom > z.top && q.right > z.left; });
+      return o;
+    });
+    sprawdz(r.zn.join(';') === 'A1|Katowice||;;S1|Katowice|36|3;||' + '|2;|Katowice||;', `tablice: ${JSON.stringify(r)}`);
+    sprawdz(r.tw === 'Katowice', 'głos i tablica – ten sam kierunek');
+    sprawdz(!r.daleko && /A1.*Katowice.*zjazd 3 z ronda/.test(r.blisko) && !r.po, `pokazuje się blisko, znika po rondzie: ${JSON.stringify(r)}`);
+    sprawdz(/S1.*Katowice.*zjazd 36/.test(r.zjazd) && r.pasy === '001' && r.obok && !r.nachodzi, `zjazd z pasami: ${JSON.stringify(r)}`);
+  },
+  // v166 (pkt 610): jasność, kompas i wyciszenie z ostatniej nawigacji; „na 15 minut” nie zostaje
+  async 'nawigacja pamięta jasność, kompas i wyciszenie'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async P => {
+      const o = {},
+        go = () => navStart(P[P.length - 1], 'Cel', P, {prof: 'auto'});
+      NAV.bri = 'jasny';
+      navBriCycle();
+      navOrientToggle();
+      o.or = NAV.orient;
+      document.querySelector('.navcard .mutb').click();
+      o.m1 = muted();
+      navStop();
+      o.poNaw = muted();
+      go();
+      o.bri = NAV.bri;
+      o.or2 = NAV.orient;
+      o.m2 = muted();
+      document.querySelector('.navcard .mutb').click();
+      navStop();
+      go();
+      o.m3 = muted();
+      muteSet(true, 15 * 60000);
+      navStop();
+      MUTE.on = false;
+      go();
+      o.m4 = muted();
+      o.trn = localStorage.getItem('omm-trn-cisza');
+      return o;
+    }, TRASA());
+    sprawdz(r.m1 && !r.poNaw && r.m2 && !r.m3 && !r.m4 && r.trn === null, `wyciszenie: ${JSON.stringify(r)}`);
+    sprawdz(r.bri === 'telefon' && r.or === r.or2, `jasność i kompas: ${JSON.stringify(r)}`);
+  },
+  // v166 (pkt 611): „Bez płatnych” – zakaz w zapytaniu, zapas z jak najmniejszą liczbą płatnych, dorysowanie śladu bez zmian
+  async 'bez płatnych: zapytania, zapas i ostrzeżenie'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const Q = [];
+      let tryb = 'ok';
+      const enc = pts => { let la = 0, lo = 0, s = ''; const e = v => { v = v < 0 ? ~(v << 1) : v << 1; let t = ''; while (v >= 32) (t += String.fromCharCode((32 | (v & 31)) + 63)), (v >>= 5); return t + String.fromCharCode(v + 63); }; pts.forEach(p => { const a = Math.round(p[0] * 1e6), b = Math.round(p[1] * 1e6); s += e(a - la) + e(b - lo); la = a; lo = b; }); return s; };
+      rtFetch = async u => {
+        if (!/valhalla/.test(u)) return {routes: [{distance: 100, duration: 10, geometry: {coordinates: [[19.93, 50.06], [19.94, 50.06]]}}]};
+        const q = JSON.parse(decodeURIComponent(u.split('json=')[1])), a = q.costing_options[q.costing];
+        Q.push([!!a.exclude_tolls, a.use_tolls, !!q.turn_lanes].join());
+        if (tryb === 'padl') throw new Error('sieć');
+        if (tryb === 'brak' && a.exclude_tolls) return {error_code: 442, error: 'No path could be found for input'};
+        return {trip: {summary: {length: 1, time: 60}, legs: [{shape: enc([[50.06, 19.93], [50.06, 19.94]]), summary: {length: 1, time: 60, has_toll: !a.exclude_tolls}, maneuvers: []}]}};
+      };
+      const A = [[50.06, 19.93], [50.06, 19.94]], o = {},
+        go = async (x = {}) => { Q.length = 0; const r = await routeAB(A, {prof: 'auto', noWalk: true, ...x}); return {q: Q.join(' '), toll: r && r.toll, f: r && r.tollF, x: r && r.tollX, src: r && r.src}; };
+      o.bez = await go();
+      localStorage.setItem('omm-bez-platnych', '1');
+      o.on = await go();
+      o.slad = await go({fee: 1});
+      o.pieszo = await go({prof: 'piesze'});
+      tryb = 'brak';
+      o.brak = await go();
+      tryb = 'padl';
+      o.padl = await go();
+      return o;
+    });
+    sprawdz(r.bez.q === 'false,,true' && r.bez.toll === 1, `bez przełącznika: ${JSON.stringify(r)}`);
+    sprawdz(r.on.q === 'true,0,true' && !r.on.toll, `z przełącznikiem: ${JSON.stringify(r)}`);
+    sprawdz(r.slad.q === 'false,,true' && /^false,,false/.test(r.pieszo.q), `ślad i pieszo bez zakazu: ${JSON.stringify(r)}`);
+    sprawdz(r.brak.q === 'true,0,true false,0,true' && r.brak.f === 1, `zapas z płatnym odcinkiem: ${JSON.stringify(r)}`);
+    sprawdz(r.padl.src === 'osrm' && r.padl.x === 1, `zapasowy serwer – ostrzeżenie: ${JSON.stringify(r)}`);
   },
   // v160 (pkt 570): po nawigacji autem bez nagrywania – miejsce auta przy celu (nie w strefie dom/praca)
   async 'miejsce auta po nawigacji samochodem'({page, url}) {
