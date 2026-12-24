@@ -8,7 +8,6 @@ idzie natywnie (CapacitorHttp) i CSP ich nie widzi – dlatego pełny spis jest 
 | Serwer | Po co | Co wysyła |
 |---|---|---|
 | tile.openstreetmap.org | podkład OSM | numery kafli (obszar oglądanej mapy) |
-| mt0–3.google.com | satelita i hybryda Google | numery kafli |
 | tile.openmaps.fr (OpenTopoMap), *.tile-cyclosm.openstreetmap.fr | podkłady turystyczne | numery kafli |
 | mapy.geoportal.gov.pl, integracja.gugik.gov.pl, services.gugik.gov.pl | ortofotomapy (od v134 przy zbliżeniu ≥ 15: WMS ORTO/HighResolution), mapy topograficzne, NMT, działki (Geoportal) | prostokąt oglądanej mapy |
 | server.arcgisonline.com | Esri – satelita | numery kafli |

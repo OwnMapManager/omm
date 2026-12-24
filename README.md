@@ -20,7 +20,7 @@ OMM jest i zawsze będzie wolny od reklam i śledzenia. Wszystkie funkcje są do
 
 ## Instalacja na telefonie z Androidem
 
-1. Na telefonie otwórz **[Releases → najnowsze wydanie](https://github.com/OwnMapManager/omm/releases/latest)** i pobierz plik `omm-vXX.apk` – albo od razu najnowszy plik ze stałego linku: **https://github.com/OwnMapManager/omm/releases/latest/download/omm.apk**.
+1. Na telefonie otwórz **[Releases → najnowsze wydanie](https://github.com/OwnMapManager/omm/releases/latest)** i pobierz plik `omm-v1.XX.apk` – albo od razu najnowszy plik ze stałego linku: **https://github.com/OwnMapManager/omm/releases/latest/download/omm.apk**.
 2. Otwórz pobrany plik. Android zapyta o zgodę na instalację z tego źródła (np. z Chrome) – zezwól.
 3. **Aktualizacja**: pobierz nowszy plik i zainstaluj go na starą wersję. Dane zostają (nie odinstalowuj wcześniej – odinstalowanie kasuje dane z telefonu).
 4. Pliki zapisywane przez aplikację (kopie, eksporty, wydruki) trafiają do folderu **Dokumenty/OMM** albo **Pobrane/OMM** (wybór w ⚙️ Ustawieniach; wydruki mogą iść do **Obrazy/OMM**, widocznych w galerii). Z okna po zapisie można je też „Udostępnić…” (np. na Dysk Google).
@@ -94,7 +94,7 @@ art/logo.svg, art/render.py logo i skrypt generujący z niego ikony aplikacji i 
 .github/workflows/android.yml  budowanie APK w chmurze i publikacja w Releases
 ```
 
-- Każda zmiana w gałęzi `main` uruchamia akcję **Zbuduj APK**; po kilku minutach plik `omm-vXX.apk` pojawia się w Releases. Numer wersji APK = liczba z `APP_VER` w `app/omm.html`, więc **przy każdej nowej wersji podnieś `APP_VER`** (inaczej telefon nie potraktuje jej jako aktualizacji).
+- Każda zmiana w gałęzi `main` uruchamia akcję **Zbuduj APK**; po kilku minutach plik `omm-v1.XX.apk` pojawia się w Releases. Numer wersji APK = `APP_VER` w `app/omm.html`, więc **przy każdej nowej wersji podnieś `APP_VER`** (inaczej telefon nie potraktuje jej jako aktualizacji).
 - Podpis: od v47 klucza podpisu nie ma w bieżącym kodzie – budowanie bierze go z sekretów GitHuba (`OMM_KEYSTORE_B64` + `OMM_KEYSTORE_PASSWORD`, zaszyfrowany PKCS#12 w base64), tylko z gałęzi `main`. Uwaga: zaszyfrowany plik dawnego klucza pozostaje w **historii** repozytorium (do v46), dlatego od v49 klucz jest **rotowany** (APK Signature Scheme v3 z poświadczeniem „lineage”): Android 9+ weryfikuje nowy klucz, Android 7–8 – dotychczasowy (podpis v2). Aktualizacja na starą wersję działa na wszystkich telefonach.
   Odciski certyfikatów (SHA-256) do sprawdzenia pobranego APK (`apksigner verify --print-certs omm-vNN.apk`):
   - dotychczasowy (v2, Android 7–8): `0329e7be9bc9226f7033f2fc9939e784ac540ce425d10cfe0ec9e05ddedb17ac`
@@ -113,6 +113,10 @@ Zmiany sprawdzane są automatycznie w przeglądarce Chromium (Playwright) i w js
 
 Dziękuję za zainteresowanie OMM! Uwagi, pomysły i zgłoszenia błędów: **[onemanmanufacture@gmail.com](mailto:onemanmanufacture@gmail.com?subject=OMM%20–%20uwagi)**.
 W tej samej sprawie pisz, jeśli chcesz uzyskać zgodę opisaną w pliku LICENSE (np. wydanie w sklepie z aplikacjami).
+
+## Wsparcie
+
+OMM jest i zostanie darmowy. Jeśli Ci się przydaje i chcesz wesprzeć jego rozwój: **[buycoffee.to/omm](https://buycoffee.to/omm)** albo wpłata na konto (Paweł Jewuła, 88 2910 0006 0000 0000 0274 6999, tytuł: Darowizna na rozwój OMM).
 
 ## Plany
 

@@ -3,7 +3,7 @@
 //  • Leaflet z CDN (internet) zamieniony na kopię wbudowaną w aplikację (działa bez zasięgu)
 //  • leaflet-rotate (obrót mapy w nawigacji, v64) – też kopia wbudowana
 //  • dołączony rdzeń Capacitora (lib/capacitor.js) – dostęp do wtyczek: zapis plików, GPS w tle…
-//  • numer wersji (np. APP_VER = 'v34') zapisany w www/version.txt – Gradle nadaje go plikowi APK
+//  • numer wersji (np. APP_VER = 'v1.67') zapisany w www/version.txt (167) i www/version-name.txt (1.67) – dla Gradle
 //  • skrypt aplikacji przeniesiony do osobnego pliku app.js i ścisła polityka CSP: przeglądarka
 //    wykonuje tylko pliki z aplikacji (bez skryptów wpisanych w HTML), więc nawet gdyby jakiś
 //    tekst z importowanego pliku trafił do strony jako HTML, nie uruchomi kodu (audyt v45, R01)
@@ -11,10 +11,6 @@ import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync} from 'node:fs';
 
 const src = 'app/omm.html';
 let html = readFileSync(src, 'utf8');
-// 616: wersja do Google Play – OMM_SKLEP=1 (workflow sklep.yml); co się wtedy zmienia: patrz SKLEP w app/omm.html
-const sklep = process.env.OMM_SKLEP === '1';
-if (html.split('const SKLEP = false;').length !== 2) throw new Error('W ' + src + ' nie ma dokładnie jednego „const SKLEP = false;”');
-if (sklep) html = html.replace('const SKLEP = false;', 'const SKLEP = true;');
 
 const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
 for (const f of ['leaflet.css', 'leaflet.js']) {
@@ -54,7 +50,6 @@ const TILES = [
   'https://mapserver.bdl.lasy.gov.pl',
   'https://tile.openstreetmap.org',
   'https://tile.waymarkedtrails.org',
-  ...(sklep ? [] : ['https://*.google.com']),
   'https://server.arcgisonline.com',
   // mapy „światowe” (v54)
   'https://tile.openmaps.fr',
@@ -82,16 +77,21 @@ const cspRx = /<meta http-equiv="Content-Security-Policy" content="[^"]*">/;
 if (!cspRx.test(html)) throw new Error('Brak znacznika CSP w ' + src);
 html = html.replace(cspRx, '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">');
 
-const ver = appJs.match(/const APP_VER = 'v(\d+)'/);
-if (!ver) throw new Error(`W ${src} nie ma stałej APP_VER = 'vNN'`);
+// v1.67 (pkt 618): numer widoczny „1.67” → wewnętrzny (versionCode) 167; 1.99 → 199, potem 2.00 → 200
+const ver = appJs.match(/const APP_VER = 'v(\d+)\.(\d\d)'/);
+if (!ver) throw new Error(`W ${src} nie ma stałej APP_VER = 'vN.NN'`);
+const code = +ver[1] * 100 + +ver[2],
+  name = ver[1] + '.' + ver[2];
+if (code < 167) throw new Error('Numer wersji mniejszy niż już wydane: ' + code);
 
 rmSync('www', {recursive: true, force: true});
 mkdirSync('www/lib', {recursive: true});
 writeFileSync('www/index.html', html);
 writeFileSync('www/boot.js', bootM[1]);
 writeFileSync('www/app.js', appJs);
-writeFileSync('www/version.txt', ver[1] + '\n');
+writeFileSync('www/version.txt', code + '\n');
+writeFileSync('www/version-name.txt', name + '\n');
 cpSync('node_modules/leaflet/dist', 'www/lib/leaflet', {recursive: true});
 cpSync('node_modules/@capacitor/core/dist/capacitor.js', 'www/lib/capacitor.js');
 cpSync('node_modules/leaflet-rotate/dist/leaflet-rotate.js', 'www/lib/leaflet-rotate.js');
-console.log(`www/ gotowe – OMM v${ver[1]}${sklep ? ' (Google Play)' : ''}`);
+console.log(`www/ gotowe – OMM v${name} (${code})`);

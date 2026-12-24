@@ -1,10 +1,14 @@
 apply plugin: 'com.android.application'
 
-// Numer wersji bierzemy z pliku aplikacji (APP_VER = 'v33' → wersja 33).
+// Numer wersji bierzemy z pliku aplikacji (APP_VER = 'v1.67' → versionCode 167, versionName v1.67).
 // Robi to skrypt scripts/prepare-www.mjs i zapisuje w www/version.txt.
 def ommVersion = {
     def f = rootProject.file('../www/version.txt')
     return f.exists() ? f.text.trim().toInteger() : 1
+}()
+def ommName = {
+    def f = rootProject.file('../www/version-name.txt')
+    return f.exists() ? f.text.trim() : ommVersion.toString()
 }()
 
 // Klucz podpisu wydania. Na GitHubie podaje go akcja (sekrety repozytorium),
@@ -22,7 +26,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode ommVersion
-        versionName "v" + ommVersion
+        versionName "v" + ommName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

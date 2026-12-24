@@ -457,7 +457,8 @@ export const testy = {
     sprawdz(/śr\. 99 koniec za \d+ m$/i.test(r.pl), `do końca odcinkowego (pkt 613): ${r.pl}`);
   },
   // v166 (pkt 612, wybór A2): tablica z numerem drogi, kierunkiem i pasami; miasto to, które powtarza się dalej na trasie
-  async 'tablica przed zjazdem: droga, kierunek, pasy, znika po minięciu'({page, url}) {
+  // v1.67 (pkt 615, wybór A1): cel pod kartą przez całą jazdę, znika tylko pod tablicą
+  async 'tablica przed zjazdem: droga, kierunek, pasy, znika po minięciu; cel obok strzałki'({page, url}) {
     sprawdz(await start(page, url), 'nawigacja się nie włączyła');
     const r = await page.evaluate(async () => {
       const P = [];
@@ -472,7 +473,8 @@ export const testy = {
           {typ: 24, i: 160, nm: [], tw: [], br: []}
         ].map(m => ({txt: '', pre: '', ...m}));
       navSigns(M);
-      navStart(P[200], 'Cel', P, {prof: 'auto', man: M.map(m => ({...m, q: P[m.i]}))});
+      const cel = () => { const e = document.querySelector('.navcard .ncel'); return !!e && !e.hidden && e.textContent; };
+      navStart(P[200], 'Jaworzno, Paderewskiego', P, {prof: 'auto', man: M.map(m => ({...m, q: P[m.i]}))});
       await new Promise(r => setTimeout(r, 800));
       const el = () => document.querySelector('.navcard .nzn'),
         on = () => !!el() && el().classList.contains('on'),
@@ -481,10 +483,17 @@ export const testy = {
       const at = async k => { await window.__step(50.06, 19.93 + k * 0.0007, 90, 12); await window.__step(50.06, 19.93 + (k + 0.3) * 0.0007, 90, 12); };
       for (let k = 0; k <= 10; k++) await at(k);
       o.daleko = on();
+      o.cel1 = cel();
+      const c1 = document.querySelector('.navcard .ncel').getBoundingClientRect(),
+        k1 = document.querySelector('.navcard').getBoundingClientRect(),
+        t1 = document.querySelector('.navcard .navtop').getBoundingClientRect();
+      o.celOk = c1.left >= t1.right && c1.top >= k1.bottom && c1.height < 28 && c1.right <= k1.right;
       for (let k = 11; k <= 30; k++) await at(k);
       o.blisko = on() && el().innerText.replace(/\s+/g, ' ');
+      o.cel2 = cel();
       for (let k = 31; k <= 46; k++) await at(k);
       o.po = on();
+      o.cel3 = cel();
       for (let k = 47; k <= 92; k++) await at(k);
       o.zjazd = el().innerText.replace(/\s+/g, ' ');
       o.pasy = [...el().querySelectorAll('svg')].map(x => (x.classList.contains('on') ? 1 : 0)).join('');
@@ -497,6 +506,7 @@ export const testy = {
       return o;
     });
     sprawdz(r.zn.join(';') === 'A1|Katowice||;;S1|Katowice|36|3;||' + '|2;|Katowice||;', `tablice: ${JSON.stringify(r)}`);
+    sprawdz(r.cel1 === 'Jaworzno, Paderewskiego' && r.celOk && r.cel2 === false && r.cel3 === r.cel1, `cel pod kartą: ${JSON.stringify(r)}`);
     sprawdz(r.tw === 'Katowice', 'głos i tablica – ten sam kierunek');
     sprawdz(!r.daleko && /A1.*Katowice.*zjazd 3 z ronda/.test(r.blisko) && !r.po, `pokazuje się blisko, znika po rondzie: ${JSON.stringify(r)}`);
     sprawdz(/S1.*Katowice.*zjazd 36/.test(r.zjazd) && r.pasy === '001' && r.obok && !r.nachodzi, `zjazd z pasami: ${JSON.stringify(r)}`);

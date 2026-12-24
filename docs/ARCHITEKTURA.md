@@ -90,8 +90,29 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - Odczyt: `omOpen` (nagłówek), `pmDir`, `pmId` (krzywa Hilberta), `omLocal`; poza plikiem `omNet` (OpenFreeMap). Zoom < 9 – najpierw
   sieć (plik zna tylko swoje województwo). `omData` trzyma 40 kafli danych.
 - Rysowanie: `OmLayer` (podkład `Mapa offline`, `_om`), `omTile` → `omPaint` + `omLabels` (napisy liczone raz na kafel danych i mieszczące
-  się w nim, więc nie są ucinane). Wydruk i filmy: `drawTiles` woła `omTile` zamiast obrazka. Nocą własne kolory (bez filtra CSS).
+  się w nim, więc nie są ucinane). Trzy wyglądy (v1.67): `turyst`, `topo`, `zwykla` (`OM_K`, dzień / noc). Wydruk i filmy: `drawTiles` woła `omTile` zamiast obrazka. Nocą własne kolory (bez filtra CSS).
 - Test: `tests/omm/testy/14-mapa-offline.test.mjs` na wycinku `tests/omm/dane/mapa-probka.pmtiles` (Łagiewniki).
 - v165: skraj województwa – `omFull` (granica ze spisu) → cały kafel z sieci, bez niej `omJoin` kawałków. WebView nie zgłasza braku
   sieci (`navigator.onLine` zostaje `true`), podpowiedź „Włącz mapę offline” patrzy na błędy kafli (`omHint`). Próba na prawdziwym
   Androidzie: workflow „Próba na emulatorze” (`tests/emulator/mapa.mjs`, zrzuty w dzienniku jako base64, linie `ZRZUT`).
+
+### Szlaki i teren (v1.67, pkt 617)
+- Druga część mapy: `<id>-tur.pmtiles` (w `spis.json` pole `tur: {bajty, sha256}`; starsze wersje je pomijają). Robi ją
+  `scripts/tur.py` w `mapa-offline.yml`: zadanie `obiekty` (cała Polska: szlaki i rzeki z OSM, długości, profile),
+  potem `tur` (wycinek województwa + wysokości GEDTM30, CC BY 4.0). Układ PMTiles, treść własna:
+  numer kafla z9 / z12 = szlaki i nazwy rzek w kaflu (JSON), `1e13 + numer` kafla z8 / z10 / z12 = wysokości 264×264
+  co 0,5 m, `2e13 + id` = cały szlak (id relacji OSM) albo rzeka (`1e12 + …`) z profilem.
+- W aplikacji: `tuRaw` → `tuKaf` / `tuWys` / `tuObj`, `tuDane` (wszystko dla kafla danych), `tuCien` (cieniowanie), `tuPoz`
+  (poziomice metodą „marching squares”; z14 co 20 m, na łagodnych stokach 10 m, z15+ co 10 m, opisy co 100 / 50 m).
+- Dotknięcie: `obTap` → `obSzukaj` (szczyt, szlaki, rzeka pod palcem) → karty `obSzlak`, `obSzczyt`, `obRzeka` (`.obk`).
+  Czas pieszo: 4 km/h oraz 300 m w górę / 500 m w dół na godzinę (większy + połowa mniejszego).
+- Pobieranie: `omBrak` mówi, której części brakuje; `omGet` pobiera je po kolei; usuwanie kasuje obie.
+
+## Kafle bez odpowiedzi (v1.67, pkt 614)
+- `kafPilnuj` co 4 s: kafel podkładu lub nakładki bez odpowiedzi od 8 s albo z błędem jest pobierany ponownie, a warstwa,
+  która została na innym zbliżeniu niż mapa – ustawiana od nowa (`_resetView`). Wpisy w Diagnostyce. Test: 15-kafle.
+
+## Numer wersji i sklep (v1.67, pkt 616 i 618)
+- `APP_VER = 'v1.67'` → `www/version.txt` 167 (versionCode) i `www/version-name.txt` 1.67 (versionName, tag, nazwa pliku).
+  Po 1.99 jest 2.00. Numer wewnętrzny zawsze rośnie, więc aktualizacja z v166 działa.
+- `android.yml` buduje z jednego przygotowania APK (wydanie `v1.67`) i AAB (wydanie `sklep`), sprawdza, że mają tę samą treść.

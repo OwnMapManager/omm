@@ -1,4 +1,4 @@
-// v164 (pkt 595): mapa offline – odczyt PMTiles, rysowanie czterech wyglądów, brak danych, okno pobierania, wydruk.
+// v164 (pkt 595): mapa offline – odczyt PMTiles, rysowanie trzech wyglądów (v1.67), brak danych, okno pobierania, wydruk.
 // Dane: wycinek prawdziwego pliku łódzkiego (Łagiewniki, zoom 6–14), © OpenStreetMap contributors (ODbL), © OpenMapTiles.
 import fs from 'fs';
 import path from 'path';
@@ -6,6 +6,8 @@ import {fileURLToPath} from 'url';
 import {sprawdz} from '../srodowisko.mjs';
 
 const PLIK = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../dane/mapa-probka.pmtiles'));
+// druga część mapy (v1.67): szlaki, rzeki i wysokości tego samego miejsca (scripts/tur.py; teren GEDTM30, CC BY 4.0)
+const TUR = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../dane/tur-probka.pmtiles'));
 const czekaj = ms => new Promise(r => setTimeout(r, ms));
 async function otworz(page, url, init) {
   await page.addInitScript(() => localStorage.setItem('omm-tut', 'karty'));
@@ -24,6 +26,18 @@ const wgraj = page =>
     };
     OM_R = null;
   }, PLIK.toString('base64'));
+const wgrajTur = page =>
+  page.evaluate(
+    ([a, b]) => {
+      const D = {lodzkie: atob(a), 'lodzkie-tur': atob(b)};
+      OM_P = {list: async () => ({maps: Object.keys(D).map(id => ({id, bytes: D[id].length}))}), read: async o => ({data: btoa(D[o.id].slice(o.offset, o.offset + o.length))}), remove: async () => {}, cancel: async () => {}};
+      omReset();
+      localStorage.setItem('omm-off-styl', 'turyst');
+      map.setView([51.842, 19.472], 15, {animate: false});
+      setBase('Mapa offline');
+    },
+    [PLIK.toString('base64'), TUR.toString('base64')]
+  );
 const kafle = page =>
   page.evaluate(async () => {
     const w = ms => new Promise(r => setTimeout(r, ms));
@@ -83,11 +97,11 @@ export const testy = {
     });
     sprawdz(r.srodek === 1 && r.n1 === 0 && r.skraj === 2 && r.n2 === 1 && r.zsieci === 1, JSON.stringify(r));
   },
-  async 'cztery wyglądy, dzień i noc: las i droga w swoich kolorach, bez filtra nocnego'({page, url}) {
+  async 'trzy wyglądy, dzień i noc: las i droga w swoich kolorach, bez filtra nocnego'({page, url}) {
     await otworz(page, url);
     await wgraj(page);
     for (const noc of [0, 1])
-      for (const s of ['zwykla', 'turyst', 'spokoj', 'slonce']) {
+      for (const s of ['zwykla', 'turyst', 'topo']) {
         await page.evaluate(
           ([s, noc]) => {
             localStorage.setItem('omm-off-styl', s);
@@ -146,8 +160,9 @@ export const testy = {
       buildBMenu();
       const b = [...document.querySelectorAll('.omst button')];
       o.styl = b.map(x => x.textContent.trim()).join();
-      b[2].click();
+      b[1].click();
       o.zap = localStorage.getItem('omm-off-styl');
+      o.dawne = ['spokoj', 'slonce', 'x'].map(v => (localStorage.setItem('omm-off-styl', v), omSty())).join();
       omSpis = async () => [S];
       let em = null,
         koniec = null,
@@ -178,12 +193,42 @@ export const testy = {
       OM_DRAW();
       await w(50);
       o.now = tx();
+      // v1.67: druga część mapy (szlaki i teren) – sama, gdy podkład jest aktualny; razem, gdy nie ma niczego
+      S.sha256 = 'b'.repeat(64);
+      S.tur = {bajty: 6e6, sha256: 'd'.repeat(64)};
+      OM_DRAW();
+      await w(50);
+      o.tur = tx();
+      const qs = [];
+      let dwa = false;
+      OM_P.list = async () => ({maps: jest ? [{id: 'lodzkie', bytes: 113e6}, ...(dwa ? [{id: 'lodzkie-tur', bytes: 6e6}] : [])] : []});
+      OM_P.download = async q => (qs.push(q.id), q.id === 'lodzkie' ? (jest = true) : (dwa = true), {});
+      const us = [];
+      OM_P.remove = async q => void us.push(q.id);
+      await omGet(S);
+      await w(50);
+      o.q1 = qs.splice(0).join();
+      o.poTur = tx();
+      o.ile = document.querySelector('.omreg small').textContent;
+      jest = dwa = false;
+      omMetaSet({});
+      await omGet(S);
+      await w(50);
+      o.q2 = qs.join();
+      o.meta2 = omMeta().lodzkie.tur[0];
+      [...document.querySelectorAll('.omreg button')].find(b => b.textContent.trim() === 'Usuń').click();
+      await w(80);
+      [...document.querySelectorAll('.dback:last-of-type .db button, .dback .db button')].filter(b => b.textContent.trim() === 'Usuń').pop().click();
+      await w(150);
+      o.us = us.join();
       o.kopia = JSON.stringify(settingsObj()).includes('omm-mapy-off');
       return o;
     });
-    sprawdz(r.styl === 'Zwykła,Turystyczna,Spokojna,W słońcu' && r.zap === 'spokoj', JSON.stringify(r));
+    sprawdz(r.styl === 'Turystyczna,Topograficzna,Zwykła' && r.zap === 'topo' && r.dawne === 'zwykla,topo,turyst', JSON.stringify(r));
     sprawdz(r.przed === 'Pobierz' && r.trwa === 'Przerwij' && r.w === '50%' && r.q.sha256[0] === 'b' && r.q.bytes === 113e6, JSON.stringify(r));
     sprawdz(r.po === 'Usuń' && r.meta === '2026-12-22' && /^Pobierz nowszą \(108 MB\)\|Usuń$/.test(r.now) && !r.kopia, JSON.stringify(r));
+    sprawdz(/^Dociągnij szlaki i poziomice \(6 MB\)\|Usuń$/.test(r.tur) && r.q1 === 'lodzkie-tur' && r.poTur === 'Usuń' && /113 MB/.test(r.ile), JSON.stringify(r));
+    sprawdz(r.q2 === 'lodzkie,lodzkie-tur' && r.meta2 === 'd' && r.us === 'lodzkie,lodzkie-tur', JSON.stringify(r));
   },
   async 'podkład się nie wczytuje, a mapa jest w telefonie – podpowiedź raz, nie w nawigacji'({page, url}) {
     await otworz(page, url);
@@ -223,5 +268,101 @@ export const testy = {
       return {bad: q.bad, n: q.n, kol: s.size};
     });
     sprawdz(r.n >= 4 && r.bad === 0 && r.kol > 30, JSON.stringify(r));
+  },
+  // v1.67 (pkt 617): szlaki, poziomice i rzeźba terenu liczone w telefonie; wygląd Zwykła bez szlaków
+  async 'szlaki, wysokości, poziomice i cieniowanie z pliku „tur”'({page, url}) {
+    const bledy = [];
+    page.on('pageerror', e => bledy.push(e.message));
+    await otworz(page, url);
+    await wgrajTur(page);
+    await kafle(page);
+    const r = await page.evaluate(async () => {
+      const n = 2 ** 14,
+        x = Math.floor(((19.472 + 180) / 360) * n),
+        y = Math.floor(((1 - Math.asinh(Math.tan((51.842 * Math.PI) / 180)) / Math.PI) / 2) * n),
+        X = await tuDane(14, x, y),
+        P = tuPoz(X, 14, y, 15),
+        P14 = tuPoz(X, 14, y, 14),
+        g = X.G,
+        blad = P.flatMap(([l, L]) => L.map(q => {
+          // punkt poziomicy leży na swojej wysokości (między węzłami siatki)
+          const i = Math.min(X.N - 1, Math.floor((q[0] / 4096) * X.N)),
+            j = Math.min(X.N - 1, Math.floor((q[1] / 4096) * X.N)),
+            k = (j + 1) * (X.N + 3) + i + 1,
+            v = [g[k], g[k + 1], g[k + X.N + 3], g[k + X.N + 4]];
+          return l < Math.min(...v) - 0.01 || l > Math.max(...v) + 0.01 ? 1 : 0;
+        })).reduce((a, b) => a + b, 0),
+        kol = () => {
+          const s = new Set();
+          document.querySelectorAll('canvas.omt').forEach(c => {
+            const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            for (let i = 0; i < d.length; i += 4) if (d[i] < 60 && d[i + 1] > 85 && d[i + 1] < 115 && d[i + 2] > 180) s.add(i); // niebieski szlak
+          });
+          return s.size;
+        },
+        o = {tur: OM_RT.length, baza: (await omFiles()).length, t: X.t.length, kolory: [...new Set(X.t.flatMap(t => t.k))].sort().join(), h: [Math.min(...g), Math.max(...g)].map(Math.round), n: P.length, n14: P14.length, poziomy: [...new Set(P.map(p => p[0]))].every(l => l % 10 === 0), blad, cien: !!tuCien(X, 14, y)};
+      o.szlak = kol();
+      localStorage.setItem('omm-off-styl', 'zwykla');
+      omRedraw();
+      return o;
+    });
+    await kafle(page);
+    sprawdz(r.tur === 1 && r.baza === 1 && r.t > 3 && /blue/.test(r.kolory) && r.h[0] > 150 && r.h[1] < 290 && r.h[1] - r.h[0] > 10, JSON.stringify(r));
+    sprawdz(r.n > 0 && r.n14 > 0 && r.poziomy && r.blad === 0 && r.cien && r.szlak > 200 && !bledy.length, JSON.stringify([r, bledy]));
+  },
+  async 'dotknięcie szlaku i rzeki: karta, podświetlenie, odwrócenie, zapis w Śladach i na mapie'({page, url}) {
+    await otworz(page, url);
+    await wgrajTur(page);
+    await kafle(page);
+    const r = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)),
+        o = {},
+        tx = () => (document.querySelector('.obk') || {textContent: ''}).textContent,
+        kl = t => [...document.querySelectorAll('.obk button, .dback button')].filter(b => b.textContent.trim().startsWith(t)).pop().click(),
+        d = await tuObj(165257),
+        P = obLinie(d)[0],
+        blisko = P.map(q => ({q, d: hav(q, [51.842, 19.472])})).sort((a, b) => a.d - b.d)[0].q;
+      // żółty szlak – karta
+      map.setView(blisko, 16, {animate: false});
+      await obSzlak(165257);
+      o.karta = tx();
+      o.linie = OBK.g.getLayers().length;
+      o.prof = !!document.querySelector('.obp svg path');
+      const h1 = document.querySelector('.obt b').textContent;
+      kl('Odwróć');
+      await w(100);
+      o.odwr = [h1, document.querySelector('.obt b').textContent];
+      o.kier = OBK.g.getLayers()[0].getLatLngs()[0].slice(-1)[0];
+      o.pocz = P[0];
+      kl('Zapisz');
+      await w(100);
+      const n0 = TRK.items.length;
+      [...document.querySelectorAll('.dback button')].find(b => /›/.test(b.textContent)).click();
+      await w(200);
+      const t = TRK.items[TRK.items.length - 1];
+      o.zap = [TRK.items.length - n0, t.noTime, t.pts.length > 50, t.pts[5][2] > 100, !!OBK];
+      // dotknięcie mapy: kilka szlaków w jednym miejscu albo jeden – zawsze karta; pusto – nic
+      const R = await obSzukaj(L.latLng(blisko));
+      o.pod = R.szlaki.includes(165257);
+      o.tap = await obTap({latlng: L.latLng(blisko)});
+      o.tapKarta = tx().length > 10;
+      o.zamk = obClose() && !document.querySelector('.obk');
+      // rzeka
+      await obRzeka(1000006080097);
+      o.rzeka = tx();
+      const m0 = P0().length;
+      function P0() {
+        return window.eval('P').items;
+      }
+      kl('Zapisz na mapie');
+      await w(50);
+      o.naMapie = [P0().length - m0 > 0, P0()[P0().length - 1].t, P0()[P0().length - 1].nm];
+      o.czas = [obCzas(3450, 611, 0, 'p') / 3600, obCzas(10000, 0, 0, 'p') / 3600].map(v => +v.toFixed(2));
+      return o;
+    });
+    sprawdz(/Szlak pieszy żółty/.test(r.karta) && /km/.test(r.karta) && /ok\. .*pieszo/.test(r.karta) && r.linie >= 4 && r.prof, JSON.stringify(r));
+    sprawdz(Math.abs(r.kier.lat - r.pocz[0]) < 1e-5 && r.zap.join() === '1,true,true,true,false', JSON.stringify(r));
+    sprawdz(r.pod && r.tap && r.tapKarta && r.zamk && /Bzura-Łagiewniczanka.*ok\. [\d,]+ km/.test(r.rzeka) && r.naMapie.join() === 'true,line,Bzura-Łagiewniczanka', JSON.stringify(r));
+    sprawdz(r.czas.join() === '2.47,2.5', 'czas przejścia: ' + r.czas);
   }
 };

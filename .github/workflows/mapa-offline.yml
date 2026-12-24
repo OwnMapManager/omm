@@ -1,6 +1,7 @@
 # v164 (pkt 595): mapa offline – kafle wektorowe z danych OpenStreetMap (schemat OpenMapTiles, plik PMTiles) dla
 # województw z listy → wydanie „mapy-offline” (oznaczone jako wstępne, żeby „najnowsze wydanie” zostało APK-iem).
-# Dane: wycinki Geofabrik; program: Planetiler (przypięta wersja i suma kontrolna). Nie buduje APK.
+# v1.67 (pkt 617): druga część mapy, <województwo>-tur.pmtiles – szlaki, rzeki i wysokości terenu (scripts/tur.py).
+# Dane: wycinki Geofabrik, teren GEDTM30 (OpenLandMap, CC BY 4.0); program: Planetiler (przypięta wersja i suma kontrolna). Nie buduje APK.
 name: Mapa offline (OSM)
 on:
   schedule:
@@ -11,6 +12,10 @@ on:
         description: 'Opublikować plik w wydaniu „mapy-offline”?'
         type: boolean
         default: true
+      tylko_tur:
+        description: 'Tylko szlaki i teren (podkład z wydania zostaje bez zmian)?'
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: mapa-offline
@@ -18,8 +23,16 @@ concurrency:
 env:
   PLANETILER: v0.9.0
   PLANETILER_SHA: b75619e4960459db056971b5d20d9414c8940e5c0e1521b01d43b9d6af3a8795
+  PAKIETY: osmium==4.3.1 rasterio==1.5.0 shapely==2.1.2 scipy==1.17.1 numpy==2.4.4
+  TEREN: https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+  GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+  GDAL_HTTP_TIMEOUT: 120
+  GDAL_HTTP_CONNECTTIMEOUT: 20
+  GDAL_HTTP_MAX_RETRY: 5
+  GDAL_HTTP_RETRY_DELAY: 5
 jobs:
   zrob:
+    if: ${{ !inputs.tylko_tur }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -44,9 +57,9 @@ jobs:
           WOJ: ${{ matrix.woj }}
         run: |
           mkdir -p data/sources
-          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o "data/sources/$WOJ.osm.pbf" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf"
-          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf.md5" | awk -v f="data/sources/$WOJ.osm.pbf" '{print $1"  "f}' | md5sum -c -
-          curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o g.poly "https://download.geofabrik.de/europe/poland/$WOJ.poly"
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" -o "data/sources/$WOJ.osm.pbf" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf"
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" "https://download.geofabrik.de/europe/poland/$WOJ-latest.osm.pbf.md5" | awk -v f="data/sources/$WOJ.osm.pbf" '{print $1"  "f}' | md5sum -c -
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" -o g.poly "https://download.geofabrik.de/europe/poland/$WOJ.poly"
           python3 scripts/granica.py g.poly > "$WOJ.granica.json"
           ls -la data/sources *.granica.json
       - name: Kafle
@@ -61,16 +74,87 @@ jobs:
       - name: Przekaż plik
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: mapa-${{ matrix.woj }}
+          name: mapa-${{ matrix.woj }}-baza
           path: |
             ${{ matrix.woj }}.pmtiles
             ${{ matrix.woj }}.granica.json
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
+  obiekty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin osmium-tool >/dev/null
+          python3 -m venv ~/v && ~/v/bin/pip install -q $PAKIETY
+      - name: Szlaki i rzeki całej Polski
+        run: |
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" -o p.osm.pbf https://download.geofabrik.de/europe/poland-latest.osm.pbf
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" https://download.geofabrik.de/europe/poland-latest.osm.pbf.md5 | awk '{print $1"  p.osm.pbf"}' | md5sum -c -
+          osmium tags-filter -o t.osm.pbf p.osm.pbf r/route=hiking,foot,walking,bicycle,mtb r/type=waterway w/waterway=river,stream,canal n/place n/natural=peak,saddle n/railway=station,halt n/tourism=alpine_hut
+          rm p.osm.pbf; ls -la t.osm.pbf
+      - name: Wysokości (Polska, 60 m)
+        run: timeout 1500 gdal_translate -q -ot Float32 -projwin 14.0 54.95 24.3 48.9 -tr 0.0007 0.0007 -r average -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w60.tif && ls -la w60.tif
+      - name: Obiekty
+        run: ~/v/bin/python scripts/tur.py obiekty t.osm.pbf w60.tif obiekty.pkl && ls -la obiekty.pkl
+      - name: Przekaż
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: obiekty
+          path: obiekty.pkl
+          retention-days: 3
+          if-no-files-found: error
+  tur:
+    needs: obiekty
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        woj: [lodzkie, slaskie]
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Odbierz obiekty
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: obiekty
+      - name: Narzędzia
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin >/dev/null
+          python3 -m venv ~/v && ~/v/bin/pip install -q $PAKIETY
+      - name: Teren i wycinek województwa
+        env:
+          WOJ: ${{ matrix.woj }}
+        run: |
+          curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -A "OMM (github.com/OwnMapManager/omm)" -o g.poly "https://download.geofabrik.de/europe/poland/$WOJ.poly"
+          python3 scripts/granica.py g.poly > g.json
+          OKNO=$(python3 -c "import json; g=json.load(open('g.json')); x=[p[0] for p in g]; y=[p[1] for p in g]; print(min(x)-.15, max(y)+.1, max(x)+.15, min(y)-.1)")
+          timeout 1800 gdal_translate -q -ot Float32 -projwin $OKNO -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w30.tif && ls -la w30.tif
+          ~/v/bin/python scripts/tur.py wojew obiekty.pkl w30.tif g.json "$WOJ-tur.pmtiles"
+          ls -la "$WOJ-tur.pmtiles"
+      - name: Przekaż plik
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mapa-${{ matrix.woj }}-tur
+          path: ${{ matrix.woj }}-tur.pmtiles
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
   opublikuj:
-    needs: zrob
-    if: ${{ github.event_name == 'schedule' || inputs.publikuj }}
+    needs: [zrob, tur]
+    if: ${{ !cancelled() && needs.tur.result == 'success' && (needs.zrob.result == 'success' || inputs.tylko_tur) && (github.event_name == 'schedule' || inputs.publikuj) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -79,17 +163,38 @@ jobs:
       - name: Odbierz pliki
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
+          pattern: mapa-*
           path: /tmp/mapy
           merge-multiple: true
       - name: Sprawdź pliki i zrób spis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TYLKO_TUR: ${{ inputs.tylko_tur }}
         run: |
           set -o pipefail
           cd /tmp/mapy
+          if [ "$TYLKO_TUR" = true ]; then
+            gh release download mapy-offline -p spis.json -O stary.json
+            for t in *-tur.pmtiles; do
+              [ "$(head -c 7 "$t")" = "PMTiles" ] || { echo "to nie jest PMTiles: $t"; exit 1; }
+              ts=$(stat -c %s "$t"); [ "$ts" -gt 3000000 ] && [ "$ts" -lt 400000000 ] || { echo "podejrzany rozmiar $t: $ts"; exit 1; }
+              jq -n --arg id "${t%-tur.pmtiles}" --argjson ts "$ts" --arg th "$(sha256sum "$t" | cut -d' ' -f1)" '{($id): {bajty: $ts, sha256: $th}}'
+            done | jq -s 'add' > tur.json
+            jq -c --slurpfile t tur.json '.mapy |= map(if $t[0][.id] then .tur = $t[0][.id] else . end)' stary.json > spis.json
+            jq -e '[.mapy[] | select(.tur)] | length > 0' spis.json
+            ls -la; jq -c '.mapy[] | del(.granica)' spis.json
+            exit 0
+          fi
           for f in *.pmtiles; do
+            case "$f" in *-tur.pmtiles) continue;; esac
+            t="${f%.pmtiles}-tur.pmtiles"
+            [ "$(head -c 7 "$t")" = "PMTiles" ] || { echo "brak części szlaki i teren: $t"; exit 1; }
+            ts=$(stat -c %s "$t"); [ "$ts" -gt 3000000 ] && [ "$ts" -lt 400000000 ] || { echo "podejrzany rozmiar $t: $ts"; exit 1; }
             [ "$(head -c 7 "$f")" = "PMTiles" ] || { echo "to nie jest PMTiles: $f"; exit 1; }
             s=$(stat -c %s "$f"); [ "$s" -gt 20000000 ] && [ "$s" -lt 900000000 ] || { echo "podejrzany rozmiar $f: $s"; exit 1; }
-            jq -n --arg id "${f%.pmtiles}" --argjson s "$s" --arg h "$(sha256sum "$f" | cut -d' ' -f1)" --arg d "$(date -u +%F)" --slurpfile g "${f%.pmtiles}.granica.json" \
-              'if ($g[0] | type == "array" and length > 10 and all(.[]; length == 2 and all(.[]; type == "number"))) then {id: $id, bajty: $s, sha256: $h, data: $d, granica: $g[0]} else error("zła granica") end'
+            jq -n --arg id "${f%.pmtiles}" --argjson s "$s" --arg h "$(sha256sum "$f" | cut -d' ' -f1)" --arg d "$(date -u +%F)" --argjson ts "$ts" --arg th "$(sha256sum "$t" | cut -d' ' -f1)" --slurpfile g "${f%.pmtiles}.granica.json" \
+              'if ($g[0] | type == "array" and length > 10 and all(.[]; length == 2 and all(.[]; type == "number"))) then {id: $id, bajty: $s, sha256: $h, data: $d, granica: $g[0], tur: {bajty: $ts, sha256: $th}} else error("zła granica") end'
           done | jq -s -c '{v: 1, mapy: .}' > spis.json
           ls -la; cut -c1-600 spis.json
       - name: Wydanie „mapy-offline”
@@ -97,5 +202,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view mapy-offline >/dev/null 2>&1 || gh release create mapy-offline --prerelease --latest=false --title "Mapy offline" --notes "Pliki map dla aplikacji OMM (pobiera je sama aplikacja). Dane © OpenStreetMap contributors (ODbL), schemat © OpenMapTiles, wycinki Geofabrik."
+          gh release view mapy-offline >/dev/null 2>&1 || gh release create mapy-offline --prerelease --latest=false --title "Mapy offline" --notes "Pliki map dla aplikacji OMM (pobiera je sama aplikacja). Dane © OpenStreetMap contributors (ODbL), schemat © OpenMapTiles, wycinki Geofabrik, teren GEDTM30 © OpenLandMap / OpenGeoHub (CC BY 4.0)."
           gh release upload mapy-offline /tmp/mapy/*.pmtiles /tmp/mapy/spis.json --clobber

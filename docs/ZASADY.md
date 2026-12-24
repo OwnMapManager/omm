@@ -9,7 +9,7 @@ notesem. Zmiana zasady = zmiana tego pliku (z datą w DECYZJE.md).
   oczywistych błędach.
 - Po „działaj”: analiza, pytania **po jednym**, wdrożenie, testy, wydanie.
 - Każde wydanie: podbity `APP_VER`, wypchnięte na `main`, poczekać na CI, sprawdzić APK, podać link
-  `https://github.com/OwnMapManager/omm/releases/download/vNN/omm-vNN.apk`.
+  `https://github.com/OwnMapManager/omm/releases/download/vN.NN/omm-vN.NN.apk` (numery od v1.67: 1.68 … 1.99, 2.00).
 - Przy każdej większej zmianie: pomoc PL/EN, słownik EN, samouczek, „Jak zacząć” i karty startowe.
 - Zmiana wyglądu w jednym miejscu = ta sama zmiana we wszystkich podobnych miejscach. Jedna funkcja = jedna ikona.
   Mapy i Ślady mają ten sam układ funkcji.

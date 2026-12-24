@@ -1,7 +1,7 @@
 # Google Play – materiały do konsoli (pkt 616)
 
-Aplikacja: `io.github.ownmapmanager.omm`. Plik AAB: workflow „Wersja do Google Play” (`sklep.yml`) → wydanie `sklep`.
-Czym różni się od APK: `const SKLEP` w `app/omm.html` (bez nieoficjalnych map Google, bez linków do wpłat, link do sklepu zamiast APK).
+Aplikacja: `io.github.ownmapmanager.omm`. Plik AAB: powstaje przy każdym wydaniu razem z APK (`android.yml`) → wydanie `sklep`, plik `omm-sklep-vN.NN.aab`.
+Treść taka sama jak w APK (od v1.67: bez nieoficjalnych map Google i linków do wpłat w całej aplikacji). Po publikacji wpisać adres sklepu w `APP_SKLEP` w `app/omm.html`.
 
 ## Podpis (WAŻNE)
 Przy pierwszym wgraniu w „Integralność aplikacji / Podpisywanie aplikacji przez Google Play” **nie** przyjmować klucza

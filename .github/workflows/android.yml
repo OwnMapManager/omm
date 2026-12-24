@@ -1,7 +1,8 @@
 # Buduje aplikację OMM na Androida (plik APK) w chmurze GitHuba.
 # Uruchamia się sama po każdej zmianie w repozytorium, a także ręcznie:
 # zakładka Actions → „Zbuduj APK” → Run workflow.
-# Gotowy plik trafia do zakładki Releases (np. „OMM v33” → omm-v33.apk).
+# Gotowy plik trafia do zakładki Releases (np. „OMM v1.67” → omm-v1.67.apk).
+# v1.67 (pkt 616): z tego samego przygotowanego kodu powstaje też plik do Google Play (AAB) – wydanie „sklep”.
 #
 # Bezpieczeństwo procesu (audyt v45, R04/R05):
 #  • klucz podpisu wyłącznie z sekretu (sprawdzany odcisk certyfikatu),
@@ -31,7 +32,7 @@ on:
       - '.github/workflows/mapa-offline.yml' # v164: pliki map offline
       - 'scripts/granica.py'
       - '.github/workflows/emulator.yml' # v165: próba na emulatorze
-      - '.github/workflows/sklep.yml' # 616: AAB do Google Play
+      - 'scripts/tur.py' # v1.67: szlaki i teren do map offline
   workflow_dispatch:
 
 permissions: {}
@@ -114,7 +115,7 @@ jobs:
         run: |
           npm run www
           npx cap sync android
-          echo "ver=$(cat www/version.txt)" >> "$GITHUB_OUTPUT"
+          echo "ver=$(cat www/version-name.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Certyfikaty wystawców Geoportalu (v133, pkt 424)
         run: bash scripts/geoportal-ca.sh
@@ -141,8 +142,13 @@ jobs:
             echo "::warning::Nie udało się pobrać oficjalnej sumy do porównania – używam przypiętej $PIN"
           fi
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
-          ls -l app/build/outputs/apk/release/
+          ./gradlew --no-daemon assembleRelease bundleRelease
+          ls -l app/build/outputs/apk/release/ app/build/outputs/bundle/release/
+          # w sklepie i na GitHubie ma być dokładnie ta sama treść aplikacji
+          A=app/build/outputs/apk/release/app-release-unsigned.apk; [ -f "$A" ] || A=app/build/outputs/apk/release/app-release.apk
+          for f in app.js index.html; do
+            [ "$(unzip -p "$A" "assets/public/$f" | sha256sum)" = "$(unzip -p app/build/outputs/bundle/release/app-release.aab "base/assets/public/$f" | sha256sum)" ] || { echo "::error::APK i AAB mają różny plik $f"; exit 1; }
+          done
 
       - name: Podpisz APK
         working-directory: android
@@ -201,6 +207,25 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           sha256sum "omm-v$VER.apk" | tee "omm-v$VER.apk.sha256"
 
+      - name: Podpisz AAB (Google Play)
+        env:
+          NEW_B64: ${{ secrets.OMM_KEYSTORE_NEW_B64 }}
+          NEW_PASS: ${{ secrets.OMM_KEYSTORE_NEW_PASSWORD }}
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          NEWFP=a5d63e2b35da55cd4c2ec6ce520a1a731227df05ecf8abc43523f3bdb21bc4e5
+          umask 077
+          K="$RUNNER_TEMP/omm2.p12"; trap 'rm -f "$K"' EXIT
+          printf '%s' "$NEW_B64" | tr -d ' \r\n' | base64 -d > "$K"
+          fp() { grep -m1 'SHA256:' | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f'; }
+          [ "$(keytool -list -v -storetype PKCS12 -keystore "$K" -storepass:env NEW_PASS | fp)" = "$NEWFP" ] || { echo "::error::Inny klucz niż oczekiwany"; exit 1; }
+          O="omm-sklep-v$VER.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O"
+          jarsigner -storetype PKCS12 -keystore "$K" -storepass:env NEW_PASS -sigalg SHA256withRSA -digestalg SHA-256 "$O" omm2 >/dev/null
+          jarsigner -verify "$O" | grep -q "jar verified"
+          [ "$(keytool -printcert -jarfile "$O" | fp)" = "$NEWFP" ] || { echo "::error::Zły podpis AAB"; exit 1; }
+          chmod 644 "$O"; ls -l "$O"; sha256sum "$O"
+
       - name: Zachowaj plik (Actions → ten przebieg → Artifacts)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -209,6 +234,7 @@ jobs:
             omm-v${{ steps.ver.outputs.ver }}.apk
             omm-v${{ steps.ver.outputs.ver }}.apk.sha256
             omm.apk
+            omm-sklep-v${{ steps.ver.outputs.ver }}.aab
 
   wydanie:
     needs: apk
@@ -238,3 +264,11 @@ jobs:
             Aktualizacja: zainstaluj nowszy plik na starą wersję – dane zostają.
             Suma SHA-256 pliku: omm-v${{ needs.apk.outputs.ver }}.apk.sha256
             Plik omm.apk to ten sam APK pod stałą nazwą – zawsze najnowszy: https://github.com/OwnMapManager/omm/releases/latest/download/omm.apk
+
+      - name: Plik do Google Play (wydanie „sklep”, wstępne)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view sklep >/dev/null 2>&1 || gh release create sklep --prerelease --latest=false --title "Pliki do Google Play" --notes "Pliki AAB do wgrania w Google Play Console. Tego pliku nie da się zainstalować w telefonie – aplikację pobierzesz z najnowszego wydania OMM."
+          gh release upload sklep omm-sklep-v*.aab --clobber

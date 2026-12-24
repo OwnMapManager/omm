@@ -9930,6 +9930,11 @@ html.sk-krawedzie .navcard .nbig, .navcard .nbig { font: 800 25px/1.05 var(--ff)
 .navcard .ncam .nct b { font: 800 20px var(--ff), sans-serif; white-space: nowrap; }
 .navcard .ncam .nct .nce { margin-top: 4px; padding-top: 4px; border-top: 1.2px dashed color-mix(in srgb, var(--txt) 30%, transparent); }
 html.dark .navcard .nloc.nlw { color: #ffa55c; }
+/* v1.67 (pkt 615, wybór Pawła – A1): dokąd prowadzi nawigacja – wąska linia pod paskiem karty, na prawo od strzałki; pod tablicą znika */
+.navcard .ncel { position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 5px; max-width: calc(100% - 140px); padding: 4px 9px 4px 7px; border-radius: 12px; background: rgba(var(--kfog), 0.72); color: var(--txt); box-shadow: 0 0 0 1.2px color-mix(in srgb, var(--txt) 60%, transparent); font: 700 13px/1.2 var(--ff), sans-serif; pointer-events: none; }
+.navcard .ncel span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navcard .ncel .ic { width: 14px; height: 14px; flex: none; }
+.navcard .ncel[hidden] { display: none; }
 .navcard .ncsp { width: 12px; }
 /* v166 (pkt 612, wybór Pawła – A2): tablica drogowa pod paskiem karty, na prawo od strzałki – numer drogi, kierunek,
    co zrobić i strzałki pasów; tło przezroczyste, przyciski mapy zjeżdżają pod nią (sklLift) */
@@ -10436,7 +10441,34 @@ body.rectrk .leaflet-trkP-pane, body.rectrk .leaflet-trkW-pane { display: block 
 body.boxed #fin, body.boxed #tools, body.boxed #tpal, body.boxed #sklchips, body.boxed #skgb { display: none !important; }
 /* v164 (pkt 595): mapa offline – wybór wyglądu w menu i okno pobierania */
 .omrow { display: flex; flex-direction: column; gap: 8px; padding: 6px 8px 10px; }
-.omst { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* v1.67 (pkt 617): karta szlaku, szczytu, rzeki */
+.obk { position: fixed; left: 8px; right: 8px; bottom: calc(10px + var(--sa)); z-index: 1250; box-sizing: border-box; max-width: 460px; max-height: 62vh; overflow-y: auto; margin: 0 auto; padding: 13px 14px 12px; border-radius: 20px; background: rgba(var(--kfog), 0.985); color: var(--txt); box-shadow: 0 0 0 1.3px color-mix(in srgb, var(--txt) 60%, transparent); font: 500 14px/1.3 var(--ff), sans-serif; }
+.obk .obg { display: flex; align-items: flex-start; gap: 11px; }
+.obk .obt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.obk .obt b { display: block; font: 700 17.5px/1.2 var(--ff), sans-serif; }
+.obk .obt small { display: block; margin-top: 2px; font: 500 13px/1.3 var(--ff), sans-serif; opacity: 0.75; }
+.obk .shx { flex: none; width: 44px; height: 44px; margin: -11px -11px -8px 0; padding: 11px; border: 0; background: none; box-shadow: none; color: var(--krec); }
+.obk .shx svg { width: 22px; height: 22px; }
+.obz { flex: none; box-sizing: border-box; width: 25px; height: 25px; border-radius: 4px; border: 1px solid #0005; background: linear-gradient(#fff 33%, var(--c) 33% 67%, #fff 67%); }
+.obz.obr { display: flex; align-items: center; justify-content: center; background: #fff; border: 2px solid var(--c); }
+.obz.obr svg { width: 100%; height: 100%; fill: none; stroke: #1a1a1a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.obk .obl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 11px 0 4px; }
+.obk .obl div { border-left: 1px solid color-mix(in srgb, var(--txt) 22%, transparent); padding: 0 4px 0 9px; }
+.obk .obl div:first-child { border: 0; padding-left: 0; }
+.obk .obl b { display: block; font: 700 16px/1.2 var(--ff), sans-serif; white-space: nowrap; }
+.obk .obl span { font-size: 12px; opacity: 0.75; }
+.obk .obp svg { display: block; width: 100%; height: auto; margin-top: 6px; font-family: var(--ff), sans-serif; }
+.obk .obp text[font-weight] { paint-order: stroke; stroke: rgb(var(--kfog)); stroke-width: 3px; stroke-linejoin: round; }
+.obk .obu { margin: 9px 0 5px; font-size: 12.5px; opacity: 0.75; }
+.obk .obls { max-height: 34vh; overflow-y: auto; }
+.obk .obs { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 7px 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--txt) 16%, transparent); border-radius: 0; background: none; box-shadow: none; color: inherit; font: 600 14px/1.25 var(--ff), sans-serif; text-align: left; }
+.obk .obs span:not(.obz) { flex: 1; min-width: 0; }
+.obk .obs i { opacity: 0.5; font-style: normal; }
+.obk .obs .obz { width: 21px; height: 21px; }
+.obk .obb { display: flex; gap: 8px; margin-top: 10px; }
+.obk .obb button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 44px; margin: 0; padding: 0 6px; border: 0; border-radius: 14px; background: none; box-shadow: inset 0 0 0 1.3px color-mix(in srgb, var(--txt) 55%, transparent); color: inherit; font: 600 14px var(--ff), sans-serif; }
+.obk .obb svg { width: 18px; height: 18px; flex: none; }
+.omst { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .omst button { display: flex !important; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; padding: 4px 8px !important; border: 1px solid var(--line) !important; border-radius: 10px !important; background: transparent !important; color: var(--txt) !important; font: 500 13.5px var(--ff), sans-serif !important; text-align: left; }
 .omst button.on { border: 2px solid var(--acc) !important; font-weight: 700 !important; }
 .omst canvas { width: 34px; height: 34px; border-radius: 7px; flex: none; }
@@ -10881,6 +10913,45 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  " – zapisano na mapie „": " – saved on the map “",
+  "Brak danych tego szlaku": "No data for this trail",
+  "Brak danych tej rzeki": "No data for this river",
+  "Dociągnij szlaki i poziomice": "Add trails and contours",
+  "Gdzie w Śladach zapisać szlak?": "Where in Tracks should the trail be saved?",
+  "Kanał": "Canal",
+  "Który szlak?": "Which trail?",
+  "Mapa zapisana w telefonie działa bez internetu – ze szlakami, poziomicami i rzeźbą terenu. Miejsca spoza pobranego obszaru doczytują się z sieci (bez szlaków i poziomic).": "A map saved on the phone works without internet – with trails, contours and relief. Places outside the downloaded area load from the network (without trails and contours).",
+  "Pobierz nowszą ze szlakami": "Download newer with trails",
+  "Pobierz szlaki i poziomice…": "Download trails and contours…",
+  "Potok": "Stream",
+  "Przebieg szlaku na mapie ma przerwy – razem ": "The trail has gaps on the map – in total ",
+  "Rzeka": "River",
+  "Szczyt": "Peak",
+  "Szlak ": "Trail ",
+  "Szlak bez nazwy": "Unnamed trail",
+  "Szlak pieszy": "Hiking trail",
+  "Szlak rowerowy": "Cycling route",
+  "Szlaki": "Trails",
+  "Szlaki przez szczyt": "Trails over the peak",
+  "Topograficzna": "Topographic",
+  "Tędy biegnie kilka szlaków": "Several trails run here",
+  "Zapisano szlak: ": "Trail saved: ",
+  "biały": "white",
+  "brązowy": "brown",
+  "cały bieg zaznaczony na mapie": "whole course highlighted on the map",
+  "czarny": "black",
+  "czerwony": "red",
+  "długość": "length",
+  "fioletowy": "purple",
+  "niebieski": "blue",
+  "pieszo": "on foot",
+  "podejścia": "ascent",
+  "pomarańczowy": "orange",
+  "rowerem": "by bike",
+  "różowy": "pink",
+  "zejścia": "descent",
+  "zielony": "green",
+  "żółty": "yellow",
   "koniec za": "ends in",
   "🔇 Dźwięk wyciszony, jak ostatnio": "🔇 Sound muted, same as last time",
   "Autem bez dróg płatnych": "By car without toll roads",
@@ -10929,7 +11000,6 @@ const EN = {
   "Sprawdzam, co można pobrać…": "Checking what can be downloaded…",
   "Telefon korzysta z internetu komórkowego. Pobrać ": "The phone is using mobile data. Download ",
   "Turystyczna": "Hiking",
-  "W słońcu": "Sunlight",
   "W telefonie · ": "On the phone · ",
   "W trakcie pobierania nie zamykaj OMM. Przerwane pobieranie ruszy później od tego samego miejsca. Szukanie adresów i wyznaczanie tras nadal wymaga internetu.": "Do not close OMM while downloading. A stopped download continues later from the same point. Searching for addresses and route planning still need internet.",
   "Włącz mapę": "Turn on the map",
@@ -12164,8 +12234,6 @@ const EN = {
   "Edycja śladu": "Editing a track",
   "Mapa (OpenStreetMap)": "Map (OpenStreetMap)",
   "Zdjęcia lotnicze (Geoportal, ortofoto)": "Aerial photos (Geoportal, orthophoto)",
-  "Zdjęcia satelitarne – Google (nieoficjalnie)": "Satellite photos – Google (unofficial)",
-  "Zdjęcia satelitarne z nazwami – Google (nieoficjalnie)": "Satellite photos with names – Google (unofficial)",
   "Zdjęcia satelitarne bez chmur (Sentinel-2)": "Cloud-free satellite photos (Sentinel-2)",
   "Mapa terenu z poziomicami (OpenTopoMap)": "Terrain map with contour lines (OpenTopoMap)",
   "Mapa rowerowa (CyclOSM)": "Cycling map (CyclOSM)",
@@ -13515,7 +13583,6 @@ const EN = {
   "Hasło jest za krótkie – szyfrowanie nie zostało włączone.": "The password is too short – encryption was not turned on.",
   "Hubka": "Tinder fungus",
   "Hubka / hubiak (rozpałka)": "Tinder fungus / hoof fungus (fire starter)",
-  "Hybryda – Google (nieoficjalnie)": "Hybrid – Google (unofficial)",
   "Ikona": "Icon",
   "Ikona obszaru oznacza, co tu rośnie – działa z filtrem jak ikona punktu.": "The area icon shows what grows here – it works with the filter just like a point icon.",
   "Ikona punktów…": "Point icon…",
@@ -13939,7 +14006,6 @@ const EN = {
   "Różnica wysokości: dotknij punkt startowy A, potem docelowy B": "Elevation difference: tap start point A, then target B",
   "Samochód": "Car",
   "Samouczek": "Tutorial",
-  "Satelita – Google (nieoficjalnie)": "Satellite – Google (unofficial)",
   "Scal": "Merge",
   "Scal w jeden ślad": "Merge into one track",
   "Scal z warstwą…": "Merge with layer…",
@@ -15193,7 +15259,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v166';
+const APP_VER = 'v1.67'; // v1.67 = numer wewnętrzny 167 (scripts/prepare-www.mjs); po 1.99 jest 2.00
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -15260,17 +15326,14 @@ try {
   if (localStorage.getItem('omm-lock')) document.documentElement.classList.add('locked');
 } catch (e) {}
 const APP_MAIL = 'onemanmanufacture@gmail.com'; // kontakt: uwagi, zgłoszenia błędów, prośby o zgodę
-// 616: wersja do Google Play (scripts/prepare-www.mjs z OMM_SKLEP=1 zmienia false na true): bez nieoficjalnych map Google,
-// bez linków do wpłat poza systemem Google i bez pobierania APK (zasady sklepu); reszta aplikacji taka sama
-const SKLEP = false;
+// v1.67 (pkt 616): jedna i ta sama aplikacja w Google Play i na GitHubie – bez nieoficjalnych map Google, linków do wpłat
+// i linku do pobierania APK (zasady sklepu). Wpłaty są tylko na stronie projektu (README).
 const APP_PRYW = 'https://github.com/OwnMapManager/omm/blob/main/docs/prywatnosc.md'; // polityka prywatności (PL i EN)
 const APP_NAME = 'OMM',
   APP_FULL = 'Own Map Manager',
   APP_AUTHOR = 'Paweł Jewuła',
   APP_YEAR = '2026',
-  APP_COFFEE = SKLEP ? '' : 'https://buycoffee.to/omm', // „Postaw kawę” – pusty: ramka się nie pokazuje
-  APP_IBAN = SKLEP ? '' : '88 2910 0006 0000 0000 0274 6999', // wpłaty bezpośrednie (v66) – pusty: ramka się nie pokazuje
-  APP_RELEASES = SKLEP ? 'https://play.google.com/store/apps/details?id=io.github.ownmapmanager.omm' : 'https://github.com/OwnMapManager/omm/releases/latest'; // strona z najnowszą wersją (v66)
+  APP_SKLEP = ''; // adres w Google Play – wpisać po publikacji; pusty: ramka „Najnowsza wersja” się nie pokazuje
 // ---------- ikony punktów: grupy, własne rysunki SVG (grzyby, rośliny, teren) ----------
 const O = 'stroke="#3b2a1f" stroke-width="0.9" stroke-linejoin="round"';
 const dome = (cx, cy, w, h, f, ex) =>
@@ -19658,8 +19721,6 @@ const BASE_LBL = {
   OpenStreetMap: 'Mapa (OpenStreetMap)',
   'Mapa offline': 'Mapa offline (działa bez internetu)',
   'Ortofoto – Geoportal': 'Zdjęcia lotnicze (Geoportal, ortofoto)',
-  'Satelita – Google (nieoficjalnie)': 'Zdjęcia satelitarne – Google (nieoficjalnie)',
-  'Hybryda – Google (nieoficjalnie)': 'Zdjęcia satelitarne z nazwami – Google (nieoficjalnie)',
   'Sentinel-2 – satelita bez chmur': 'Zdjęcia satelitarne bez chmur (Sentinel-2)',
   OpenTopoMap: 'Mapa terenu z poziomicami (OpenTopoMap)',
   CyclOSM: 'Mapa rowerowa (CyclOSM)',
@@ -19701,27 +19762,10 @@ const BASES = {
     }),
     'osm'
   ),
-  'Mapa offline': new OmLayer({maxZoom: 21, keepBuffer: 2, attribution: '© OpenStreetMap contributors · © OpenMapTiles'}),
+  'Mapa offline': new OmLayer({maxZoom: 21, keepBuffer: 2, attribution: '© OpenStreetMap contributors · © OpenMapTiles · GEDTM30'}),
   'Ortofoto – Geoportal': offWrap(
     retry(new GeoOrto(geo('ORTO'), {maxZoom: 21, maxNativeZoom: 21, attribution: '© GUGiK', ...NOREF})),
     'orto'
-  ),
-  // kafel, który się nie wczytał, jest ponawiany (retry) – tak jak przy Geoportalu
-  'Satelita – Google (nieoficjalnie)': retry(
-    L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-      subdomains: '0123',
-      maxZoom: 21,
-      maxNativeZoom: 20,
-      attribution: '© Google'
-    })
-  ),
-  'Hybryda – Google (nieoficjalnie)': retry(
-    L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=' + LANG + '&x={x}&y={y}&z={z}', {
-      subdomains: '0123',
-      maxZoom: 21,
-      maxNativeZoom: 20,
-      attribution: '© Google'
-    })
   ),
   // mapy „światowe” (v54) – każda sprawdzona pod kątem zasad korzystania z kafli; bez pobierania offline (zakaz w zasadach)
   OpenTopoMap: L.tileLayer('https://tile.openmaps.fr/opentopomap/{z}/{x}/{y}.png', {
@@ -19756,14 +19800,11 @@ const BASES = {
   ),
   'Bez podkładu (siatka)': L.layerGroup()
 };
-if (SKLEP) ['Satelita – Google (nieoficjalnie)', 'Hybryda – Google (nieoficjalnie)'].forEach(k => delete BASES[k]);
 // region każdej mapy (pl – tylko Polska, us – tylko USA, w – świat); w Ustawieniach → „Mapy pod ikoną mapy” można je ukryć
 const MAP_REG = {
   OpenStreetMap: 'w',
   'Mapa offline': 'w',
   'Ortofoto – Geoportal': 'pl',
-  'Satelita – Google (nieoficjalnie)': 'w',
-  'Hybryda – Google (nieoficjalnie)': 'w',
   OpenTopoMap: 'w',
   CyclOSM: 'w',
   'Sentinel-2 – satelita bez chmur': 'w',
@@ -20674,6 +20715,7 @@ function nightUpd() {
 }
 setInterval(nightUpd, 60000);
 function setBase(k) {
+  if (OBK) obClose();
   setTimeout(nightUpd);
   if (curBase) map.removeLayer(curBase);
   if (underBase) map.removeLayer(underBase);
@@ -29639,6 +29681,7 @@ function dropEdit() {
   render();
 }
 function setMode(m, force) {
+  obClose();
   PIN_DEST = null; // v115 (pkt 313): wybór „do którego śladu” ważny na jedno wstawianie
   if (mode === 'edit') dropEdit();
   mode = !force && mode === m ? null : m;
@@ -31470,7 +31513,10 @@ map.on('click', e => {
   // dotknięcie mapy obok panelu map i warstw zamyka panel (gdy nic nie jest rysowane ani wybierane na mapie)
   if (!mode && !SPLIT && !EXT && $('sheet').style.display === 'flex') $('sheet').style.display = 'none';
   if (!mode) {
-    if (!SPLIT && !EXT) gdosInfo(e).then(ok => ok || bdlInfo(e)); // v127: ochrona przyrody GDOŚ, potem siedliska / drzewostany BDL
+    if (!SPLIT && !EXT)
+      obTap(e) // v1.67 (pkt 617): szlak, szczyt albo rzeka z mapy offline
+        .then(ok => ok || gdosInfo(e))
+        .then(ok => ok || bdlInfo(e)); // v127: ochrona przyrody GDOŚ, potem siedliska / drzewostany BDL
     return;
   }
   const p = [e.latlng.lat, e.latlng.lng];
@@ -32222,7 +32268,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Nagraj spacer","Czerwona kropka REC w prawym dolnym rogu zaczyna, ■ kończy i zapisuje. Działa przy zgaszonym ekranie."],
 ["Przyciski","Z lewej Punkt, Rysuj, Zmierz i Zdjęcie. Z prawej Trening, Moje i Podkład, u góry Szukaj i Moja pozycja. „PRYWATNY ▾” to tryb pracy i Ustawienia. Podpisy przycisków włączysz na stałe w Ustawieniach → Wygląd i język."]]],
 ["basemap","Mapa",[["Podkład i nakładki","Przycisk warstw po prawej: mapa zwykła, lotnicza, satelitarna, terenowa, rowerowa. Niżej nakładki w grupach: teren, działki i sieci, las i turystyka (szlaki, wiaty, „Zanocuj w lesie”), ochrona przyrody. Oko włącza i wyłącza. Działki i budynki widać dopiero po przybliżeniu."],
-["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie i śląskie, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu. Pod nazwą podkładu wybierasz wygląd: Zwykła, Turystyczna, Spokojna (do rysowania) albo W słońcu. Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie adresów i trasy nadal wymagają internetu."],
+["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie i śląskie, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu, ze szlakami, poziomicami i rzeźbą terenu (do starszej mapy: „Dociągnij szlaki i poziomice”). Wygląd: Turystyczna, Topograficzna albo Zwykła (bez szlaków). Miejsca spoza pobranego obszaru doczytują się z sieci, bez szlaków i poziomic. Szukanie adresów i trasy nadal wymagają internetu."],["Dotknięcie szlaku, szczytu, rzeki","Na mapie offline dotknij kolorowego szlaku: zobaczysz skąd dokąd prowadzi, długość, czas, podejścia, zejścia i profil, a cały szlak się podświetli. Możesz go odwrócić, zapisać w Śladach albo ruszyć z nawigacją. Szczyt pokazuje wysokość i swoje szlaki, a rzeka – cały bieg i długość. Czas jest szacunkowy, bez odpoczynków."],
 ["Moja pozycja","Dotknięcie przenosi mapę do Ciebie. Zielona, bursztynowa lub czerwona plakietka ±N to dokładność GPS w metrach, jej dotknięcie otwiera Informacje GPS. Gdy mapa jest obrócona, na przycisku widać czerwoną strzałkę N – dotknięcie ustawia północ u góry."],
 ["Obracanie","Przekręć mapę wyraźnie dwoma palcami. Wyłączysz to w Ustawieniach → Mapa."],
 ["Informacje o miejscu","Przytrzymaj palec na mapie: adres, odległość, pogoda i słońce. „Więcej informacji” daje współrzędne w kilku układach, działkę ewidencyjną oraz Geoportal, Google Maps i Street View."],
@@ -32285,9 +32331,7 @@ const ABOUT_AUTHOR = () => `<p id="egg" style="font-size:17px;margin:0 0 4px;use
 <li><b>Polityka prywatności</b>: <a href="${APP_PRYW}" target="_blank" rel="noopener">co OMM zapisuje i co wysyła</a>.</li>
 </ul>
 <div class="abx"><b>Masz uwagę, pomysł albo znalazłeś błąd?</b> Napisz – każda opinia pomaga ulepszać aplikację.<br><a href="mailto:${APP_MAIL}?subject=${encodeURIComponent(APP_NAME + ' ' + APP_VER + ' – uwagi')}">${APP_MAIL}</a>
-<div class="abl">${ico('dlapk', 16)} <b>Najnowsza wersja OMM</b><br><a href="${APP_RELEASES}" target="_blank" rel="noopener">${APP_RELEASES.replace(/^https:\/\//, '')}</a></div></div>
-${APP_COFFEE ? `<div class="abx cof">${ico('coffee', 18)} <b>Postaw kawę</b><br>OMM jest i zostanie darmowy. Jeśli Ci się przydaje i chcesz wesprzeć jego rozwój – możesz postawić autorowi wirtualną kawę: <a href="${APP_COFFEE}" target="_blank" rel="noopener">${APP_COFFEE.replace(/^https?:\/\//, '')}</a></div>` : ''}
-${APP_IBAN ? `<div class="abx cof">${ico('bank', 18)} <b>Wpłata bezpośrednia na konto</b><br>Odbiorca: ${APP_AUTHOR}<br>Nr konta: <span class="iban">${APP_IBAN}</span> <a href="#" data-copy="${APP_IBAN.replace(/\s/g, '')}">kopiuj</a><br>Tytuł: Darowizna na rozwój OMM</div>` : ''}`;
+${APP_SKLEP ? `<div class="abl">${ico('dlapk', 16)} <b>Najnowsza wersja OMM</b><br><a href="${APP_SKLEP}" target="_blank" rel="noopener">Google Play</a></div>` : ''}</div>`;
 const ABOUT_INFO = () => `<p class="muted" style="margin:0 0 10px">© ${APP_YEAR} ${APP_AUTHOR} · ${APP_NAME} ${APP_VER}</p>
 <p><b>Licencja</b>:</p>
 <ul>
@@ -32295,10 +32339,10 @@ const ABOUT_INFO = () => `<p class="muted" style="margin:0 0 10px">© ${APP_YEAR
 <li><b>Ikony i logo</b> – CC BY-NC-ND 4.0: wolno pokazywać z podaniem autora, bez zmian i bez użytku komercyjnego.</li>
 <li><b>Nazwa „OMM – Own Map Manager”</b> jest zastrzeżona – zmienione wersje muszą nosić inną nazwę i informację, że nie są wersją oficjalną.</li>
 </ul>
-<p><b>Źródła danych mapowych:</b> © autorzy OpenStreetMap (ODbL) · Geoportal / GUGiK (ortofotomapa, NMT, działki, uzbrojenie terenu) · Bank Danych o Lasach · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless, EOX IT Services (CC BY-NC-SA 4.0, zawiera zmodyfikowane dane Copernicus Sentinel) · USGS The National Map (domena publiczna)${SKLEP ? '' : ' · Google (zdjęcia satelitarne – nieoficjalnie, tylko do użytku prywatnego)'}. Biblioteka mapy: Leaflet (BSD-2), obrót mapy w nawigacji: leaflet-rotate (GPL-3.0, Raruto i współautorzy). Krój pisma w wyglądzie „Mapa i krawędzie”: Outfit (SIL Open Font License 1.1).</p>`;
+<p><b>Źródła danych mapowych:</b> © autorzy OpenStreetMap (ODbL) · Geoportal / GUGiK (ortofotomapa, NMT, działki, uzbrojenie terenu) · Bank Danych o Lasach · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless, EOX IT Services (CC BY-NC-SA 4.0, zawiera zmodyfikowane dane Copernicus Sentinel) · USGS The National Map (domena publiczna) · rzeźba terenu i poziomice mapy offline: GEDTM30, OpenLandMap / OpenGeoHub (CC BY 4.0). Biblioteka mapy: Leaflet (BSD-2), obrót mapy w nawigacji: leaflet-rotate (GPL-3.0, Raruto i współautorzy). Krój pisma w wyglądzie „Mapa i krawędzie”: Outfit (SIL Open Font License 1.1).</p>`;
 // źródła danych mapowych (wersja angielska; polska jest w ABOUT_INFO)
 const MAP_SOURCES_EN = () =>
-  '© OpenStreetMap contributors (ODbL) · Geoportal / GUGiK, Poland (orthophoto, DTM, parcels, utilities) · Polish Forest Data Bank · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless by EOX IT Services (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data) · USGS The National Map (public domain)' + (SKLEP ? '' : ' · Google (satellite images – unofficial, for private use only)');
+  '© OpenStreetMap contributors (ODbL) · Geoportal / GUGiK, Poland (orthophoto, DTM, parcels, utilities) · Polish Forest Data Bank · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless by EOX IT Services (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data) · USGS The National Map (public domain) · offline map relief and contours: GEDTM30, OpenLandMap / OpenGeoHub (CC BY 4.0)';
 // wersja angielska tekstów „O OMM” (te same treści co po polsku)
 const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook on a map: save places, record tracks, plan routes and measure. Everything stays on the phone. Saved data and GPS work without signal; the base map, road routes and address search need internet."],
 ["Save a place","Press and hold the map and choose “Save” – name, description, icon and layer. The suggested address disappears when you start typing. The Point button drops a point with one tap."],
@@ -32306,7 +32350,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Record a walk","The red REC dot in the bottom-right corner starts, ■ finishes and saves. It works with the screen off."],
 ["Buttons","On the left Point, Draw, Measure and Photo. On the right Workout, Mine and Base map; Search and My position at the top. “PRIVATE ▾” holds the work mode and Settings. To keep button labels on, go to Settings → Look and language."]]],
 ["basemap","Map",[["Base map and overlays","The layers button on the right: standard, aerial, satellite, terrain and cycling maps. Below are overlays in groups: terrain, parcels and utilities, forest and tourism (trails, shelters, forest camping), nature protection. The eye turns them on and off. Parcels and buildings appear only when zoomed in."],
-["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódź and Silesia regions, best over Wi‑Fi). The map then works without internet. Under the base map name you choose the look: Standard, Hiking, Quiet (for drawing) or Sunlight. Places outside the downloaded area are loaded from the network. Address search and routes still need internet."],
+["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódzkie and Śląskie provinces, best over Wi‑Fi). The map then works without internet, with trails, contours and relief (for an older map: “Add trails and contours”). Look: Hiking, Topographic or Standard (no trails). Places outside the downloaded area load from the network, without trails and contours. Address search and routes still need internet."],["Tapping a trail, peak or river","On the offline map tap a coloured trail to see where it leads, its length, time, ascent, descent and profile, with the whole trail highlighted. You can reverse it, save it in Tracks or start navigation. A tapped peak shows its height and the trails over it, a river its whole course and length. The time is an estimate without breaks."],
 ["My position","A tap moves the map to you. The green, amber or red ±N badge is GPS accuracy in metres; tap it for GPS information. When the map is rotated the button shows a red N arrow – a tap puts north up."],
 ["Rotating","Turn the map clearly with two fingers. Switch it off in Settings → Map."],
 ["About a place","Press and hold the map: address, distance, weather and sun. “More information” gives coordinates in several systems, the land parcel, Geoportal, Google Maps and Street View."],
@@ -32369,9 +32413,7 @@ const ABOUT_AUTHOR_EN = () => `<p id="egg" style="font-size:17px;margin:0 0 4px;
 <li><b>Privacy policy</b>: <a href="${APP_PRYW}" target="_blank" rel="noopener">what OMM stores and sends</a>.</li>
 </ul>
 <div class="abx"><b>Have a remark or an idea, or found a bug?</b> Write to me – every opinion helps make the app better.<br><a href="mailto:${APP_MAIL}?subject=${encodeURIComponent(APP_NAME + ' ' + APP_VER + ' – feedback')}">${APP_MAIL}</a>
-<div class="abl">${ico('dlapk', 16)} <b>Latest OMM version</b><br><a href="${APP_RELEASES}" target="_blank" rel="noopener">${APP_RELEASES.replace(/^https:\/\//, '')}</a></div></div>
-${APP_COFFEE ? `<div class="abx cof">${ico('coffee', 18)} <b>Buy me a coffee</b><br>OMM is and will stay free. If you find it useful and want to support its development, you can buy the author a virtual coffee: <a href="${APP_COFFEE}" target="_blank" rel="noopener">${APP_COFFEE.replace(/^https?:\/\//, '')}</a></div>` : ''}
-${APP_IBAN ? `<div class="abx cof">${ico('bank', 18)} <b>Direct bank transfer (Poland)</b><br>Recipient: ${APP_AUTHOR}<br>Account: <span class="iban">${APP_IBAN}</span> <a href="#" data-copy="${APP_IBAN.replace(/\s/g, '')}">copy</a><br>IBAN: <span class="iban">PL${APP_IBAN.replace(/\s/g, '')}</span><br>Title: Darowizna na rozwój OMM</div>` : ''}`;
+${APP_SKLEP ? `<div class="abl">${ico('dlapk', 16)} <b>Latest OMM version</b><br><a href="${APP_SKLEP}" target="_blank" rel="noopener">Google Play</a></div>` : ''}</div>`;
 const ABOUT_INFO_EN = () => `<p class="muted" style="margin:0 0 10px">© ${APP_YEAR} ${APP_AUTHOR} · ${APP_NAME} ${APP_VER}</p>
 <p><b>License</b>:</p>
 <ul>
@@ -48541,6 +48583,7 @@ function navStart(to, name, path, opt = {}) {
   // v124 (pkt 377): nawigacja do punktu bez gotowej trasy – najpierw ekran „Trasa” (jeden ekran zamiast karty i planera)
   if (!path && !opt.free && !opt.road && !opt.straight && navigator.onLine !== false && to && okLL(to)) return routeScreen(to, name, opt);
   mojeTab('slady'); // v134 (pkt 462): po trasie „Moje” otwiera się na Śladach
+  obClose();
   navStop(true);
   srchPinClear(); // v147 (pkt 519): cel ma własny znacznik
   if (mode) setMode(null); // v65: otwarte narzędzie (planer, pomiar, rysowanie…) zamykamy – bez ✓ ✕ ↶ w trakcie prowadzenia
@@ -49020,24 +49063,25 @@ function mvtRings(g) {
 // ================= v164 (pkt 595): MAPA OFFLINE =================
 // Dane: plik PMTiles (kafle wektorowe w schemacie OpenMapTiles, zoom 0–14) z wydania „mapy-offline” na GitHubie, robiony
 // co miesiąc z OpenStreetMap (.github/workflows/mapa-offline.yml). Pobiera i czyta go wtyczka OmmMapy (v164), rysuje OMM
-// na płótnie: cztery wyglądy, każdy dzień / noc. Miejsca spoza pobranych plików – te same dane z OpenFreeMap (internet).
+// na płótnie: trzy wyglądy (v1.67), każdy dzień / noc. Miejsca spoza pobranych plików – te same dane z OpenFreeMap (internet).
 const OM_N = {lodzkie: 'Łódzkie', slaskie: 'Śląskie'},
   OM_SPIS = 'https://github.com/OwnMapManager/omm/releases/download/mapy-offline/spis.json',
   OM_T = new Map(), // kafle danych w pamięci: „z/x/y” → Promise
   OM_STY = [
-    ['zwykla', _t('Zwykła')],
     ['turyst', _t('Turystyczna')],
-    ['spokoj', _t('Spokojna')],
-    ['slonce', _t('W słońcu')]
+    ['topo', _t('Topograficzna')],
+    ['zwykla', _t('Zwykła')]
   ];
 let OM_R = null, // otwarte pliki map: [{id, h, root, leaf}]
+  OM_RT = [], // v1.67: otwarte części „szlaki i teren” (pliki <id>-tur)
   OM_DL = null, // trwające pobieranie: {id, done, total, check}
   OM_DRAW = null; // odświeżenie otwartego okna map
 var OM_P = null; // zastępstwo wtyczki w testach
 const omPlug = () => OM_P || plug('OmmMapy');
 const omSty = () => {
   const v = localStorage.getItem('omm-off-styl');
-  return OM_STY.some(x => x[0] === v) ? v : 'zwykla';
+  // v1.67: dawne wyglądy – „Spokojna” → Zwykła, „W słońcu” → Topograficzna
+  return OM_STY.some(x => x[0] === v) ? v : v === 'spokoj' ? 'zwykla' : v === 'slonce' ? 'topo' : 'turyst';
 };
 const omMeta = () => {
   // pobrane mapy: {id: {sha256, data, bajty}}
@@ -49049,6 +49093,13 @@ const omMeta = () => {
   }
 };
 const omMetaSet = o => localStorage.setItem('omm-mapy-off', JSON.stringify(o));
+function omReset() {
+  // inne pliki map w telefonie – wszystko od nowa
+  OM_R = null;
+  OM_T.clear();
+  TU_C.clear();
+  omRedraw();
+}
 function omRedraw() {
   if (curBase && curBase._om) curBase.redraw();
 }
@@ -49132,16 +49183,19 @@ async function omFiles() {
   // pliki map w telefonie, otwierane raz
   if (OM_R) return OM_R;
   const P0 = omPlug();
+  OM_RT = [];
   if (!P0) return (OM_R = []);
-  const out = [];
+  const out = [],
+    tur = [];
   try {
     for (const m of (await P0.list()).maps || [])
       try {
-        out.push(await omOpen(m.id));
+        (/-tur$/.test(m.id) ? tur : out).push(await omOpen(m.id));
       } catch (e) {
         diag('mapa', 'Mapa offline ' + m.id + ': ' + ((e && e.message) || e), '');
       }
   } catch (e) {}
+  OM_RT = tur;
   return (OM_R = out);
 }
 async function omLocal(z, x, y) {
@@ -49261,29 +49315,350 @@ function omParse(u) {
   o._lb = new Map(); // gotowe układy napisów: „z|wygląd|noc”
   return o;
 }
-// ---- wyglądy (wybrane przez Pawła 22.12.2026: A zwykła, B2 turystyczna bez drzewek, C spokojna, D w słońcu) ----
+// ---- wyglądy (wybrane przez Pawła 24.12.2026, pkt 617): Turystyczna, Topograficzna, Zwykła ----
 const OM_K = {
   zwykla: [
-    {bg: '#f7f6f0', wood: '#cfe0be', grass: '#e2ecd0', farm: '#f3f0e2', wet: '#d6e6e0', sand: '#f2e8c4', res: '#efede6', water: '#a9cfe2', wl: '#7fb3cd', wt: '#3f7f9f', b: '#ddd8cc', bo: '#c4beb0', cas: '#b9b4a6', maj: '#f3b765', sec: '#f8dc8c', min: '#ffffff', tr: '#a77b3f', path: '#9a6a3a', cyc: '#3f78b5', rail: '#8c8c86', txt: '#2b3028', halo: '#fbfbf8', park: '#6d9a5a', num: '#8a8778'},
-    {bg: '#1f2420', wood: '#26382a', grass: '#2a3529', farm: '#242921', wet: '#26383a', sand: '#3a3626', res: '#292d29', water: '#24404f', wl: '#3d6a80', wt: '#7fb0c8', b: '#3a3f39', bo: '#4b5149', cas: '#141814', maj: '#b98b4c', sec: '#8f8148', min: '#5b625a', tr: '#a58a5c', path: '#a98f68', cyc: '#6f9fd0', rail: '#6d736b', txt: '#e6eadf', halo: '#1f2420', park: '#6f9a63', num: '#8e958a'}
+    {
+      bg: '#f4f3ee',
+      wood: '#cbe0bd',
+      grass: '#dfeccd',
+      farm: '#f3f0e3',
+      wet: '#cfe4dd',
+      sand: '#f3e8c6',
+      res: '#eae8e2',
+      ind: '#e6e3e4',
+      water: '#a6d0ea',
+      wl: '#7fb8dc',
+      wt: '#2f6f9b',
+      b: '#d9d3c8',
+      bo: '#bcb4a6',
+      mw: '#f08a4b',
+      mwc: '#c45f22',
+      maj: '#f8b85c',
+      majc: '#cf8a2c',
+      sec: '#fde08a',
+      secc: '#d0ab4c',
+      min: '#ffffff',
+      minc: '#c9c4b9',
+      tr: '#a4814f',
+      path: '#8b6a4a',
+      cyc: '#2f6fc0',
+      rail: '#6f6f73',
+      num: '#8b867b',
+      txt: '#24292b',
+      halo: '#ffffffe6',
+      park: '#5d9a4a',
+      cont: '#b48a5a',
+      ca: 0.0,
+      sh: 0.28
+    },
+    {
+      bg: '#1d2124',
+      wood: '#22352a',
+      grass: '#27342a',
+      farm: '#222627',
+      wet: '#20343a',
+      sand: '#38342a',
+      res: '#262a2e',
+      ind: '#292a30',
+      water: '#1c4157',
+      wl: '#35708f',
+      wt: '#8cc3e3',
+      b: '#383d42',
+      bo: '#4d535a',
+      mw: '#c9703a',
+      mwc: '#0f1214',
+      maj: '#b98438',
+      majc: '#0f1214',
+      sec: '#8f7d3e',
+      secc: '#0f1214',
+      min: '#575e65',
+      minc: '#0f1214',
+      tr: '#a98d62',
+      path: '#a08a6c',
+      cyc: '#6aa3ea',
+      rail: '#83888f',
+      num: '#8d949a',
+      txt: '#eceeec',
+      halo: '#14181be0',
+      park: '#5d9a5a',
+      cont: '#a98c66',
+      ca: 0.0,
+      sh: 0.4
+    }
   ],
   turyst: [
-    {bg: '#fbf7e6', wood: '#bfdea6', grass: '#d5e8ae', farm: '#fbf3cf', wet: '#bfe3d8', sand: '#f3dd9a', res: '#f3e6d3', water: '#86c5ea', wl: '#3f95cf', wt: '#1f6fa8', b: '#c9b49a', bo: '#9a8468', cas: '#8d7f63', maj: '#ea6a4a', sec: '#fbc54a', min: '#ffffff', tr: '#8a5a22', path: '#b0431e', cyc: '#2a63b8', rail: '#8c8c86', num: '#7a6a50', txt: '#26301f', halo: '#fffdf2', park: '#3f8a3a'},
-    {bg: '#22271f', wood: '#1f3d24', grass: '#2f4226', farm: '#2b2d1e', wet: '#1f3d3d', sand: '#4a4128', res: '#33322c', water: '#1d4d68', wl: '#4f9cc4', wt: '#8cc6e6', b: '#4c4438', bo: '#6b5f4c', cas: '#141814', maj: '#c9623f', sec: '#c79a3a', min: '#77765f', tr: '#d1a05c', path: '#d08a5a', cyc: '#7fb4ea', rail: '#6d736b', num: '#a39c86', txt: '#f0ecd9', halo: '#1b1f19', park: '#6f9a63'}
+    {
+      bg: '#f7f3e6',
+      wood: '#bfdaa5',
+      grass: '#dcebbd',
+      farm: '#f6f0d6',
+      wet: '#c4e2d6',
+      sand: '#f3e2ae',
+      res: '#eee4d6',
+      ind: '#e6dfdc',
+      water: '#93c8e8',
+      wl: '#4f9fd0',
+      wt: '#1b659a',
+      b: '#c4ad95',
+      bo: '#937a62',
+      mw: '#ee7a45',
+      mwc: '#a9471c',
+      maj: '#f5a650',
+      majc: '#b96f1f',
+      sec: '#fbdc74',
+      secc: '#b8953a',
+      min: '#ffffff',
+      minc: '#a89f8d',
+      tr: '#7c5a30',
+      path: '#4f3d2b',
+      cyc: '#7d3fae',
+      rail: '#55555a',
+      num: '#857a68',
+      txt: '#1f211d',
+      halo: '#fffdf4e8',
+      park: '#3f8a35',
+      cont: '#a8703a',
+      ca: 0.62,
+      sh: 0.52
+    },
+    {
+      bg: '#1c211d',
+      wood: '#1d3a24',
+      grass: '#2b3d25',
+      farm: '#25291f',
+      wet: '#1d3b3a',
+      sand: '#423a24',
+      res: '#2c2d29',
+      ind: '#2f2d2f',
+      water: '#164763',
+      wl: '#3f8fbd',
+      wt: '#93d0f2',
+      b: '#4a4237',
+      bo: '#6d6150',
+      mw: '#d0683a',
+      mwc: '#0d100d',
+      maj: '#c98a3c',
+      majc: '#0d100d',
+      sec: '#a08a42',
+      secc: '#0d100d',
+      min: '#6a6d62',
+      minc: '#0d100d',
+      tr: '#c79c62',
+      path: '#cdb08a',
+      cyc: '#c493f0',
+      rail: '#92938f',
+      num: '#a09a88',
+      txt: '#f3f1e6',
+      halo: '#121612e6',
+      park: '#66ad5c',
+      cont: '#c79764',
+      ca: 0.5,
+      sh: 0.6
+    }
   ],
-  spokoj: [
-    {bg: '#f8f8f6', wood: '#dde7d5', grass: '#e9f0e1', farm: '#f4f3ec', wet: '#e9f0ee', sand: '#f4f1e6', res: '#f3f3f0', water: '#c5dbe7', wl: '#8fb3c7', wt: '#5f8aa2', b: '#dddbd5', bo: '#bfbcb3', cas: '#b3b1a8', maj: '#ecd5a6', sec: '#f3e5bd', min: '#ffffff', tr: '#a08c68', path: '#a08c68', cyc: '#7f9fc2', rail: '#c4c4c0', num: '#8d8b81', txt: '#4c5048', halo: '#fbfbfa', park: '#b7cbb0'},
-    {bg: '#24272a', wood: '#272d2a', grass: '#282d2b', farm: '#252829', wet: '#262d2f', sand: '#2c2b28', res: '#282b2d', water: '#2a363e', wl: '#40535f', wt: '#7d97a6', b: '#303437', bo: '#3a3f42', cas: '#1d2022', maj: '#565b5f', sec: '#4b5054', min: '#3f4447', tr: '#6e695f', path: '#6e695f', cyc: '#5b7389', rail: '#4a4f52', num: '#7a8084', txt: '#aab0b3', halo: '#24272a', park: '#47564a'}
-  ],
-  slonce: [
-    {bg: '#ffffff', wood: '#a5d69a', grass: '#d3efb4', farm: '#fffbe3', wet: '#b4e6e0', sand: '#ffe694', res: '#f1f1ee', water: '#6cb8ee', wl: '#1c7cc7', wt: '#0b5a9a', b: '#b8b4aa', bo: '#6d695f', cas: '#4a473f', maj: '#ff8a2a', sec: '#ffd02e', min: '#ffffff', tr: '#7a3f00', path: '#a82a00', cyc: '#0b4fc0', rail: '#5c5c57', num: '#3d3a32', txt: '#000000', halo: '#ffffff', park: '#1d8a2a'},
-    {bg: '#0d0f0c', wood: '#12351a', grass: '#1c3015', farm: '#14160f', wet: '#0f3234', sand: '#3a3318', res: '#1b1c19', water: '#0b4c74', wl: '#4db4ee', wt: '#8fd2ff', b: '#4a4d47', bo: '#8b8f86', cas: '#000000', maj: '#ff9a3c', sec: '#ffd447', min: '#a9ada3', tr: '#ffb866', path: '#ff9a66', cyc: '#7cc0ff', rail: '#8b8f86', num: '#d4d7cd', txt: '#ffffff', halo: '#000000', park: '#6fce5f'}
+  topo: [
+    {
+      bg: '#fffdf6',
+      wood: '#d3eac2',
+      grass: '#eef6dc',
+      farm: '#fffdf1',
+      wet: '#d6eef0',
+      sand: '#fbf0cf',
+      res: '#f1e9e2',
+      ind: '#ece6e6',
+      water: '#b5ddf2',
+      wl: '#1c86c4',
+      wt: '#0b5f96',
+      b: '#4b4540',
+      bo: '#2f2a27',
+      mw: '#e8443a',
+      mwc: '#5a1410',
+      maj: '#ee6a4e',
+      majc: '#5a2418',
+      sec: '#ffc65a',
+      secc: '#6b5222',
+      min: '#ffffff',
+      minc: '#5d5850',
+      tr: '#2f2a26',
+      path: '#2f2a26',
+      cyc: '#7d3fae',
+      rail: '#1f1f22',
+      num: '#5c554b',
+      txt: '#121311',
+      halo: '#fffffff0',
+      park: '#2f8a35',
+      cont: '#b5561f',
+      ca: 0.72,
+      sh: 0.16
+    },
+    {
+      bg: '#141716',
+      wood: '#1a2e1c',
+      grass: '#1f2a1a',
+      farm: '#171a17',
+      wet: '#152c31',
+      sand: '#322c1c',
+      res: '#22221f',
+      ind: '#242224',
+      water: '#103a53',
+      wl: '#3fa0dc',
+      wt: '#9ad6fa',
+      b: '#8f877b',
+      bo: '#b3aa9b',
+      mw: '#e05a48',
+      mwc: '#000',
+      maj: '#d9704e',
+      majc: '#000',
+      sec: '#c9973c',
+      secc: '#000',
+      min: '#8e9088',
+      minc: '#000',
+      tr: '#d9d0c0',
+      path: '#d9d0c0',
+      cyc: '#c493f0',
+      rail: '#c5c5c0',
+      num: '#b3ab9b',
+      txt: '#f6f5ee',
+      halo: '#0c0e0dee',
+      park: '#63b45c',
+      cont: '#d9854a',
+      ca: 0.6,
+      sh: 0.35
+    }
   ]
 };
-const OM_G = {zwykla: [1, 1, 1.4], turyst: [1.05, 1.03, 1.6], spokoj: [0.9, 0.95, 1], slonce: [1.3, 1.18, 2.2]}, // [grubość dróg, wielkość pisma, obwódka]
-  OM_W = {motorway: 7, trunk: 7, primary: 6.5, secondary: 6, tertiary: 5.4, minor: 4.6, service: 2.6, busway: 4, raceway: 4},
-  OM_POI = {fuel: '#b4552d', grocery: '#4f6d39', shop: '#4f6d39', place_of_worship: '#6b5a86', lodging: '#3f6f8f', campsite: '#3f6f8f', restaurant: '#b4552d', attraction: '#8a6a1f', monument: '#8a6a1f', castle: '#8a6a1f', museum: '#8a6a1f', shelter: '#7a5a36', picnic_site: '#7a5a36', drinking_water: '#2f7fa8', parking: '#3f6f8f', swimming_pool: '#2f7fa8', hospital: '#b4352d', pharmacy: '#4f6d39', fire_station: '#b4352d', police: '#3f6f8f', school: '#5d6259', railway: '#5d6259', post: '#8a6a1f'},
-  omRw = z => (z >= 19 ? 3.2 : z >= 18 ? 2.4 : z >= 17 ? 1.75 : z >= 16 ? 1.3 : z >= 15 ? 1 : z >= 14 ? 0.68 : z >= 13 ? 0.5 : z >= 12 ? 0.4 : 0.32);
+const OM_TC = {
+  red: '#d8232a',
+  blue: '#1f63c4',
+  green: '#1e8f3e',
+  yellow: '#f7cf1d',
+  black: '#1a1a1a',
+  orange: '#f08a1c',
+  purple: '#8a3fb0',
+  violet: '#8a3fb0',
+  brown: '#7a4a22',
+  white: '#ffffff',
+  pink: '#e45a9a',
+  '?': '#a0527a'
+};
+const omKol = c => OM_TC[c] || (/^#[0-9a-f]{6}$/.test(c) ? c : OM_TC['?']);
+const omInt = (a, z) => {
+  // [[z,w]...]
+  if (z <= a[0][0]) return a[0][1];
+  for (let i = 1; i < a.length; i++)
+    if (z <= a[i][0]) {
+      const t = (z - a[i - 1][0]) / (a[i][0] - a[i - 1][0]);
+      return a[i - 1][1] * Math.pow(a[i][1] / a[i - 1][1], t);
+    }
+  return a[a.length - 1][1];
+};
+const OM_RW = {
+  motorway: [
+    [8, 1.6],
+    [11, 3],
+    [13, 5],
+    [15, 9],
+    [17, 18],
+    [19, 34]
+  ],
+  trunk: [
+    [8, 1.4],
+    [11, 2.6],
+    [13, 4.6],
+    [15, 8.5],
+    [17, 17],
+    [19, 32]
+  ],
+  primary: [
+    [8, 1],
+    [11, 2.1],
+    [13, 4],
+    [15, 7.6],
+    [17, 15],
+    [19, 30]
+  ],
+  secondary: [
+    [9, 0.8],
+    [11, 1.6],
+    [13, 3.3],
+    [15, 6.6],
+    [17, 13.5],
+    [19, 28]
+  ],
+  tertiary: [
+    [10, 0.7],
+    [12, 1.5],
+    [13, 2.6],
+    [15, 5.8],
+    [17, 12],
+    [19, 25]
+  ],
+  minor: [
+    [12, 0.7],
+    [13, 1.5],
+    [14, 2.5],
+    [15, 4.2],
+    [16, 6.5],
+    [17, 10],
+    [19, 22]
+  ],
+  service: [
+    [13, 0.6],
+    [14, 1.1],
+    [15, 2],
+    [16, 3.2],
+    [17, 5.2],
+    [19, 12]
+  ]
+};
+OM_RW.busway = OM_RW.service;
+OM_RW.raceway = OM_RW.minor;
+const OM_ZN = {
+  // znaki 14×14 w kwadraciku
+  church: 'M7 2v10M4 5.5h6',
+  parking: null,
+  shop: 'M3 5h8l-.8 6H3.8zM5 5a2 2 0 0 1 4 0',
+  food: 'M5 2.5v9M3.5 2.5V5a1.5 1.5 0 0 0 3 0V2.5M9.5 11.5v-9c-1.6 1-1.6 4 0 5',
+  fuel: 'M3.5 11.5v-9h5v9M3 11.5h6M8.500 6h1.500v4.500a1 1 0 0 0 1.500 0V5L10 3.500M4.800 4.500h2.400',
+  bed: 'M2.500 4v7M2.500 9h9v2M11.500 9V7.200h-6V9M4 6.800h.1',
+  castle: 'M3 11.500V4h1.700v1.500h1.500V4h1.600v1.500h1.500V4H11v7.500zM6 11.500V9h2v2.500',
+  museum: 'M2.500 5.500 7 2.800l4.500 2.700M3.500 7v3M7 7v3M10.500 7v3M2.500 11.500h9',
+  hut: 'M2.500 7 7 3l4.500 4M3.800 6.300v5.200h6.400V6.300M6 11.500V8.500h2v3',
+  view: 'M7 7l-2.600 4.500h5.200zM3 4l1.500 1M11 4 9.500 5M7 2v1.800',
+  water: 'M7 2.500c2 2.600 3 4 3 5.600a3 3 0 0 1-6 0c0-1.600 1-3 3-5.600z',
+  plus: 'M7 3v8M3 7h8',
+  book: 'M2.500 3.500c2-.8 3.500-.5 4.500.6 1-1.100 2.500-1.400 4.500-.6v7c-2-.8-3.500-.5-4.500.6-1-1.100-2.500-1.400-4.500-.6zM7 4v7',
+  fire: 'M7 11.500a3 3 0 0 0 3-3c0-2-2-3-2-5.500C6 4 4 6 4 8.500a3 3 0 0 0 3 3z',
+  star: 'M7 2.500l1.400 3 3.100.4-2.300 2.200.6 3.200L7 9.700l-2.800 1.600.6-3.200L2.500 5.900l3.100-.4z',
+  tent: 'M2 11.500 7 3l5 8.500zM7 6.500 5 11.500M7 6.500l2 5',
+  post: 'M2.500 4h9v6.500h-9zM2.500 4 7 7.800 11.500 4',
+  train: 'M4 2.800h6v6.400H4zM4 6.200h6M5 11.500l1-2.300M9 11.500 8 9.200'
+};
+const OM_POI = {
+  place_of_worship: ['church', '#6d5a8e', 2],
+  parking: ['P', '#3b74b8', 6],
+  grocery: ['shop', '#c0662a', 5],
+  shop: ['shop', '#c0662a', 7],
+  restaurant: ['food', '#c0662a', 5],
+  fuel: ['fuel', '#c0662a', 4],
+  lodging: ['bed', '#3b74b8', 4],
+  campsite: ['tent', '#3b8a4a', 2],
+  castle: ['castle', '#8a5a2a', 1],
+  museum: ['museum', '#8a5a2a', 3],
+  monument: ['star', '#8a5a2a', 4],
+  attraction: ['star', '#8a5a2a', 2],
+  shelter: ['hut', '#8a5a2a', 1],
+  picnic_site: ['hut', '#3b8a4a', 4],
+  drinking_water: ['water', '#2b7fbd', 2],
+  hospital: ['plus', '#c8323a', 1],
+  pharmacy: ['plus', '#3b8a4a', 5],
+  fire_station: ['fire', '#c8323a', 4],
+  school: ['book', '#6b7078', 5],
+  post: ['post', '#a0761f', 6],
+  railway: ['train', '#4a4d55', 1],
+  swimming_pool: ['water', '#2b7fbd', 5]
+};
 let OM_Q = Promise.resolve(); // kafle rysowane po kolei, z oddechem – palec na mapie nie czeka
 async function omTile(cv, c, k, alive) {
   // rysuje kafel ekranowy 256 px (razy k); false = brak danych (napis „obszar niepobrany”)
@@ -49292,7 +49667,7 @@ async function omTile(cv, c, k, alive) {
     q = 2 ** (c.z - dz),
     dx = Math.floor(c.x / q),
     dy = Math.floor(c.y / q),
-    T = await omData(dz, dx, dy);
+    [T, X] = await Promise.all([omData(dz, dx, dy), tuDane(dz, dx, dy).catch(() => null)]);
   if (T && document.fonts && document.fonts.load && !OM_K.font) {
     OM_K.font = 1;
     await Promise.all(['500', '600', '700'].map(w => document.fonts.load(w + ' 12px "OMM Outfit"', 'Łó').catch(() => {})));
@@ -49306,12 +49681,314 @@ async function omTile(cv, c, k, alive) {
     const sty = omSty(),
       night = document.documentElement.classList.contains('mnight') ? 1 : 0,
       x = cv.getContext('2d');
-    if (!T) return omEmpty(x, c, k, OM_K[sty][night]), false;
-    omPaint(x, T, c, dz, dx * q, dy * q, k, sty, night);
+    if (!T) return (omEmpty(x, c, k, OM_K[sty][night]), false);
+    omPaint(x, T, c, dz, dx * q, dy * q, k, sty, night, X && {t: X.t, sh: tuCien(X, dz, dy), c: OM_K[sty][night].ca ? tuPoz(X, dz, dy, c.z) : null});
     return true;
   } finally {
     setTimeout(free);
   }
+}
+// ================= v1.67 (pkt 617): SZLAKI, RZEKI I TEREN („tur”) =================
+// Druga część mapy województwa: plik <id>-tur.pmtiles (scripts/tur.py). Wpisy: numer kafla z9 / z12 – szlaki i rzeki w kaflu,
+// 1e13 + numer kafla z8 / z10 / z12 – wysokości terenu, 2e13 + id – cały szlak albo rzeka z profilem. Cieniowanie, poziomice
+// i ich opisy liczy telefon. Szlaki i rzeki © OpenStreetMap (ODbL), teren GEDTM30 © OpenLandMap / OpenGeoHub (CC BY 4.0).
+const TU_C = new Map(), // pamięć wpisów: klucz → Promise
+  TU_D = 1e13,
+  TU_O = 2e13;
+function tuMem(k, f) {
+  let p = TU_C.get(k);
+  if (p) TU_C.delete(k);
+  else {
+    p = f();
+    p.catch(() => TU_C.delete(k));
+  }
+  TU_C.set(k, p);
+  while (TU_C.size > 72) TU_C.delete(TU_C.keys().next().value);
+  return p;
+}
+async function tuRaw(id, all) {
+  // wpis o danym numerze: z pierwszego pliku, który go ma (all – ze wszystkich)
+  await omFiles();
+  const out = [];
+  for (const r of OM_RT) {
+    const e = pmFind(r.root, id);
+    if (!e || e.id !== id) continue;
+    out.push(await omGunzip(await omRead(r.id, r.h.data + e.off, e.len)));
+    if (!all) break;
+  }
+  return out;
+}
+const tuJson = u => JSON.parse(new TextDecoder().decode(u)),
+  tuObj = id => tuMem('o' + id, async () => (q => (q ? tuJson(q) : null))((await tuRaw(TU_O + id))[0]));
+function tuKaf(z, x, y) {
+  // szlaki w kaflu: {o: {id: [rodzaj, kolor, nazwa, numer]}, t: [[[id…], [x, y…]]…], w: [[id, nazwa]…]} – współrzędne 0–8192
+  return tuMem('k' + z + '/' + x + '/' + y, async () => {
+    const L = (await tuRaw(pmId(z, x, y), true)).map(tuJson);
+    if (!L.length) return null;
+    const o = {o: {}, t: [], w: []},
+      byl = new Set();
+    for (const q of L) {
+      Object.assign(o.o, q.o);
+      for (const [i, d] of q.t) {
+        const k = i.join() + '|' + d.slice(0, 6).join() + '|' + d.length;
+        if (byl.has(k)) continue;
+        byl.add(k);
+        const P = [];
+        let a = 0,
+          b = 0;
+        for (let j = 0; j + 1 < d.length; j += 2) P.push([(a += d[j]), (b += d[j + 1])]);
+        o.t.push([i, P]);
+      }
+      for (const w of q.w || []) if (!o.w.some(v => v[0] === w[0])) o.w.push(w);
+    }
+    return o;
+  });
+}
+function tuWys(z, x, y) {
+  // wysokości 264×264 (4 px zapasu), co 0,5 m
+  return tuMem('w' + z + '/' + x + '/' + y, async () => {
+    const u = (await tuRaw(TU_D + pmId(z, x, y)))[0],
+      n = 264,
+      m = n * n;
+    if (!u || u.length !== m * 3) return null;
+    const p = new Int32Array(m),
+      o = new Float32Array(m);
+    for (let j = 0, i = 0; j < n; j++)
+      for (let c = 0; c < n; c++, i++) {
+        const v = u[i] | (u[i + m] << 8) | (u[i + 2 * m] << 16);
+        p[i] = (v & 1 ? -((v + 1) >> 1) : v >> 1) + (j ? p[i - n] : 0) + (c ? p[i - 1] : 0) - (j && c ? p[i - n - 1] : 0);
+        o[i] = p[i] / 2 - 200;
+      }
+    return o;
+  });
+}
+async function tuSiatka(dz, dx, dy, N) {
+  // wysokości w węzłach −1…N+1 kafla danych (gładka krzywa B-sklejana); poza pobranym obszarem NaN; null – brak terenu
+  const wz = dz >= 11 ? 12 : dz >= 10 ? 10 : 8,
+    f = 2 ** (wz - dz),
+    n = N + 3,
+    G = new Float32Array(n * n).fill(NaN),
+    os = d0 => {
+      // dla osi: kafel wysokości, pierwszy z 4 węzłów i ich wagi
+      const lo = Math.floor(d0 * f),
+        hi = Math.max(lo, Math.ceil((d0 + 1) * f) - 1),
+        o = [];
+      for (let i = -1; i <= N + 1; i++) {
+        const X = (d0 + i / N) * f * 256,
+          t = Math.min(hi, Math.max(lo, Math.floor(X / 256))),
+          l = X - t * 256 + 3.5,
+          a = Math.max(1, Math.min(260, Math.floor(l))),
+          r = l - a;
+        o.push([t, a - 1, (1 - r) ** 3 / 6, (3 * r ** 3 - 6 * r * r + 4) / 6, (-3 * r ** 3 + 3 * r * r + 3 * r + 1) / 6, r ** 3 / 6]);
+      }
+      return o;
+    },
+    A = os(dx),
+    B = os(dy),
+    kf = o => [...new Set(o.map(q => q[0]))];
+  let jest = false;
+  for (const ty of kf(B))
+    for (const tx of kf(A)) {
+      const W = await tuWys(wz, tx, ty);
+      if (!W) continue;
+      jest = true;
+      for (let j = 0; j < n; j++) {
+        const b = B[j];
+        if (b[0] !== ty) continue;
+        for (let i = 0; i < n; i++) {
+          const a = A[i];
+          if (a[0] !== tx) continue;
+          let s = 0;
+          for (let v = 0; v < 4; v++) {
+            const r = (b[1] + v) * 264 + a[1];
+            s += b[2 + v] * (W[r] * a[2] + W[r + 1] * a[3] + W[r + 2] * a[4] + W[r + 3] * a[5]);
+          }
+          G[j * n + i] = s;
+        }
+      }
+    }
+  return jest ? G : null;
+}
+function tuDane(dz, dx, dy) {
+  // wszystko, co „tur” ma dla kafla danych: {t: [{i, k: kolory pieszych, p, r, P, b}], w: [[id, nazwa]], o, G, N} – współrzędne 0–4096
+  if (dz < 7) return Promise.resolve(null);
+  return tuMem('d' + dz + '/' + dx + '/' + dy, async () => {
+    await omFiles();
+    if (!OM_RT.length) return null;
+    const X = {t: [], w: [], o: {}, N: dz === 14 ? 128 : 256};
+    if (dz >= 9) {
+      const tz = dz >= 11 ? 12 : 9,
+        f = 2 ** (tz - dz),
+        n = Math.max(1, f);
+      for (let a = 0; a < n; a++)
+        for (let b = 0; b < n; b++) {
+          const x = f >= 1 ? dx * f + a : Math.floor(dx * f),
+            y = f >= 1 ? dy * f + b : Math.floor(dy * f),
+            K = await tuKaf(tz, x, y);
+          if (!K) continue;
+          Object.assign(X.o, K.o);
+          K.w.forEach(w => X.w.some(v => v[0] === w[0]) || X.w.push(w));
+          const s = 4096 / 8192 / f,
+            ox = (x / f - dx) * 4096,
+            oy = (y / f - dy) * 4096;
+          for (const [i, P0] of K.t) {
+            const e = [1e9, 1e9, -1e9, -1e9],
+              P = P0.map(q => {
+                const u = q[0] * s + ox,
+                  v = q[1] * s + oy;
+                if (u < e[0]) e[0] = u;
+                if (v < e[1]) e[1] = v;
+                if (u > e[2]) e[2] = u;
+                if (v > e[3]) e[3] = v;
+                return [u, v];
+              });
+            if (e[0] > 4300 || e[2] < -200 || e[1] > 4300 || e[3] < -200) continue;
+            const pi = i.filter(q => K.o[q] && K.o[q][0] === 'p');
+            X.t.push({i, k: [...new Set(pi.map(q => K.o[q][1]).filter(Boolean))].sort(), p: pi.length, r: i.length - pi.length, P, b: e});
+          }
+        }
+    }
+    X.G = await tuSiatka(dz, dx, dy, X.N);
+    return X.G || X.t.length ? X : null;
+  });
+}
+const tuCos = (dz, dy) => 1 / Math.cosh(Math.PI * (1 - (2 * (dy + 0.5)) / 2 ** dz)); // cosinus szerokości geogr. środka kafla
+function tuCien(X, dz, dy) {
+  // cieniowanie terenu (światło głównie z północnego zachodu); na płaskim przewyższenie większe – widać dolinki i wydmy
+  if (X.sh !== undefined || !X.G) return X.sh || null;
+  const {G, N} = X,
+    n = N + 3,
+    cv = document.createElement('canvas'),
+    m = (40075016.7 / 2 ** dz / N) * tuCos(dz, dy) * 2,
+    C = Math.SQRT1_2;
+  cv.width = cv.height = N;
+  const x = cv.getContext('2d'),
+    D = x.createImageData(N, N),
+    d = D.data;
+  for (let j = 0, k = 0; j < N; j++)
+    for (let i = 0; i < N; i++, k += 4) {
+      const a = (j + 1) * n + i + 1,
+        p = G[a],
+        q = G[a + 1],
+        r = G[a + n],
+        s = G[a + n + 1];
+      let gx = (q + s - p - r) / m,
+        gy = (r + s - p - q) / m;
+      if (gx !== gx || gy !== gy) continue;
+      const e = 1.15 + 2.2 / (1 + (gx * gx + gy * gy) / 0.0016);
+      gx *= e;
+      gy *= e;
+      // jasność = iloczyn normalnej i kierunku światła (45° nad horyzontem): NW 60%, W 20%, N 20%
+      const l = C / Math.sqrt(1 + gx * gx + gy * gy),
+        v = l * (1 + 0.6 * C * (gx + gy) + 0.2 * gx + 0.2 * gy) - C,
+        t = v < 0;
+      d[k] = t ? 52 : 255;
+      d[k + 1] = t ? 44 : 252;
+      d[k + 2] = t ? 66 : 235;
+      d[k + 3] = Math.min(255, Math.abs(v) * (t ? 382 : 344));
+    }
+  x.putImageData(D, 0, 0);
+  return (X.sh = cv);
+}
+function tuPoz(X, dz, dy, z) {
+  // poziomice: [[wysokość, [[x, y]…], [x0, y0, x1, y1]]…]; zoom 12 – co 50 m, 13 – co 20 m, 14 – co 20 m (na łagodnych stokach co 10), 15+ – co 10 m
+  if (!X.G || z < 12) return null;
+  const mode = Math.min(15, z);
+  X.pz = X.pz || {};
+  if (X.pz[mode]) return X.pz[mode];
+  const {G, N} = X,
+    n = N + 3,
+    st = z >= 14 ? 10 : z === 13 ? 20 : 50,
+    m = (40075016.7 / 2 ** dz / N) * tuCos(dz, dy),
+    s8 = Math.max(1, Math.round(100 / m)),
+    sc = 4096 / N,
+    LV = new Map(), // poziom → {e: krawędź → punkt, s: krawędź → sąsiednie krawędzie}
+    lag = (i, j) => {
+      // spadek w promieniu ok. 100 m
+      const a = Math.max(0, i - s8),
+        b = Math.min(N, i + s8),
+        c = Math.max(0, j - s8),
+        d = Math.min(N, j + s8),
+        g = (u, v) => G[(v + 1) * n + u + 1];
+      return Math.hypot((g(b, j) - g(a, j)) / (b - a), (g(i, d) - g(i, c)) / (d - c)) / m;
+    };
+  for (let j = 0; j < N; j++)
+    for (let i = 0; i < N; i++) {
+      const k = (j + 1) * n + i + 1,
+        v = [G[k], G[k + 1], G[k + n + 1], G[k + n]],
+        lo = Math.min(v[0], v[1], v[2], v[3]),
+        hi = Math.max(v[0], v[1], v[2], v[3]);
+      if (!(hi > lo)) continue;
+      for (let l = Math.ceil(lo / st) * st; l < hi; l += st) {
+        if (l <= lo && l !== lo) continue;
+        if (z === 14 && l % 20 && lag(i, j) > 0.09) continue;
+        const up = v.map(q => q > l),
+          E = []; // przecięte krawędzie: 0 góra, 1 prawo, 2 dół, 3 lewo
+        for (let e = 0; e < 4; e++) if (up[e] !== up[(e + 1) % 4]) E.push(e);
+        if (!E.length) continue;
+        let q = LV.get(l);
+        if (!q) LV.set(l, (q = {e: new Map(), s: new Map()}));
+        const id = e => {
+            const w = e === 0 ? 2 * (j * (N + 1) + i) : e === 2 ? 2 * ((j + 1) * (N + 1) + i) : e === 1 ? 2 * (j * (N + 1) + i + 1) + 1 : 2 * (j * (N + 1) + i) + 1;
+            if (!q.e.has(w)) {
+              const a = v[e],
+                b = v[(e + 1) % 4],
+                t = (l - a) / (b - a);
+              q.e.set(w, [(i + (e === 0 ? t : e === 1 ? 1 : e === 2 ? 1 - t : 0)) * sc, (j + (e === 0 ? 0 : e === 1 ? t : e === 2 ? 1 : 1 - t)) * sc]);
+            }
+            return w;
+          },
+          lacz = (a, b) => {
+            a = id(a);
+            b = id(b);
+            q.s.has(a) ? q.s.get(a).push(b) : q.s.set(a, [b]);
+            q.s.has(b) ? q.s.get(b).push(a) : q.s.set(b, [a]);
+          };
+        if (E.length === 2) lacz(E[0], E[1]);
+        else {
+          // siodło – o połączeniu decyduje środek
+          const c = (v[0] + v[1] + v[2] + v[3]) / 4 > l === up[0];
+          c ? (lacz(0, 1), lacz(2, 3)) : (lacz(0, 3), lacz(1, 2));
+        }
+      }
+    }
+  const out = [];
+  for (const [l, q] of LV) {
+    const byl = new Set(),
+      idz = a => {
+        const P = [];
+        while (a !== undefined) {
+          byl.add(a);
+          P.push(q.e.get(a));
+          a = q.s.get(a).find(b => !byl.has(b));
+        }
+        return P;
+      },
+      dod = (P, kon) => {
+        if (P.length < (kon ? 3 : 12)) return; // drobne kółka i kreski to szum modelu
+        const b = [1e9, 1e9, -1e9, -1e9];
+        P.forEach(p => {
+          if (p[0] < b[0]) b[0] = p[0];
+          if (p[1] < b[1]) b[1] = p[1];
+          if (p[0] > b[2]) b[2] = p[0];
+          if (p[1] > b[3]) b[3] = p[1];
+        });
+        out.push([l, P, b]);
+      },
+      brzeg = p => p[0] < 1 || p[1] < 1 || p[0] > 4095 || p[1] > 4095;
+    for (const [a, s] of q.s)
+      if (s.length === 1 && !byl.has(a)) {
+        const P = idz(a);
+        dod(P, brzeg(P[0]) || brzeg(P[P.length - 1]));
+      }
+    for (const a of q.s.keys())
+      if (!byl.has(a)) {
+        const P = idz(a);
+        P.push(P[0]);
+        dod(P);
+      }
+  }
+  return (X.pz[mode] = out);
 }
 function omEmpty(x, c, k, K) {
   x.setTransform(k, 0, 0, k, 0, 0);
@@ -49321,7 +49998,7 @@ function omEmpty(x, c, k, K) {
   x.globalAlpha = 0.18;
   x.lineWidth = 1;
   x.beginPath();
-  for (let i = -256; i < 256; i += 32) x.moveTo(i, 256), x.lineTo(i + 256, 0);
+  for (let i = -256; i < 256; i += 32) (x.moveTo(i, 256), x.lineTo(i + 256, 0));
   x.stroke();
   x.globalAlpha = 1;
   if ((c.x + c.y) % 2) return;
@@ -49331,21 +50008,21 @@ function omEmpty(x, c, k, K) {
   x.fillText(_t('Obszar niepobrany'), 128, 124);
   x.fillText(_t('– potrzebny internet'), 128, 140);
 }
-function omPaint(x, T, c, dz, tx, ty, k, sty, night) {
+function omPaint(x, T, c, dz, tx, ty, k, sty, night, X) {
   const K = OM_K[sty][night],
-    [G, TS, CAS] = OM_G[sty],
     z = c.z,
-    S = 256 * 2 ** (z - dz), // px ekranu na kafel danych
-    u = 4096 / S, // jednostek danych na px
+    S = 256 * 2 ** (z - dz),
+    u = 4096 / S,
     ox = (c.x - tx) * 256,
     oy = (c.y - ty) * 256,
-    m = 14 * u,
+    m = 26 * u,
     vb = [ox * u - m, oy * u - m, (ox + 256) * u + m, (oy + 256) * u + m],
     F = l => (T[l] || []).filter(f => f.b[0] <= vb[2] && f.b[2] >= vb[0] && f.b[1] <= vb[3] && f.b[3] >= vb[1]);
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.fillStyle = K.bg;
   x.fillRect(0, 0, 256 * k, 256 * k);
-  x.setTransform(k / u, 0, 0, k / u, -ox * k, -oy * k);
+  const A = () => x.setTransform(k / u, 0, 0, k / u, -ox * k, -oy * k);
+  A();
   x.lineJoin = 'round';
   const path = f => {
       if (f.d) return f.d;
@@ -49354,214 +50031,962 @@ function omPaint(x, T, c, dz, tx, ty, k, sty, night) {
       return (f.d = d);
     },
     fill = (f, col) => ((x.fillStyle = col), x.fill(path(f), 'evenodd')),
-    line = (f, col, w, da) => {
+    line = (f, col, w, da, cap) => {
       x.strokeStyle = col;
       x.lineWidth = w * u;
-      x.lineCap = da ? 'butt' : 'round';
+      x.lineCap = cap || (da ? 'butt' : 'round');
       x.setLineDash(da ? da.map(v => v * u) : []);
       x.stroke(path(f));
     };
   const lu = F('landuse');
-  lu.forEach(f => /residential|industrial|commercial|retail|suburb|quarter|neighbourhood/.test(f.p.class) && fill(f, K.res));
+  lu.forEach(f => (/residential|suburb|quarter|neighbourhood/.test(f.p.class) ? fill(f, K.res) : /industrial|commercial|retail|railway/.test(f.p.class) && fill(f, K.ind)));
   F('landcover').forEach(f => fill(f, {wood: K.wood, grass: K.grass, farmland: K.farm, wetland: K.wet, sand: K.sand}[f.p.class] || K.grass));
   lu.forEach(f => /cemetery|pitch|playground/.test(f.p.class) && fill(f, K.grass));
-  if (z >= 11) F('park').forEach(f => f.t === 3 && line(f, K.park + '99', z >= 14 ? 2 : 1.2, [7, 4]));
-  F('water').forEach(f => f.t === 3 && fill(f, K.water));
-  F('waterway').forEach(f => line(f, K.wl, (f.p.class === 'river' ? 3 : 1.3) * Math.min(1.6, omRw(z) + 0.2)));
+  // rzeźba terenu
+  if (X && X.sh && z >= 8) {
+    x.save();
+    x.globalAlpha = K.sh;
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'high';
+    x.beginPath();
+    x.rect(ox * u, oy * u, 256 * u, 256 * u);
+    x.clip();
+    x.drawImage(X.sh, 0, 0, 4096, 4096);
+    x.restore();
+  }
+  // poziomice
+  if (X && X.c && X.c.length && K.ca) {
+    const cb = z >= 15 ? 50 : 100;
+    x.lineCap = 'round';
+    x.setLineDash([]);
+    for (const maj of [0, 1]) {
+      const d = new Path2D();
+      for (const [lv, P, b] of X.c) {
+        if ((lv % cb === 0) !== !!maj || b[0] > vb[2] || b[2] < vb[0] || b[1] > vb[3] || b[3] < vb[1]) continue;
+        d.moveTo(P[0][0], P[0][1]);
+        for (let i = 1; i < P.length - 1; i++) d.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2);
+        d.lineTo(P[P.length - 1][0], P[P.length - 1][1]);
+      }
+      x.globalAlpha = K.ca * (maj ? 1 : 0.68);
+      x.strokeStyle = K.cont;
+      x.lineWidth = (maj ? 1.25 : 0.65) * u;
+      x.stroke(d);
+    }
+    x.globalAlpha = 1;
+  }
+  if (z >= 11)
+    F('park').forEach(f => {
+      if (f.t !== 3) return;
+      line(f, K.park + '2e', z >= 14 ? 7 : 4);
+      line(f, K.park, z >= 14 ? 1.1 : 0.8, [8, 3, 2, 3]);
+    });
+  F('waterway').forEach(f =>
+    line(
+      f,
+      K.wl,
+      f.p.class === 'river'
+        ? omInt(
+            [
+              [9, 1],
+              [13, 2.4],
+              [16, 5]
+            ],
+            z
+          )
+        : omInt(
+            [
+              [12, 0.8],
+              [14, 1.2],
+              [17, 2.6]
+            ],
+            z
+          ),
+      f.p.intermittent ? [6, 3] : 0
+    )
+  );
+  F('water').forEach(f => {
+    if (f.t !== 3) return;
+    fill(f, K.water);
+    z >= 13 && line(f, K.wl, 0.8);
+  });
   if (z >= 14)
     F('building').forEach(f => {
       fill(f, K.b);
-      if (z >= 15) line(f, K.bo, sty === 'slonce' ? 0.9 : 0.6);
+      if (z >= 15) line(f, K.bo, 0.6);
     });
-  F('boundary').forEach(f => f.p.admin_level <= 4 && line(f, K.num, f.p.admin_level <= 2 ? 1.6 : 0.9, [8, 4, 2, 4]));
-  const rw = omRw(z) * G,
-    tr = F('transportation').filter(f => f.t === 2),
-    big = /motorway|trunk|primary/,
-    mid = /secondary|tertiary/,
-    W = f => (OM_W[f.p.class] ? Math.max(OM_W[f.p.class] * rw, 0.7) : 0),
-    foot = Math.max(0.75, Math.min(1.5, omRw(z))) * G * (sty === 'turyst' ? 1.15 : 1);
-  if (z >= 12) tr.forEach(f => W(f) && line(f, K.cas, W(f) + CAS * Math.min(1, omRw(z) + 0.2)));
+  F('boundary').forEach(f => f.p.admin_level <= 4 && (line(f, K.num + '33', 5), line(f, K.num, 1.1, [9, 3, 2, 3])));
+  const tr = F('transportation').filter(f => f.t === 2),
+    W = f => (OM_RW[f.p.class] ? omInt(OM_RW[f.p.class], z) * (f.p.ramp ? 0.6 : 1) : 0),
+    C = f =>
+      /motorway/.test(f.p.class)
+        ? ['mw', 'mwc', 6]
+        : /trunk/.test(f.p.class)
+          ? ['mw', 'mwc', 5]
+          : /primary/.test(f.p.class)
+            ? ['maj', 'majc', 4]
+            : /secondary/.test(f.p.class)
+              ? ['sec', 'secc', 3]
+              : /tertiary/.test(f.p.class)
+                ? ['sec', 'secc', 2]
+                : ['min', 'minc', /service/.test(f.p.class) ? 0 : 1];
+  const foot =
+    omInt(
+      [
+        [13, 0.75],
+        [14, 0.95],
+        [16, 1.35],
+        [18, 2]
+      ],
+      z
+    ) * (sty === 'topo' ? 1.1 : 1);
   if (z >= 13)
     tr.forEach(f => {
-      if (f.p.class === 'track') line(f, K.tr, 1.5 * foot, [7, 3]);
-      else if (f.p.class === 'path') f.p.subclass === 'cycleway' || f.p.bicycle === 'designated' ? line(f, K.cyc, 1.6 * foot, [5, 2.5]) : line(f, K.path, 1.3 * foot, [2.5, 2.5]);
+      const cl = f.p.class;
+      if (cl === 'track') {
+        if (sty === 'zwykla') line(f, K.tr, 1.5 * foot, [7, 2.5]);
+        else {
+          line(f, K.halo.slice(0, 7) + '99', 2.6 * foot);
+          line(f, K.tr, 1.35 * foot, [8, 2.2]);
+        }
+      } else if (cl === 'path') {
+        const cy = f.p.subclass === 'cycleway' || f.p.bicycle === 'designated',
+          st = f.p.subclass === 'steps';
+        if (sty !== 'zwykla') line(f, K.halo.slice(0, 7) + '88', 2.4 * foot);
+        line(f, cy ? K.cyc : K.path, (st ? 2.6 : cy ? 1.5 : 1.15) * foot, st ? [1.2, 1.2] : cy ? [5, 2] : [3.2, 2]);
+      }
     });
-  tr.forEach(f => W(f) && !big.test(f.p.class) && line(f, mid.test(f.p.class) ? K.sec : K.min, W(f)));
-  tr.forEach(f => W(f) && big.test(f.p.class) && line(f, K.maj, W(f)));
+  const rd = tr.filter(f => W(f) && (z >= 14 || f.p.class !== 'service')).sort((a, b) => C(a)[2] - C(b)[2]),
+    lay = f => (f.p.brunnel === 'bridge' ? 1 + (f.p.layer || 0) : f.p.brunnel === 'tunnel' ? -1 : 0);
+  for (const L of [-1, 0, 1]) {
+    const R = rd.filter(f => (L === 1 ? lay(f) >= 1 : lay(f) === L));
+    if (L === 1 && z >= 14)
+      R.forEach(f =>
+        line(
+          f,
+          K.txt + 'aa',
+          W(f) +
+            omInt(
+              [
+                [13, 1.6],
+                [17, 3.6]
+              ],
+              z
+            ),
+          0,
+          'butt'
+        )
+      );
+    R.forEach(f =>
+      line(
+        f,
+        K[C(f)[1]],
+        W(f) +
+          (W(f) < 1.3
+            ? 0.5
+            : omInt(
+                [
+                  [11, 0.9],
+                  [15, 1.5],
+                  [18, 2]
+                ],
+                z
+              )),
+        L === -1 ? [4, 2] : 0,
+        L === 1 ? 'butt' : 'round'
+      )
+    );
+    if (L === -1) x.globalAlpha = 0.55;
+    R.forEach(f => line(f, K[C(f)[0]], W(f)));
+    x.globalAlpha = 1;
+  }
   tr.forEach(f => {
     if (!/rail|transit/.test(f.p.class) || z < 10) return;
-    line(f, K.rail, z >= 14 ? 2.4 : 1.4);
-    if (z >= 14) line(f, K.bg, 1.2, [6, 6]);
-  });
-  // napisy
-  x.setTransform(k, 0, 0, k, -ox * k, -oy * k);
-  x.setLineDash([]);
-  x.lineCap = 'round';
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  omLabels(x, T, z, S, sty, night).forEach(o => {
-    if (o.b[0] > ox + 260 || o.b[2] < ox - 4 || o.b[1] > oy + 260 || o.b[3] < oy - 4) return;
-    if (o.r) {
-      x.beginPath();
-      x.arc(o.x, o.y, o.r, 0, 7);
-      x.fillStyle = o.c;
-      x.fill();
-      x.lineWidth = 1.4;
-      x.strokeStyle = K.halo;
-      x.stroke();
+    const tram = /tram/.test(f.p.subclass);
+    if (tram) {
+      z >= 14 &&
+        line(
+          f,
+          K.rail,
+          omInt(
+            [
+              [14, 0.6],
+              [17, 1.2]
+            ],
+            z
+          )
+        );
       return;
     }
-    x.font = o.f;
-    x.lineWidth = 3;
-    x.strokeStyle = K.halo;
-    x.fillStyle = o.c;
-    if (o.a) {
-      x.save();
-      x.translate(o.x, o.y);
-      x.rotate(o.a);
-      x.strokeText(o.s, 0, 0);
-      x.fillText(o.s, 0, 0);
-      x.restore();
-    } else {
-      x.strokeText(o.s, o.x, o.y);
-      x.fillText(o.s, o.x, o.y);
-    }
+    const w = omInt(
+      [
+        [10, 0.9],
+        [13, 1.8],
+        [15, 3],
+        [17, 4.4]
+      ],
+      z
+    );
+    line(f, K.rail, w);
+    if (z >= 13) line(f, K.halo.slice(0, 7), w - 1.2, [7, 7]);
   });
+  tr.forEach(f => f.p.class === 'aerialway' && line(f, K.txt, 1.2, 0));
+  F('aeroway').forEach(
+    f =>
+      f.t === 2 &&
+      line(
+        f,
+        K.minc,
+        f.p.class === 'runway'
+          ? omInt(
+              [
+                [11, 2],
+                [15, 16]
+              ],
+              z
+            )
+          : 2
+      )
+  );
+  // szlaki – kolorowe pasy obok siebie, na ścieżce
+  if (z >= 11 && sty !== 'zwykla' && X && X.t) {
+    const w = omInt(
+      [
+        [11, 1.3],
+        [13, 2],
+        [15, 2.9],
+        [17, 3.6]
+      ],
+      z
+    );
+    for (const {k: col, r, p, P, b} of X.t) {
+      if (b[0] > vb[2] || b[2] < vb[0] || b[1] > vb[3] || b[3] < vb[1]) continue;
+      const a = [...col.slice(0, 4).map(c => [c, 0]), ...(r && z >= 12 ? [['v', 1]] : [])];
+      if (!col.length && p && !r) a.push(['?', 0]);
+      if (!a.length) continue;
+      const N = a.length;
+      a.forEach(([cc, cy], i) => {
+        const off = (i - (N - 1) / 2) * (w + 0.5) * u,
+          d = new Path2D();
+        for (let j = 0; j < P.length; j++) {
+          const p0 = P[Math.max(0, j - 1)],
+            p1 = P[Math.min(P.length - 1, j + 1)],
+            ex = p1[0] - p0[0],
+            ey = p1[1] - p0[1],
+            l = Math.hypot(ex, ey) || 1,
+            X1 = P[j][0] - (ey / l) * off,
+            Y1 = P[j][1] + (ex / l) * off;
+          j ? d.lineTo(X1, Y1) : d.moveTo(X1, Y1);
+        }
+        x.lineCap = 'butt';
+        x.setLineDash(cy ? [7 * u, 2.5 * u] : []);
+        if ((i === 0 && !cy) || cc === 'yellow' || cc === 'white') {
+          x.strokeStyle = night ? '#00000077' : '#ffffffb0';
+          x.lineWidth = (w + 1.5) * u;
+          x.stroke(d);
+        }
+        x.strokeStyle = cy ? K.cyc : night && cc === 'black' ? '#d8d8d8' : omKol(cc);
+        x.globalAlpha = cy ? 0.8 : 0.92;
+        x.lineWidth = (cy ? w * 0.8 : w) * u;
+        x.stroke(d);
+        x.globalAlpha = 1;
+      });
+    }
+  }
+  x.setTransform(k, 0, 0, k, -ox * k, -oy * k);
+  x.setLineDash([]);
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  for (const o of omLabels(x, T, X, z, S, sty, night, K)) {
+    if (o.b[0] > ox + 262 || o.b[2] < ox - 6 || o.b[1] > oy + 262 || o.b[3] < oy - 6) continue;
+    x.save();
+    x.translate(o.x, o.y);
+    if (o.i) {
+      const r = o.sz / 2;
+      x.fillStyle = o.c;
+      x.strokeStyle = K.halo.slice(0, 7);
+      x.lineWidth = 1.3;
+      x.beginPath();
+      x.roundRect(-r, -r, 2 * r, 2 * r, 3.2);
+      x.stroke();
+      x.fill();
+      if (o.i === 'P') {
+        x.fillStyle = '#fff';
+        x.font = '700 ' + o.sz * 0.72 + 'px "OMM Outfit", sans-serif';
+        x.fillText('P', 0, 0.6);
+      } else {
+        x.scale(o.sz / 15.5, o.sz / 15.5);
+        x.translate(-7, -7);
+        x.strokeStyle = '#fff';
+        x.lineWidth = 1.35;
+        x.lineCap = x.lineJoin = 'round';
+        x.stroke(new Path2D(OM_ZN[o.i]));
+      }
+    } else if (o.m) {
+      const w = 9.5;
+      x.fillStyle = '#fff';
+      x.strokeStyle = '#0006';
+      x.lineWidth = 0.7;
+      x.beginPath();
+      x.rect(-w / 2, -w / 2, w, w);
+      x.fill();
+      x.stroke();
+      x.fillStyle = omKol(o.m);
+      x.fillRect(-w / 2, -1.6, w, 3.2);
+    } else if (o.sh) {
+      const h = o.h,
+        w = o.w;
+      x.fillStyle = o.sh;
+      x.strokeStyle = o.sh === '#ffd21f' ? '#222' : '#fff';
+      x.lineWidth = 1.1;
+      x.beginPath();
+      x.roundRect(-w / 2, -h / 2, w, h, 2.6);
+      x.fill();
+      x.stroke();
+      x.font = o.f;
+      x.fillStyle = o.sh === '#ffd21f' ? '#111' : '#fff';
+      x.fillText(o.s, 0, 0.6);
+    } else if (o.pk) {
+      x.fillStyle = o.c;
+      x.strokeStyle = K.halo;
+      x.lineWidth = 2.4;
+      x.beginPath();
+      x.moveTo(0, -5);
+      x.lineTo(5, 4);
+      x.lineTo(-5, 4);
+      x.closePath();
+      x.stroke();
+      x.fill();
+    } else {
+      if (o.a) x.rotate(o.a);
+      x.font = o.f;
+      if (o.ls) x.letterSpacing = o.ls + 'px';
+      x.lineWidth = o.hw || 3;
+      x.strokeStyle = K.halo;
+      x.fillStyle = o.c;
+      x.lineJoin = 'round';
+      o.s.split('\n').forEach((s, i, L) => {
+        const y = (i - (L.length - 1) / 2) * o.lh;
+        x.strokeText(s, 0, y);
+        x.fillText(s, 0, y);
+      });
+    }
+    x.restore();
+  }
 }
-function omLabels(x, T, z, S, sty, night) {
-  // układ napisów liczony raz na kafel danych (współrzędne px w kaflu); każdy napis mieści się w swoim kaflu,
-  // więc nic nie jest ucięte na granicy kafli ekranowych
-  const key = z + '|' + sty + '|' + night;
+function omLabels(x, T, X, z, S, sty, night, K) {
+  const key = z + '|' + sty + '|' + night + '|' + (X ? 1 : 0);
   if (T._lb.has(key)) return T._lb.get(key);
-  const K = OM_K[sty][night],
-    TS = OM_G[sty][1] * (z >= 18 ? 1.2 : z >= 17 ? 1.12 : z >= 16 ? 1.05 : 1),
-    out = [],
+  const out = [],
     box = [],
     k = S / 4096,
     by = l => T[l] || [],
+    nm = p => (LANG === 'pl' && p['name:pl']) || p.name || p['name:latin'] || '',
+    FF = '"OMM Outfit", sans-serif',
     pt = f => {
       const q = f.g[0] && f.g[0][0];
       return q && q[0] >= 0 && q[0] < 4096 && q[1] >= 0 && q[1] < 4096 ? [q[0] * k, q[1] * k] : null;
     },
-    free = (a, b, c, d) => {
-      if (a < 1 || b < 1 || c > S - 1 || d > S - 1) return false;
-      for (const q of box) if (a < q[2] && c > q[0] && b < q[3] && d > q[1]) return false;
-      box.push([a, b, c, d]);
-      return true;
-    },
-    txt = (s, a, b, fs, wt, col, clamp) => {
-      fs *= TS;
-      if (sty === 'slonce') wt = Math.min(700, wt + 200);
-      const f = wt + ' ' + fs.toFixed(1) + 'px "OMM Outfit", sans-serif';
-      x.font = f;
-      const w = x.measureText(s).width / 2 + 3,
-        h0 = fs * 0.62;
-      if (clamp) (a = Math.max(w + 1, Math.min(S - w - 1, a))), (b = Math.max(h0 + 1, Math.min(S - h0 - 1, b)));
-      if (!free(a - w, b - h0, a + w, b + h0)) return false;
-      out.push({s, x: a, y: b, f, c: col, b: [a - w, b - h0, a + w, b + h0]});
-      return true;
-    },
-    nm = p => (LANG === 'pl' && p['name:pl']) || p.name || p['name:latin'] || '';
+    hit = (a, b, c, d) => a < 1 || b < 1 || c > S - 1 || d > S - 1 || box.some(q => a < q[2] && c > q[0] && b < q[3] && d > q[1]),
+    add = (a, b, c, d) => box.push([a, b, c, d]);
   x.save();
   x.setTransform(1, 0, 0, 1, 0, 0);
-  // miejscowości
-  const PC = {continent: [0, 1, 0], country: [1, 2, 15], state: [2, 5, 12], province: [2, 5, 12], city: [3, 5, 17], town: [4, 8, 14.5], village: [5, 11, 13], suburb: [6, 12, 13], borough: [6, 12, 13], quarter: [7, 13, 12.5], neighbourhood: [8, 14, 12.5], hamlet: [7, 12, 12.5], isolated_dwelling: [9, 14, 11.5], island: [7, 12, 12]};
+  const txt = (s, a, b, fs, w, col, o = {}) => {
+    x.font = w + ' ' + fs + 'px ' + FF;
+    x.letterSpacing = (o.ls || 0) + 'px';
+    let L = [s];
+    if (o.wrap && x.measureText(s).width > o.wrap) {
+      const q = s.split(' ');
+      L = [''];
+      q.forEach(v => {
+        const t = (L[L.length - 1] + ' ' + v).trim();
+        x.measureText(t).width > o.wrap && L[L.length - 1] ? L.push(v) : (L[L.length - 1] = t);
+      });
+    }
+    if (L.length > 3) return false;
+    const W = Math.max(...L.map(s => x.measureText(s).width)),
+      lh = fs * 1.08,
+      H = L.length * lh;
+    x.letterSpacing = '0px';
+    let cy = o.dy ? b + o.dy + H / 2 : b;
+    if (o.clamp) ((a = Math.max(W / 2 + 4, Math.min(S - W / 2 - 4, a))), cy > S - H / 2 - 3 && o.dy ? (cy = b - o.dy - H / 2) : (cy = Math.max(H / 2 + 3, Math.min(S - H / 2 - 3, cy))));
+    const B = [a - W / 2 - 2, cy - H / 2 - 1, a + W / 2 + 2, cy + H / 2 + 1];
+    if (hit(...B)) return false;
+    add(...B);
+    out.push({s: L.join('\n'), x: a, y: cy, lh, f: w + ' ' + fs + 'px ' + FF, c: col, ls: o.ls, hw: o.hw, b: B});
+    return true;
+  };
+  const PC = {
+    city: [0, 4, 15],
+    town: [1, 7, 13.5],
+    village: [2, 10, 12.5],
+    suburb: [3, 11, 12],
+    quarter: [4, 13, 11.5],
+    neighbourhood: [5, 14, 11],
+    hamlet: [5, 12, 11.5],
+    isolated_dwelling: [6, 14, 10.5]
+  };
+  if (z >= 11)
+    by('mountain_peak')
+      .filter(f => /peak|saddle|volcano/.test(f.p.class) && nm(f.p))
+      .sort((a, b) => (b.p.ele || 0) - (a.p.ele || 0))
+      .forEach(f => {
+        const q = pt(f);
+        if (!q || hit(q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6)) return;
+        add(q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6);
+        out.push({pk: 1, x: q[0], y: q[1], c: sty === 'zwykla' ? K.tr : K.cont, b: [q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7]});
+        nm(f.p) && txt(nm(f.p) + (f.p.ele ? ' ' + Math.round(f.p.ele) + '\u00a0m' : ''), q[0], q[1], 11.5, 700, K.txt, {dy: 8, wrap: 96, clamp: 1});
+      });
   by('place')
     .map(f => [PC[f.p.class], f])
-    .filter(([c, f]) => c && c[2] && z >= c[1] && nm(f.p))
+    .filter(([c, f]) => c && z >= c[1] && nm(f.p))
     .sort((a, b) => a[0][0] - b[0][0] || (a[1].p.rank || 99) - (b[1].p.rank || 99))
     .forEach(([c, f]) => {
       const q = pt(f);
-      if (!q || (c[0] < 3 && z > 8) || (c[0] === 3 && z > 15)) return;
-      const fs = c[2] + (z >= 14 && c[0] < 6 ? 4 : z >= 14 ? 1.5 : 0);
-      txt(nm(f.p), q[0], q[1], Math.min(fs, 19), 600, K.txt, true);
+      if (!q) return;
+      const sub = c[0] >= 3 && c[0] <= 5 && f.p.class !== 'hamlet';
+      txt(
+        sub ? nm(f.p).toUpperCase() : nm(f.p),
+        q[0],
+        q[1],
+        (sub ? c[2] - 1.5 : c[2]) + (z >= 13 && c[0] < 3 ? 3 : z >= 14 ? 1 : 0),
+        sub ? 600 : c[0] < 2 ? 700 : 600,
+        sub ? K.txt + 'c0' : K.txt,
+        {clamp: 1, ls: sub ? 1.1 : 0, wrap: 120, hw: 3.4}
+      );
     });
-  if (z >= 11) by('mountain_peak').forEach(f => {
-    const q = pt(f);
-    if (q && nm(f.p)) txt('▲ ' + nm(f.p) + (f.p.ele ? ' ' + f.p.ele : ''), q[0], q[1], 11, 600, K.tr);
-  });
-  // punkty: sklepy, kościoły, stacje…
-  // v165: w gęstym centrum drobne punkty (sklepy, parkingi…) co najmniej `gap` px od siebie; na wsi zostają wszystkie
-  const gap = z >= 18 ? 0 : z >= 17 ? 24 : z >= 16 ? 52 : 84,
-    sm = [];
-  if (z >= 15)
-    by('poi')
-      .filter(f => OM_POI[f.p.class])
-      .sort((a, b) => (a.p.rank || 99) - (b.p.rank || 99))
-      .forEach(f => {
+  // numery dróg
+  const at0 = (L, D, v) => {
+      let i = D.findIndex(d => d >= v);
+      if (i < 1) i = 1;
+      const r = (v - D[i - 1]) / (D[i] - D[i - 1] || 1);
+      return [(L[i - 1][0] + (L[i][0] - L[i - 1][0]) * r) * k, (L[i - 1][1] + (L[i][1] - L[i - 1][1]) * r) * k];
+    },
+    len = L => {
+      const D = [0];
+      for (let i = 1; i < L.length; i++) D.push(D[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) * k);
+      return D;
+    },
+    TN = by('transportation_name'),
+    SR = new Map();
+  if (z >= 9)
+    TN.filter(f => f.p.ref && /motorway|trunk|primary|secondary/.test(f.p.class)).forEach(f =>
+      f.g.forEach(L => {
+        const D = len(L),
+          t = D[D.length - 1];
+        if (t < 40) return;
+        String(f.p.ref)
+          .split(';')
+          .slice(0, 2)
+          .forEach((s, j) => {
+            s = s.replace(/\s/g, '');
+            for (const r of [0.5, 0.25, 0.75]) {
+              const q = at0(L, D, t * r);
+              if ((SR.get(s) || []).some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < 260)) continue;
+              x.font = '700 10.5px ' + FF;
+              const w = x.measureText(s).width + 8,
+                B = [q[0] - w / 2 - 2, q[1] - 9, q[0] + w / 2 + 2, q[1] + 9];
+              if (hit(...B)) continue;
+              add(...B);
+              SR.set(s, [...(SR.get(s) || []), q]);
+              out.push({sh: /^E/.test(s) ? '#2c8a45' : /^\d{3}$/.test(s) ? '#ffd21f' : '#cf2b2f', s, x: q[0], y: q[1], w, h: 14, f: '700 10.5px ' + FF, b: B});
+              break;
+            }
+          });
+      })
+    );
+  // znaki szlaków
+  if (z >= 14 && sty !== 'zwykla' && X && X.t)
+    X.t.forEach(({k: col, P}) => {
+      if (!col.length) return;
+      const D = len(P),
+        t = D[D.length - 1];
+      for (let v = 70; v < t - 20; v += 230) {
+        const q = at0(P, D, v),
+          w = col.length * 10.5;
+        if (hit(q[0] - w / 2 - 26, q[1] - 26, q[0] + w / 2 + 26, q[1] + 26)) continue;
+        add(q[0] - w / 2, q[1] - 6, q[0] + w / 2, q[1] + 6);
+        col.forEach((c, i) => out.push({m: c, x: q[0] + (i - (col.length - 1) / 2) * 10.8, y: q[1], b: [q[0] - w, q[1] - 7, q[0] + w, q[1] + 7]}));
+      }
+    });
+  const PO = by('poi')
+      .filter(f => OM_POI[f.p.class] && (f.p.class !== 'shelter' || nm(f.p) || z >= 17 || (sty !== 'zwykla' && !by('building').length)))
+      .map(f => [OM_POI[f.p.class], f])
+      .sort((a, b) => a[0][2] - b[0][2] || (a[1].p.rank || 99) - (b[1].p.rank || 99)),
+    sm = [],
+    doPoi = (lo, hi) =>
+      PO.forEach(([d, f]) => {
+        if (d[2] < lo || d[2] > hi) return;
         const q = pt(f);
         if (!q) return;
-        const mn = /^(grocery|shop|parking|restaurant|post|pharmacy|school|lodging|railway)$/.test(f.p.class);
-        if (mn && sm.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < gap)) return;
-        if (!free(q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5)) return;
-        if (mn) sm.push(q);
-        out.push({r: z >= 17 ? 4.6 : 3.6, x: q[0], y: q[1], c: OM_POI[f.p.class], b: [q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6]});
+        if (f.p.class === 'railway' && /tram_stop|bus/.test(f.p.subclass) && z < 17) return;
+        const g = z >= 18 ? 0 : z >= 17 ? 26 : z >= 16 ? 46 : d[2] > 3 ? 90 : 64;
+        if ((d[2] > 3 || z < 17) && sm.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < g)) return;
+        const sz = z >= 17 ? 15 : 13,
+          r = sz / 2 + 1.5;
+        if (hit(q[0] - r, q[1] - r, q[0] + r, q[1] + r)) return;
+        add(q[0] - r, q[1] - r, q[0] + r, q[1] + r);
+        sm.push(q);
+        out.push({i: d[0], c: d[1], sz, x: q[0], y: q[1], b: [q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9]});
         const n = nm(f.p);
-        if (n && n.length < 30 && f.p.class !== 'parking') txt(n, q[0], q[1] + 12, 10.5, 500, K.txt);
+        if (n && n.length < 42 && d[0] !== 'P' && (z >= 16 || d[2] < 4)) txt(n, q[0], q[1], 10.5, 600, night ? K.txt + 'd8' : d[1], {dy: r + 1, wrap: 88});
       });
-  // ulice i numery dróg – wzdłuż linii, w najdłuższym kawałku; na dużym zbliżeniu powtarzane
-  const last = new Map();
-  if (z >= 11)
-    by('transportation_name')
-      .slice()
-      .sort((a, b) => (OM_W[b.p.class] || 1) - (OM_W[a.p.class] || 1))
+  if (z >= 14) doPoi(0, z >= 15 ? 3 : 1);
+  const lab = (s, L, fs, w, col, rep, o = {}) => {
+    const D = len(L),
+      t = D[D.length - 1];
+    x.font = w + ' ' + fs + 'px ' + FF;
+    const tw = x.measureText(s).width;
+    if (t < tw + 8) return 0;
+    const n = o.one ? 1 : Math.max(1, Math.round(t / rep));
+    let ok = 0;
+    for (const r of n === 1 ? [0.5, 0.3, 0.7] : Array.from({length: n}, (_, i) => (i + 0.5) / n)) {
+      const a = at0(L, D, Math.max(0, t * r - tw / 2)),
+        b = at0(L, D, Math.min(t, t * r + tw / 2)),
+        c = at0(L, D, t * r),
+        cx = (a[0] + b[0]) / 2,
+        cy = (a[1] + b[1]) / 2;
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) < tw * 0.88 || Math.hypot(c[0] - cx, c[1] - cy) > (o.sag || 4.5)) continue;
+      if ((o.last || []).some(q => Math.hypot(q[0] - cx, q[1] - cy) < rep * 0.6)) continue;
+      let an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      if (an > Math.PI / 2) an -= Math.PI;
+      if (an < -Math.PI / 2) an += Math.PI;
+      const hw = (Math.abs(Math.cos(an)) * tw) / 2 + 5,
+        hh = (Math.abs(Math.sin(an)) * tw) / 2 + 5;
+      if (hit(cx - hw, cy - hh, cx + hw, cy + hh)) continue;
+      add(cx - hw, cy - hh, cx + hw, cy + hh);
+      o.last && o.last.push([cx, cy]);
+      out.push({s, x: cx, y: cy, lh: 1, a: an || 1e-9, f: w + ' ' + fs + 'px ' + FF, c: col, hw: o.hw, b: [cx - hw, cy - hh, cx + hw, cy + hh]});
+      ok = 1;
+      if (n === 1) break;
+    }
+    return ok;
+  };
+  const la = new Map();
+  if (z >= 14)
+    TN.filter(f => nm(f.p))
+      .sort((a, b) => /minor|service|path|track/.test(a.p.class) - /minor|service|path|track/.test(b.p.class))
       .forEach(f => {
-        const s = z < 14 ? f.p.ref : nm(f.p) || f.p.ref;
-        if (!s) return;
-        const L0 = f.g.slice().sort((a, b) => b.length - a.length)[0];
-        if (!L0 || L0.length < 2) return;
-        const D = [0];
-        for (let i = 1; i < L0.length; i++) D.push(D[i - 1] + Math.hypot(L0[i][0] - L0[i - 1][0], L0[i][1] - L0[i - 1][1]) * k);
-        const tot = D[D.length - 1],
-          fs = 11 * TS,
-          fo = (sty === 'slonce' ? 700 : 500) + ' ' + fs.toFixed(1) + 'px "OMM Outfit", sans-serif';
-        x.font = fo;
-        const w = x.measureText(s).width;
-        if (tot < w + 12) return;
-        const n = Math.max(1, Math.round(tot / 420)),
-          fr = n === 1 ? [0.5, 0.3, 0.7] : Array.from({length: n}, (_, i) => (i + 0.5) / n);
-        for (const t of fr) {
-          const at = v => {
-              let i = D.findIndex(d => d >= v);
-              if (i < 1) i = 1;
-              const r = (v - D[i - 1]) / (D[i] - D[i - 1] || 1);
-              return [(L0[i - 1][0] + (L0[i][0] - L0[i - 1][0]) * r) * k, (L0[i - 1][1] + (L0[i][1] - L0[i - 1][1]) * r) * k];
-            },
-            A = at(Math.max(0, tot * t - w / 2)),
-            B = at(Math.min(tot, tot * t + w / 2)),
-            M = at(tot * t),
-            a = (A[0] + B[0]) / 2,
-            b = (A[1] + B[1]) / 2;
-          if (Math.hypot(A[0] - B[0], A[1] - B[1]) < w * 0.9 || Math.hypot(M[0] - a, M[1] - b) > 5) continue; // zakręt – napis nie leżałby na ulicy
-          if ((last.get(s) || []).some(q => Math.hypot(q[0] - a, q[1] - b) < 260)) continue;
-          let an = Math.atan2(B[1] - A[1], B[0] - A[0]);
-          if (an > Math.PI / 2) an -= Math.PI;
-          if (an < -Math.PI / 2) an += Math.PI;
-          const hw = (Math.abs(Math.cos(an)) * w) / 2 + 6,
-            hh = (Math.abs(Math.sin(an)) * w) / 2 + 6;
-          if (!free(a - hw, b - hh, a + hw, b + hh)) continue;
-          out.push({s, x: a, y: b, a: an || 1e-9, f: fo, c: K.txt, b: [a - hw, b - hh, a + hw, b + hh]});
-          last.set(s, [...(last.get(s) || []), [a, b]]);
-          if (n === 1) break;
-        }
+        const s = nm(f.p);
+        if (!la.has(s)) la.set(s, []);
+        f.g.forEach(L => lab(s, L, /primary|secondary|trunk/.test(f.p.class) ? 11.8 : 11, 600, K.txt + 'e8', 420, {last: la.get(s)}));
       });
-  if (z >= 15)
+  by('waterway')
+    .filter(f => nm(f.p) && z >= 13)
+    .forEach(f => {
+      const s = nm(f.p);
+      if (!la.has('w' + s)) la.set('w' + s, []);
+      f.g.forEach(L => lab(s, L, 11, 600, K.wt, 500, {last: la.get('w' + s), sag: 9}));
+    });
+  // opis poziomic
+  if (z >= 14 && K.ca) {
+    const lc = [];
+    ((X && X.c) || []).forEach(([lv, P]) => lv % (z >= 15 ? 50 : 100) === 0 && lab(String(lv), P, 9.6, 600, K.cont, z >= 15 ? 270 : 300, {last: lc, hw: 3.2, one: 1}));
+  }
+  if (z >= 14) doPoi(z >= 15 ? 4 : 2, z >= 15 ? 9 : z >= 14 ? 2 : 0);
+  if (z >= 16)
     by('housenumber').forEach(f => {
       const q = pt(f);
-      if (q && f.p.housenumber) txt(String(f.p.housenumber).slice(0, 8), q[0], q[1], z >= 17 ? 10 : 8.5, z >= 17 ? 500 : 400, K.num);
+      q && f.p.housenumber && txt(String(f.p.housenumber).slice(0, 8), q[0], q[1], z >= 17 ? 10 : 9, 500, K.num, {hw: 2.2});
     });
   by('water_name').forEach(f => {
     const q = f.t === 1 && pt(f);
-    if (q && nm(f.p)) txt(nm(f.p), q[0], q[1], 11, 500, K.wt);
+    q && nm(f.p) && txt(nm(f.p), q[0], q[1], 11.5, 600, K.wt, {wrap: 90});
   });
   x.restore();
   if (T._lb.size > 3) T._lb.delete(T._lb.keys().next().value);
   T._lb.set(key, out);
   return out;
 }
+// ================= v1.67 (pkt 617): DOTKNIĘCIE SZLAKU, SZCZYTU, RZEKI =================
+// Działa bez internetu na mapie offline z pobraną częścią „szlaki i teren”: cały obiekt podświetlony i karta na dole.
+var OBK = null; // {el, g: warstwa podświetlenia}
+const OB_KOL = {
+  red: _t('czerwony'),
+  blue: _t('niebieski'),
+  green: _t('zielony'),
+  yellow: _t('żółty'),
+  black: _t('czarny'),
+  orange: _t('pomarańczowy'),
+  purple: _t('fioletowy'),
+  violet: _t('fioletowy'),
+  brown: _t('brązowy'),
+  white: _t('biały'),
+  pink: _t('różowy')
+};
+function obClose() {
+  if (!OBK) return false;
+  if (OBK.g) map.removeLayer(OBK.g);
+  OBK.el.remove();
+  OBK = null;
+  document.body.classList.remove('obon');
+  return true;
+}
+function obCard(title, sub, zn) {
+  // pusta karta z nagłówkiem; zawartość dokłada wywołujący
+  obClose();
+  const el = h('div', 'obk'),
+    g = h('div', 'obg'),
+    t = h('div', 'obt');
+  if (zn) g.append(zn);
+  t.append(h('b', null, title), h('small', null, sub));
+  g.append(
+    t,
+    IB('x', () => obClose(), 'shx', _t('Zamknij'))
+  );
+  el.append(g);
+  L.DomEvent.disableClickPropagation(el);
+  document.body.append(el);
+  document.body.classList.add('obon');
+  OBK = {el, g: L.layerGroup().addTo(map)};
+  return el;
+}
+function obZnak(c, r) {
+  const e = h('span', 'obz' + (r ? ' obr' : ''));
+  e.style.setProperty('--c', omKol(c || '?'));
+  if (r)
+    e.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="15" r="3.6"/><circle cx="17.5" cy="15" r="3.6"/><path d="M6.500 15 9.500 8.500H15L17.500 15M9 10.500l3.500 4.500L15.500 9M8 8.500h3M14 6.500h2"/></svg>';
+  return e;
+}
+function obLinie(d) {
+  // geometria obiektu: [[[szer, dł]…]…]
+  return (d.g || []).map(q => {
+    let a = 0,
+      b = 0;
+    const P = [];
+    for (let i = 0; i + 1 < q.length; i += 2) P.push([(a += q[i]) / 1e5, (b += q[i + 1]) / 1e5]);
+    return P;
+  });
+}
+const obNazwa = d => (d.a && d.b && d.a !== d.b ? d.a + ' → ' + d.b : d.n || (d.o ? _t('Szlak ') + d.o : _t('Szlak bez nazwy'))),
+  obRodzaj = d => {
+    const t = d.r === 'r' ? _t('Szlak rowerowy') : _t('Szlak pieszy'),
+      k = OB_KOL[d.c];
+    return t + (k ? (LANG === 'pl' ? ' ' : ' · ') + k : '');
+  };
+function obCzas(m, up, dn, r) {
+  // pieszo: wzór szwajcarski (4 km/h, 300 m w górę i 500 m w dół na godzinę); rowerem 15 km/h i 600 m podjazdu na godzinę
+  const a = r === 'r' ? m / 15000 : m / 4000,
+    b = r === 'r' ? up / 600 : up / 300 + dn / 500,
+    t = r === 'r' ? a + b : Math.max(a, b) + Math.min(a, b) / 2;
+  return t * 3600;
+}
+const obCzasTxt = s =>
+  s < 3300 ? _t('ok. ') + Math.max(5, Math.round(s / 300) * 5) + ' min' : _t('ok. ') + (s < 36000 ? nf(Math.round(s / 360) / 10, 1).replace(/[.,]0$/, '') : Math.round(s / 3600)) + ' h';
+function obProfil(e, m, kol) {
+  // wykres wysokości: e – wysokości co równy krok, m – długość w metrach
+  const W = 340,
+    H = 88,
+    hi = Math.max(...e),
+    lo = Math.min(...e),
+    st = [10, 20, 50, 100, 200, 300, 500, 1000].find(s => (hi - lo) / s <= 3.2) || 2000,
+    a = Math.min(lo - (hi - lo) * 0.12, hi - 40),
+    b = hi + Math.max(4, (hi - lo) * 0.12),
+    X = i => 32 + ((W - 36) * i) / (e.length - 1),
+    Y = v => H - 16 - ((H - 30) * (v - a)) / (b - a),
+    d = e.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(''),
+    u = IMP ? MI : 1000,
+    D = m / u,
+    sk = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find(s => D / s <= 4.5) || 1000;
+  let g = '';
+  for (let v = Math.ceil(a / st) * st; v <= b; v += st)
+    g += `<path d="M32 ${Y(v).toFixed(1)}H${W - 4}" stroke="currentColor" stroke-opacity=".18"/><text x="28" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">${Math.round(IMP ? v * FT : v)}</text>`;
+  for (let k = 0; k <= D * 0.97; k += sk)
+    g += `<text x="${(32 + ((W - 36) * k) / D).toFixed(1)}" y="${H - 2}" text-anchor="${k ? 'middle' : 'start'}" font-size="10" fill="currentColor" opacity=".75">${nf(k, sk < 1 ? 1 : 0)}${k ? '' : IMP ? ' mi' : ' km'}</text>`;
+  const s = h('div', 'obp');
+  s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}<path d="${d}L${X(e.length - 1).toFixed(1)} ${H - 16}L32 ${H - 16}Z" fill="${kol}" opacity=".28"/><path d="${d}" fill="none" stroke="${kol}" stroke-width="2.4" stroke-linejoin="round"/><text x="35" y="${Math.max(10, Y(e[0]) - 6).toFixed(1)}" font-size="10.5" font-weight="700" fill="currentColor">${fel(e[0])}</text><text x="${W - 4}" y="${Math.max(10, Y(e[e.length - 1]) - 6).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="currentColor">${fel(e[e.length - 1])}</text></svg>`;
+  return s;
+}
+async function obSzlak(id, rev) {
+  const d0 = await tuObj(id);
+  if (!d0) return toastMsg(_t('Brak danych tego szlaku'));
+  const d = rev ? {...d0, a: d0.b, b: d0.a, e: d0.e && d0.e.slice().reverse(), u: d0.d, d: d0.u} : d0,
+    Ls = rev
+      ? obLinie(d0)
+          .map(q => q.reverse())
+          .reverse()
+      : obLinie(d0),
+    nm = obNazwa(d),
+    pelna = d.n && d.n !== nm && d.n.replace(/\s*[-–—]\s*/g, ' → ') !== obNazwa(d0) ? ' · ' + d.n : '',
+    el = obCard(nm, obRodzaj(d) + pelna, obZnak(d.c, d.r === 'r')),
+    k = omKol(d.c || '?'),
+    st = h('div', 'obl'),
+    cell = (v, t) => {
+      const q = h('div');
+      q.append(h('b', null, v), h('span', null, t));
+      st.append(q);
+    },
+    linia = (c, w, o) => L.polyline(Ls, {color: c, weight: w, opacity: o, interactive: false}).addTo(OBK.g);
+  linia('#fff', 13, 0.85);
+  linia('#1a1a1a', 8, 0.9);
+  linia(k, 5.5, 1);
+  const A = Ls[0][0],
+    B0 = Ls[Ls.length - 1],
+    Z = B0[B0.length - 1];
+  L.circleMarker(A, {radius: 6, color: '#1a1a1a', weight: 2.5, fillColor: '#fff', fillOpacity: 1, interactive: false}).addTo(OBK.g);
+  if (hav(A, Z) > 60) L.circleMarker(Z, {radius: 6, color: '#fff', weight: 2.5, fillColor: '#1a1a1a', fillOpacity: 1, interactive: false}).addTo(OBK.g);
+  cell(fkm(d.m), _t('długość'));
+  if (d.e) {
+    cell(obCzasTxt(obCzas(d.m, d.u, d.d, d.r)), d.r === 'r' ? _t('rowerem') : _t('pieszo'));
+    cell('↑ ' + fel(d.u), _t('podejścia'));
+    cell('↓ ' + fel(d.d), _t('zejścia'));
+  }
+  el.append(st);
+  if (d.e) el.append(obProfil(d.e, d.m, document.documentElement.classList.contains('dark') ? '#9cc07f' : '#4f6d39'));
+  let luka = 0;
+  for (let i = 1; i < Ls.length; i++) luka += hav(Ls[i - 1][Ls[i - 1].length - 1], Ls[i][0]);
+  if (luka > 500) el.append(h('p', 'obu', _t('Przebieg szlaku na mapie ma przerwy – razem ') + fkm(luka) + '.'));
+  const pts = Ls.flat(),
+    bt = h('div', 'obb');
+  bt.append(
+    BI('swap', _t('Odwróć'), () => obSzlak(id, !rev)),
+    BI('save', _t('Zapisz'), () => obZapiszSzlak(d, pts, nm)),
+    BI('nav', _t('Nawiguj'), () => {
+      obClose();
+      routeNavDlg({pts, name: nm, done: null, prof: null, kind: 'line'});
+    })
+  );
+  el.append(bt);
+}
+async function obZapiszSzlak(d, pts, nm) {
+  // szlak trafia do Śladów (jako ślad bez czasu, z wysokościami z mapy)
+  const lid = await trkLayerPick(_t('Gdzie w Śladach zapisać szlak?'), _t('Szlaki'));
+  if (!lid) return;
+  const l = TRK.layers.find(x => x.id === lid),
+    c = trkCatOf(l),
+    C = [0];
+  for (let i = 1; i < pts.length; i++) C.push(C[i - 1] + hav(pts[i - 1], pts[i]));
+  const all = C[C.length - 1] || 1,
+    wys = s => {
+      if (!d.e) return null;
+      const q = (s / all) * (d.e.length - 1),
+        i = Math.min(d.e.length - 2, Math.floor(q));
+      return +(d.e[i] + (d.e[i + 1] - d.e[i]) * (q - i)).toFixed(1);
+    },
+    t = {
+      id: uid(),
+      l: lid,
+      nm: nm.replace(' → ', ' – ').slice(0, 200),
+      ds: obRodzaj(d) + (d.n && d.n !== nm ? ' · ' + d.n : ''),
+      c: /^#/.test(omKol(d.c || '?')) ? omKol(d.c || '?') : undefined,
+      st: Date.now(),
+      pts: pts.map((q, i) => [q[0], q[1], wys(C[i]), 0]),
+      sg: [],
+      noTime: true,
+      up: Date.now()
+    };
+  if (l) l.vis = true;
+  if (c) c.vis = true;
+  TRK.items.push(t);
+  trkChanged();
+  obClose();
+  toastAct(_t('Zapisano szlak: ') + (c ? c.name + ' › ' : '') + (l ? l.name : ''), _t('Otwórz'), () => {
+    if (l) trkSetActive(l.id);
+    trkFocus(t);
+  });
+}
+function obNaMape(its, co) {
+  // obiekty na otwartą mapę, do aktywnej warstwy
+  const a = findL(P.active);
+  if (!a) return;
+  a.l.vis = a.g.vis = true;
+  its.forEach(it => P.items.push({id: uid(), l: P.active, o: 1, cr: Date.now(), up: Date.now(), ...it}));
+  save();
+  render();
+  obClose();
+  const t = co + _t(' – zapisano na mapie „') + P.name + '”';
+  if (viewKind() === 'trk') toastAct(t, _t('Pokaż mapę'), () => viewSetKind('map'));
+  else toastMsg(t);
+}
+async function obRzeka(id) {
+  const d = await tuObj(id);
+  if (!d) return toastMsg(_t('Brak danych tej rzeki'));
+  const Ls = obLinie(d),
+    el = obCard(d.n, (d.k === 'stream' ? _t('Potok') : d.k === 'canal' ? _t('Kanał') : _t('Rzeka')) + ' · ' + _t('cały bieg zaznaczony na mapie')),
+    st = h('div', 'obl'),
+    q = h('div'),
+    bt = h('div', 'obb');
+  L.polyline(Ls, {color: '#fff', weight: 9, opacity: 0.85, interactive: false}).addTo(OBK.g);
+  L.polyline(Ls, {color: '#1b7fc4', weight: 5, interactive: false}).addTo(OBK.g);
+  q.append(h('b', null, _t('ok. ') + fkm(d.m)), h('span', null, _t('długość')));
+  st.append(q);
+  bt.append(
+    BI('save', _t('Zapisz na mapie'), () =>
+      obNaMape(
+        Ls.map(p => ({t: 'line', p, c: '#1b7fc4', nm: d.n})),
+        d.n
+      )
+    )
+  );
+  el.append(st, bt);
+}
+function obLista(el, ids, o) {
+  ids.forEach(i => {
+    const q = o[i],
+      b = B('', () => obSzlak(i), 'obs');
+    b.append(
+      obZnak(q[1], q[0] === 'r'),
+      h('span', null, (q[2] || (q[3] ? _t('Szlak ') + q[3] : obRodzaj({r: q[0], c: q[1]}))) + (q[2] && q[3] && !q[2].includes(q[3]) ? ' (' + q[3] + ')' : '')),
+      h('i', null, '›')
+    );
+    el.append(b);
+  });
+}
+function obSzczyt(s) {
+  const el = obCard(s.nm, _t('Szczyt') + (s.ele ? ' · ' + fel(s.ele) + _t(' n.p.m.') : '')),
+    bt = h('div', 'obb');
+  L.circleMarker(s.ll, {radius: 13, color: '#fff', weight: 5, fillOpacity: 0, interactive: false}).addTo(OBK.g);
+  L.circleMarker(s.ll, {radius: 13, color: '#1a1a1a', weight: 2.5, fillOpacity: 0, interactive: false}).addTo(OBK.g);
+  if (s.ids.length) {
+    el.append(h('p', 'obu', _t('Szlaki przez szczyt')));
+    const l = h('div', 'obls');
+    obLista(l, s.ids, s.o);
+    el.append(l);
+  }
+  bt.append(
+    BI('save', _t('Zapisz'), () => obNaMape([{t: 'pin', p: [s.ll], i: ICONS['📍'] ? '📍' : pinIcon, c: curColor, nm: s.nm + (s.ele ? ' ' + fel(s.ele) : '')}], s.nm)),
+    BI('nav', _t('Nawiguj'), () => (obClose(), navStart(s.ll, s.nm)))
+  );
+  el.append(bt);
+}
+async function obSzukaj(ll) {
+  // co jest pod palcem: {szczyt, szlaki: [id], rzeka: id, o: opisy szlaków}
+  const mz = map.getZoom(),
+    z = Math.round(mz),
+    dz = z >= 14 ? 14 : Math.max(0, z - 1),
+    n = 2 ** dz,
+    w = map.project(ll, 0),
+    gx = (w.x / 256) * n,
+    gy = (w.y / 256) * n,
+    u = 4096 / (256 * 2 ** (mz - dz)), // jednostek danych na px ekranu
+    tol = (30 * u) / 4096,
+    m = (40075016.7 / n / 4096) * Math.cos((ll.lat * Math.PI) / 180), // metrów na jednostkę
+    sty = omSty(),
+    R = {szlaki: [], o: {}},
+    dl = new Map();
+  let bs = 26,
+    br = 13;
+  const seg = (P, x, y) => {
+      let b = 1e9;
+      for (let i = 1; i < P.length; i++) {
+        const [ax, ay] = P[i - 1],
+          vx = P[i][0] - ax,
+          vy = P[i][1] - ay,
+          t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
+        b = Math.min(b, Math.hypot(x - ax - t * vx, y - ay - t * vy));
+      }
+      return b;
+    },
+    kaf = [];
+  for (let x = Math.floor(gx - tol); x <= Math.floor(gx + tol); x++) for (let y = Math.floor(gy - tol); y <= Math.floor(gy + tol); y++) kaf.push([x, y]);
+  for (const [x, y] of kaf) {
+    const [T, X] = await Promise.all([omData(dz, x, y).catch(() => null), tuDane(dz, x, y).catch(() => null)]),
+      px = (gx - x) * 4096,
+      py = (gy - y) * 4096;
+    if (X) {
+      Object.assign(R.o, X.o);
+      for (const t of X.t) {
+        const d = seg(t.P, px, py) / u;
+        if (d <= 18) t.i.forEach(i => (!dl.has(i) || dl.get(i) > d) && dl.set(i, d));
+      }
+    }
+    for (const f of (T && T.mountain_peak) || []) {
+      const q = f.g[0] && f.g[0][0],
+        nm = (LANG === 'pl' && f.p['name:pl']) || f.p.name;
+      if (!q || !nm || !/peak|saddle|volcano/.test(f.p.class)) continue;
+      const d = Math.hypot(q[0] - px, (q[1] + 6 * u - py) * 0.9) / u;
+      if (d >= bs) continue;
+      bs = d;
+      const wx = ((x + q[0] / 4096) / n) * 256,
+        wy = ((y + q[1] / 4096) / n) * 256,
+        c = map.unproject(L.point(wx, wy), 0),
+        blisko = new Map(),
+        op = {},
+        t0 = 150 / m / 4096; // szlaki do 150 m od szczytu, także w sąsiednim kaflu
+      for (let a = Math.floor(x + q[0] / 4096 - t0); a <= Math.floor(x + q[0] / 4096 + t0); a++)
+        for (let b = Math.floor(y + q[1] / 4096 - t0); b <= Math.floor(y + q[1] / 4096 + t0); b++) {
+          const N = a === x && b === y ? X : await tuDane(dz, a, b).catch(() => null);
+          if (!N) continue;
+          Object.assign(op, N.o);
+          N.t.forEach(t => seg(t.P, q[0] + (x - a) * 4096, q[1] + (y - b) * 4096) * m < 150 && t.i.forEach(i => blisko.set(i, 1)));
+        }
+      R.szczyt = {nm, ele: f.p.ele ? Math.round(f.p.ele) : 0, ll: [+c.lat.toFixed(6), +c.lng.toFixed(6)], ids: [...blisko.keys()], o: op};
+    }
+    for (const f of (T && T.waterway) || []) {
+      const nm = (LANG === 'pl' && f.p['name:pl']) || f.p.name;
+      if (!nm || !X) continue;
+      const d = Math.min(...f.g.map(P => seg(P, px, py))) / u,
+        ids = X.w.filter(q => q[1] === f.p.name || q[1] === nm);
+      if (d < br && ids.length) ((br = d), (R.rzeki = ids.map(q => q[0])));
+    }
+  }
+  if (sty !== 'zwykla' && dl.size) {
+    const min = Math.min(...dl.values());
+    R.dSzlak = min;
+    R.szlaki = [...dl]
+      .filter(q => q[1] <= min + 2.5)
+      .map(q => q[0])
+      .filter(i => R.o[i]);
+  }
+  R.dSzczyt = R.szczyt ? bs : 1e9;
+  R.dRzeka = R.rzeki ? br : 1e9;
+  if (R.szczyt) R.szczyt.ids.sort((a, b) => (R.szczyt.o[a][0] > R.szczyt.o[b][0] ? 1 : -1));
+  return R;
+}
+async function obRzekaZ(ids, ll) {
+  // kilka rzek o tej samej nazwie w okolicy – ta, która płynie najbliżej dotknięcia
+  let b = null,
+    bd = Infinity;
+  for (const i of ids) {
+    const d = ids.length > 1 && (await tuObj(i)),
+      p = [ll.lat, ll.lng],
+      x = d
+        ? Math.min(
+            ...obLinie(d)
+              .flat()
+              .map(q => hav(p, q))
+          )
+        : 0;
+    if (x < bd) ((bd = x), (b = i));
+  }
+  return obRzeka(b);
+}
+async function obTap(e) {
+  // dotknięcie mapy offline; true – coś pokazano. Miejsce dotknięcia nie może zostać pod kartą – mapa podjeżdża w górę
+  const r = await obTap0(e);
+  if (OBK) {
+    const y = map.latLngToContainerPoint(e.latlng).y,
+      g = OBK.el.getBoundingClientRect().top - map.getContainer().getBoundingClientRect().top - 40;
+    if (y > g) map.panBy([0, y - g]);
+  }
+  return r;
+}
+async function obTap0(e) {
+  const byla = obClose();
+  if (!curBase || !curBase._om || NAV || TRN || map.getZoom() < 10.5) return byla;
+  let R;
+  try {
+    R = await obSzukaj(e.latlng);
+  } catch (er) {
+    diag('mapa', 'Obiekt pod palcem: ' + ((er && er.message) || er), '');
+    return byla;
+  }
+  if (mode || NAV || SPLIT || EXT) return byla;
+  if (R.szczyt && (R.dSzczyt < 13 || !R.szlaki.length)) return (obSzczyt(R.szczyt), true);
+  if (R.szlaki.length && R.dSzlak <= R.dRzeka + 4) {
+    if (R.szlaki.length === 1) return (await obSzlak(R.szlaki[0]), true);
+    const el = obCard(_t('Który szlak?'), _t('Tędy biegnie kilka szlaków')),
+      l = h('div', 'obls');
+    obLista(l, R.szlaki, R.o);
+    el.append(l);
+    return true;
+  }
+  if (R.rzeki) return (await obRzekaZ(R.rzeki, e.latlng), true);
+  return byla;
+}
 // ---- menu Podkład: wygląd i pobrane obszary ----
 function omSwatch(sty) {
-  // mała próbka wyglądu: las, woda, droga, ścieżka
+  // mała próbka wyglądu: las, woda, poziomice, droga, szlak
   const c = document.createElement('canvas'),
     K = OM_K[sty][document.documentElement.classList.contains('mnight') ? 1 : 0],
     x = c.getContext('2d');
@@ -49569,23 +50994,33 @@ function omSwatch(sty) {
   x.fillStyle = K.bg;
   x.fillRect(0, 0, 68, 68);
   x.fillStyle = K.wood;
-  x.fillRect(0, 0, 68, 30);
+  x.fillRect(0, 0, 68, 32);
+  if (K.ca) {
+    x.strokeStyle = K.cont;
+    x.globalAlpha = K.ca;
+    x.lineWidth = sty === 'topo' ? 2 : 1.4;
+    for (const r of [10, 19, 28, 37]) {
+      x.beginPath();
+      x.arc(56, 6, r, 0, 7);
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
   x.fillStyle = K.water;
   x.beginPath();
-  x.arc(12, 60, 20, 0, 7);
+  x.arc(10, 62, 18, 0, 7);
   x.fill();
-  const l = (col, w, d, y0, y1) => {
+  const l = (col, w, y0, y1) => {
     x.strokeStyle = col;
     x.lineWidth = w;
-    x.setLineDash(d);
     x.beginPath();
     x.moveTo(-4, y0);
     x.lineTo(72, y1);
     x.stroke();
   };
-  l(K.cas, 13, [], 40, 26);
-  l(K.sec, 9, [], 40, 26);
-  l(K.path, 3, [6, 5], 6, 18);
+  l(K.majc, 13, 46, 34);
+  l(K.maj, 9, 46, 34);
+  if (sty !== 'zwykla') l(OM_TC.red, 5, 10, 22);
   return c;
 }
 function omRow() {
@@ -49600,7 +51035,9 @@ function omRow() {
     b.append(omSwatch(k), h('span', null, t));
     g.append(b);
   });
-  w.append(g, BI('dl', _t('Pobrane obszary…'), () => (($('bmenu').style.display = 'none'), omDlg())));
+  const mt = omMeta(),
+    bez = Object.keys(mt).some(k => !mt[k].tur); // mapa sprzed v1.67 – szlaki i teren do dociągnięcia
+  w.append(g, BI('dl', bez ? _t('Pobierz szlaki i poziomice…') : _t('Pobrane obszary…'), () => (($('bmenu').style.display = 'none'), omDlg())));
   return w;
 }
 const omMB = b => Math.max(1, Math.round(b / 1048576)) + ' MB';
@@ -49613,29 +51050,53 @@ async function omSpis() {
   const j = typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
   return ((j && j.mapy) || []).filter(m => m && OM_N[m.id] && /^[0-9a-f]{64}$/.test(m.sha256) && m.bajty > 0);
 }
+function omBrak(m, inst) {
+  // które części mapy trzeba pobrać: {base, tur, bajty}
+  const mt = omMeta()[m.id] || {},
+    tu = m.tur && /^[0-9a-f]{64}$/.test(m.tur.sha256) && m.tur.bajty > 0 ? m.tur : null,
+    base = !inst[m.id] || (!!mt.sha256 && mt.sha256 !== m.sha256),
+    tur = !!tu && (!inst[m.id + '-tur'] || mt.tur !== tu.sha256);
+  return {base, tur, bajty: (base ? m.bajty : 0) + (tur ? tu.bajty : 0)};
+}
 async function omGet(m) {
   // pobranie mapy w tle – okno można zamknąć, postęp zostaje w oknie i na dole ekranu
+  // v1.67: mapa ma dwie części (podkład; szlaki i teren) – pobierane po kolei, tylko te, których brakuje albo są nowsze
   const P0 = omPlug();
   if (!P0 || OM_DL) return;
+  const inst = {};
+  try {
+    ((await P0.list()).maps || []).forEach(q => (inst[q.id] = q));
+  } catch (e) {}
+  const br = omBrak(m, inst);
+  if (!br.bajty) return;
   try {
     const c = navigator.connection;
-    if (c && c.type === 'cellular' && !(await askYes(_t('Telefon korzysta z internetu komórkowego. Pobrać ') + omMB(m.bajty) + '?', _t('Pobierz')))) return;
+    if (c && c.type === 'cellular' && !(await askYes(_t('Telefon korzysta z internetu komórkowego. Pobrać ') + omMB(br.bajty) + '?', _t('Pobierz')))) return;
   } catch (e) {}
-  OM_DL = {id: m.id, done: 0, total: m.bajty};
+  OM_DL = {id: m.id, done: 0, total: br.bajty};
   if (OM_DRAW) OM_DRAW();
-  let ls = null;
+  let ls = null,
+    przed = 0;
   try {
     ls = await P0.addListener('postep', e => {
       if (!OM_DL) return;
-      Object.assign(OM_DL, e);
+      Object.assign(OM_DL, {done: przed + (+e.done || 0), check: !!e.check});
       if (OM_DRAW) OM_DRAW(true);
     });
-    await P0.download({id: m.id, sha256: m.sha256, bytes: m.bajty});
-    omMetaSet({...omMeta(), [m.id]: {sha256: m.sha256, data: m.data, bajty: m.bajty, granica: m.granica}});
-    OM_R = null;
-    OM_T.clear();
-    omRedraw();
-    diag('mapa', 'Mapa offline pobrana: ' + m.id, omMB(m.bajty) + ' · ' + m.data);
+    const stary = omMeta()[m.id] || {};
+    if (br.base) {
+      await P0.download({id: m.id, sha256: m.sha256, bytes: m.bajty});
+      omMetaSet({...omMeta(), [m.id]: {sha256: m.sha256, data: m.data, bajty: m.bajty, granica: m.granica, ...(stary.tur ? {tur: stary.tur} : {})}});
+      przed = m.bajty;
+      omReset();
+    }
+    if (br.tur) {
+      await P0.download({id: m.id + '-tur', sha256: m.tur.sha256, bytes: m.tur.bajty});
+      const o = omMeta();
+      omMetaSet({...o, [m.id]: {...(o[m.id] || {}), data: m.data, tur: m.tur.sha256}});
+    }
+    omReset();
+    diag('mapa', 'Mapa offline pobrana: ' + m.id + (br.base ? '' : ' (szlaki i teren)'), omMB(br.bajty) + ' · ' + m.data);
     if (curBase && curBase._om) toastMsg(_t('Mapa pobrana: ') + OM_N[m.id] + _t('. Działa już bez internetu.'));
     else toastAct(_t('Mapa pobrana: ') + OM_N[m.id], _t('Pokaż ją'), () => setBase('Mapa offline'));
   } catch (e) {
@@ -49670,14 +51131,16 @@ async function omDlg() {
       }
     }
     w.innerHTML = '';
-    w.append(h('p', null, _t('Mapa zapisana w telefonie działa bez internetu. Miejsca spoza pobranego obszaru doczytują się z sieci.')));
+    w.append(h('p', null, _t('Mapa zapisana w telefonie działa bez internetu – ze szlakami, poziomicami i rzeźbą terenu. Miejsca spoza pobranego obszaru doczytują się z sieci (bez szlaków i poziomic).')));
     if (!P0) return void w.append(h('p', null, _t('Pobieranie działa w aplikacji na telefonie (od wersji v164).')));
-    const ids = [...new Set([...(L0 || []).map(m => m.id), ...Object.keys(inst)])];
+    const ids = [...new Set([...(L0 || []).map(m => m.id), ...Object.keys(inst).filter(k => !/-tur$/.test(k))])];
     ids.forEach(id => {
       const m = (L0 || []).find(q => q.id === id),
         on = inst[id],
         mt = omMeta()[id],
-        fresh = on && m && mt && mt.sha256 !== m.sha256,
+        tu = inst[id + '-tur'],
+        br = m ? omBrak(m, inst) : null,
+        fresh = on && br && (br.base || br.tur),
         c = h('div', 'omreg'),
         bs = h('div', 'ombts');
       c.append(h('b', null, OM_N[id] || id));
@@ -49687,25 +51150,24 @@ async function omDlg() {
         c.append(h('small', 'omps'), pr);
         bs.append(BI('x', _t('Przerwij'), () => P0.cancel()));
       } else if (on) {
-        c.append(h('small', null, _t('W telefonie · ') + omMB(on.bytes) + (mt && mt.data ? _t(' · dane z ') + new Date(mt.data).toLocaleDateString(LOC) : '')));
-        if (fresh) bs.append(BI('restore', _t('Pobierz nowszą') + ' (' + omMB(m.bajty) + ')', () => omGet(m), 'okb'));
+        c.append(h('small', null, _t('W telefonie · ') + omMB(on.bytes + (tu ? tu.bytes : 0)) + (mt && mt.data ? _t(' · dane z ') + new Date(mt.data).toLocaleDateString(LOC) : '')));
+        if (fresh) bs.append(BI(tu || br.base ? 'restore' : 'dl', (tu || !br.tur ? _t('Pobierz nowszą') : br.base ? _t('Pobierz nowszą ze szlakami') : _t('Dociągnij szlaki i poziomice')) + ' (' + omMB(br.bajty) + ')', () => omGet(m), 'okb'));
         if (!(curBase && curBase._om)) bs.append(BI('layer', _t('Włącz mapę'), () => (setBase('Mapa offline'), draw()), fresh ? '' : 'okb'));
         bs.append(
           BI('del', _t('Usuń'), async () => {
             if (!(await askYes(_t('Usunąć mapę „') + (OM_N[id] || id) + _t('” z telefonu? Możesz ją pobrać ponownie.'), _t('Usuń'), true))) return;
             await P0.remove({id});
+            await P0.remove({id: id + '-tur'}).catch(() => {});
             const o = omMeta();
             delete o[id];
             omMetaSet(o);
-            OM_R = null;
-            OM_T.clear();
-            omRedraw();
+            omReset();
             await files();
             draw();
           }, 'danger')
         );
       } else {
-        c.append(h('small', null, omMB(m.bajty) + _t(' · dane z ') + new Date(m.data).toLocaleDateString(LOC)));
+        c.append(h('small', null, omMB(br.bajty) + _t(' · dane z ') + new Date(m.data).toLocaleDateString(LOC)));
         bs.append(BI('dl', _t('Pobierz'), () => omGet(m), 'okb'));
       }
       c.append(bs);
@@ -52477,6 +53939,7 @@ function navCardUpd(main) {
   if (NAV.etv.textContent !== v) NAV.etv.textContent = v;
   if (NAV.ets.textContent !== t) NAV.ets.textContent = t;
   NAV.etv.parentNode.hidden = !v;
+  navCelShow();
   navLocUpd();
 }
 // v142 (pkt 483): miejscowość (miasto · dzielnica albo wieś) – co ok. 1 km albo 3 min, z pamięci podręcznej placeAt
@@ -52867,6 +54330,39 @@ function navCamPlace(me) {
   if (!sv || !W || !H) return;
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
   sv.querySelector('path').setAttribute('d', `M${R} 0H${W - R}A${R} ${R} 0 0 1 ${W} ${R}V${H - R}A${R} ${R} 0 0 1 ${W - R} ${H}H${R}A${R} ${R} 0 0 1 0 ${H - R}V${R}A${R} ${R} 0 0 1 ${R} 0Z`);
+}
+// v1.67 (pkt 615): „flaga · cel” pod kartą przez całą jazdę; ustępuje tylko niebieskiej tablicy przed skrętem
+function navCelShow() {
+  const me = NAV;
+  if (!me || !me.card || !me.card.isConnected) return;
+  let el = me.celEl;
+  const nm = me.celTx || (me.name && me.name !== _t('punkt') ? me.name : '');
+  if (!nm && !me.celQ) {
+    // cel bez nazwy – adres miejsca
+    me.celQ = 1;
+    placeAt(me.to[0], me.to[1])
+      .then(() => {
+        const a = GEOA.get(me.to[0].toFixed(3) + ',' + me.to[1].toFixed(3)) || {},
+          t = a.city || a.town || a.village || a.hamlet || a.municipality || '';
+        me.celTx = [t, a.road].filter(Boolean).join(', ');
+        if (NAV === me) navCelShow();
+      })
+      .catch(() => {});
+  }
+  if (!el) {
+    el = me.celEl = h('div', 'ncel');
+    el.innerHTML = ico('ffin', 14) + '<span></span>';
+    me.card.append(el);
+  }
+  const sp = el.querySelector('span');
+  if (sp.textContent !== nm) sp.textContent = nm;
+  el.hidden = !nm || !!(me.znEl && me.znEl.classList.contains('on'));
+  const tp = me.top.getBoundingClientRect(),
+    cr = me.card.getBoundingClientRect(),
+    l = Math.round((tp.width ? tp.right - cr.left : 8) + 10) + 'px',
+    t = me.card.offsetHeight + 6 + 'px';
+  if (el.style.left !== l) el.style.left = l;
+  if (el.style.top !== t) el.style.top = t;
 }
 function navLocShow() {
   if (!NAV || !NAV.loc) return;
@@ -53518,6 +55014,7 @@ function navZnShow() {
 function navManDraw() {
   navManDraw0();
   navZnShow();
+  navCelShow();
 }
 function navManDraw0() {
   // v93: kafelek u góry – strzałka następnego manewru i odległość do niego (po ostatnim – flaga mety);
@@ -53689,13 +55186,87 @@ function memTrim(why, hard) {
 }
 // v147 (pkt 517): po wybudzeniu ekranu / powrocie do OMM w nawigacji mapa od razu ustawiona i z kaflami – kamera na
 // ostatniej pozycji z kierunkiem (bez animacji), przeliczony rozmiar mapy, warstwa bez kafli w widoku – przerysowana
+// v1.67 (pkt 614): mapa zostawała rozmyta mimo zasięgu – serwer nie odpowiedział na część kafli (zanik sieci w ruchu),
+// a przeglądarka czekała na nie bez końca; pomagało dopiero oddalenie i przybliżenie. Co 4 s: kafel bez odpowiedzi od 8 s
+// albo zakończony błędem jest pobierany ponownie, a warstwa, która została na innym zbliżeniu niż mapa – ustawiana od nowa.
+const KAF_T = 8000;
+function kafStan(l) {
+  // kafle warstwy w bieżącym zbliżeniu: {n, ok, zle: [kafle do ponowienia]}
+  const r = {n: 0, ok: 0, zle: []},
+    now = Date.now();
+  Object.values(l._tiles || {}).forEach(t => {
+    if (!t.current || t.coords.z !== l._tileZoom) return;
+    const el = t.el;
+    r.n++;
+    if (t.loaded && !el._zly) return void r.ok++;
+    if (el.tagName !== 'IMG' || el._nat || !el.src) return;
+    if (now - (el._od || (el._od = now)) >= KAF_T * Math.min(4, 1 + (el._pon || 0) / 2)) r.zle.push(t);
+  });
+  return r;
+}
+function kafPilnuj(all) {
+  if (document.hidden || navigator.onLine === false) return 0;
+  let ile = 0;
+  try {
+    map.eachLayer(l => {
+      if (!(l instanceof L.TileLayer) || !l._map || l._tileZoom === undefined) return;
+      // warstwa na innym zbliżeniu niż mapa (dwa sprawdzenia z rzędu, bez ruchu palcem i animacji)
+      const z = map.getZoom(),
+        o = l.options,
+        chce = l._clampZoom(Math.round(z)),
+        poza = (o.maxZoom !== undefined && chce > o.maxZoom) || (o.minZoom !== undefined && chce < o.minZoom);
+      if (!poza && !map._animatingZoom && chce !== l._tileZoom) {
+        l._inny = (l._inny || 0) + 1;
+        if (l._inny >= 2) {
+          l._inny = 0;
+          l._resetView();
+          diag('mapa', 'Warstwa została na innym zbliżeniu – ustawiona od nowa', l._tileZoom + ' → ' + chce);
+          return;
+        }
+      } else l._inny = 0;
+      kafStan(l).zle.forEach(t => {
+        const el = t.el;
+        el._pon = (el._pon || 0) + 1;
+        if (el._pon > (el._zly ? 4 : 12) && !all) return; // serwer naprawdę nie ma tego kafla
+        el._od = Date.now();
+        el._zly = 0;
+        const src = el.src.replace(/([?&])_r=\d+/, '').replace(/[?&]$/, '');
+        el.src = src + (src.includes('?') ? '&' : '?') + '_r=' + (20 + el._pon);
+        ile++;
+      });
+    });
+  } catch (e) {}
+  if (ile) diag('mapa', 'Kafle bez odpowiedzi – pobieram ponownie', String(ile));
+  return ile;
+}
+const kafDodaj = l => {
+  if (!(l instanceof L.TileLayer) || l._pil) return;
+  l._pil = 1;
+  l.on('tileloadstart', q => {
+    if (!q.tile) return;
+    q.tile._od = Date.now();
+    q.tile._zly = 0;
+  });
+  l.on('tileload', q => q.tile && (q.tile._zly = 0));
+  l.on('tileerror', q => q.tile && (q.tile._zly = 1));
+};
+map.on('layeradd', e => kafDodaj(e.layer));
+map.eachLayer(kafDodaj);
+setInterval(kafPilnuj, 4000);
+window.addEventListener('online', () => setTimeout(() => kafPilnuj(true), 1500));
 function navTilesOk() {
   let ok = true;
   try {
     map.eachLayer(l => {
       if (!(l instanceof L.GridLayer) || l instanceof L.GeoJSON) return;
-      const t = Object.values(l._tiles || {});
-      if (!t.some(x => x.loaded)) ok = false;
+      // v1.67: w podkładzie liczą się kafle w bieżącym zbliżeniu – pojedynczy stary (rozmyty) już nie wystarcza
+      if (l !== curBase) {
+        const t = Object.values(l._tiles || {});
+        if (t.length && !t.some(x => x.loaded)) ok = false;
+        return;
+      }
+      const s = kafStan(l);
+      if (!s.n || s.ok < s.n * 0.6) ok = false;
     });
   } catch (e) {}
   return ok;
@@ -53718,8 +55289,11 @@ function navRefresh(why) {
     if (navTilesOk()) return;
     if (n === 0) toastMsg(_t('Odświeżam mapę…'));
     map.eachLayer(l => {
-      if (l instanceof L.GridLayer && !Object.values(l._tiles || {}).some(x => x.loaded) && l.redraw) l.redraw();
+      if (!(l instanceof L.GridLayer) || !l.redraw) return;
+      const s = kafStan(l);
+      if (!s.ok && n > 0) l.redraw(); // v1.67: najpierw chwila na wczytanie, potem od nowa
     });
+    kafPilnuj();
     diag('nawigacja', _t('Mapa bez kafli po powrocie – przerysowanie'), why + ' #' + (n + 1));
     if (++n < 3) navRefresh.t = setTimeout(chk, 2500);
   };
@@ -67426,7 +69000,6 @@ function settingsDlg(keep, old) {
     ['book', _t('Pomoc'), () => (fin(), aboutDlg('start'))],
     ['play', _t('Samouczek'), () => (fin(), tutStart())],
     ['note', _t('Zgłoś'), () => (fin(), reportDlg())],
-    ...(APP_COFFEE ? [['coffee', _t('Wesprzyj'), () => extOpen(APP_COFFEE)]] : [])
   ].forEach(([ik, t, fn]) => ar.append(BI(ik, t, fn)));
   ab.append(ah, ar);
   const idz = (k, top) => {
@@ -67539,6 +69112,7 @@ if (plug('App'))
     if ($('sheet').style.display === 'flex')
       return TSEL && TAB === 'slady' ? $('tsx').click() : $('closes').click(); // najpierw wyjście z zaznaczania
     if (map._popup && map.hasLayer(map._popup)) return map.closePopup();
+    if (obClose()) return; // v1.67: karta szlaku / szczytu / rzeki
     if (TUT) return tutStop();
     if (ANIM) return animStop();
     if (NAV) return navAskStop();
