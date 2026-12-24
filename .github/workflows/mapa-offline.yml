@@ -98,7 +98,7 @@ jobs:
           osmium tags-filter -o t.osm.pbf p.osm.pbf r/route=hiking,foot,walking,bicycle,mtb r/type=waterway w/waterway=river,stream,canal n/place n/natural=peak,saddle n/railway=station,halt n/tourism=alpine_hut
           rm p.osm.pbf; ls -la t.osm.pbf
       - name: Wysokości (Polska, 60 m)
-        run: timeout 1500 gdal_translate -q -unscale -ot Float32 -projwin 14.0 54.95 24.3 48.9 -tr 0.0007 0.0007 -r average -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w60.tif && ls -la w60.tif
+        run: timeout 1500 gdal_translate -q -ot Float32 -projwin 14.0 54.95 24.3 48.9 -tr 0.0007 0.0007 -r average -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w60.tif && ls -la w60.tif
       - name: Obiekty
         run: ~/v/bin/python scripts/tur.py obiekty t.osm.pbf w60.tif obiekty.pkl && ls -la obiekty.pkl
       - name: Przekaż
@@ -137,7 +137,7 @@ jobs:
           curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o g.poly "https://download.geofabrik.de/europe/poland/$WOJ.poly"
           python3 scripts/granica.py g.poly > g.json
           OKNO=$(python3 -c "import json; g=json.load(open('g.json')); x=[p[0] for p in g]; y=[p[1] for p in g]; print(min(x)-.15, max(y)+.1, max(x)+.15, min(y)-.1)")
-          timeout 1800 gdal_translate -q -unscale -ot Float32 -projwin $OKNO -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w30.tif && ls -la w30.tif
+          timeout 1800 gdal_translate -q -ot Float32 -projwin $OKNO -co COMPRESS=DEFLATE -co TILED=YES "/vsicurl/$TEREN" w30.tif && ls -la w30.tif
           ~/v/bin/python scripts/tur.py wojew obiekty.pkl w30.tif g.json "$WOJ-tur.pmtiles"
           ls -la "$WOJ-tur.pmtiles"
       - name: Przekaż plik

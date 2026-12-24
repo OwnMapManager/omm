@@ -236,8 +236,10 @@ def obiekty(pbf, tif, wyn):
         nm = (t.get('name') or '').strip()
         a, b = (t.get('from') or '').strip(), (t.get('to') or '').strip()
         if not (a and b):
-            q = re.split(r'\s+(?:-|–|—|->|→|=>)\s+', re.sub(r'\s*\([^)]*\)\s*$', '', re.sub(r'^[^:]{3,40}:\s*', '', nm)))
+            q = re.split(r'\s+(?:-|–|—|->|→|=>)\s+', re.sub(r'\s*\([^)]*\)\s*$', '', re.sub(r'^([^:]{3,40}:|\[[^\]]*\])\s*', '', nm)))
             a, b = (q[0].strip(), q[-1].strip()) if len(q) > 1 else ('', '')
+            if any(re.search(r'\b(część|part|etap|odcinek|szlak|szlakiem|trasa|ścieżka|route|euroroute|droga|pętla)\b|["„”]', x, re.I) or not (x[:1].isupper() or x[:1].isdigit()) for x in (a, b)):
+                a, b = '', ''  # to nie są nazwy miejsc
         if a and b and a != b:
             # czy przebieg zaczyna się przy „skąd”? (nazwy miejscowości, szczytów i stacji przy końcach)
             def bl(txt, p):
