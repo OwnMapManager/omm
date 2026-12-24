@@ -9,8 +9,9 @@ export const AKTUALIZUJ = process.argv.includes('--aktualizuj');
 
 // Strona testowa: biblioteki z node_modules zamiast CDN, bez CSP (plik lokalny). Mapa nie pobiera kafli (blokada sieci
 // w run.mjs) – zrzuty ekranu są powtarzalne.
-export function zbudujStrone() {
+export function zbudujStrone(o = {}) {
   let h = fs.readFileSync(path.join(ROOT, 'app/omm.html'), 'utf8');
+  if (o.sklep) h = h.replace('const SKLEP = false;', 'const SKLEP = true;'); // 616: wersja do Google Play
   const nm = 'file://' + path.join(ROOT, 'node_modules');
   h = h.replace(/<link rel="stylesheet" href="https:\/\/cdnjs[^>]*>/, `<link rel="stylesheet" href="${nm}/leaflet/dist/leaflet.css">`);
   h = h.replace(/<script src="https:\/\/cdnjs[^>]*><\/script>/, `<script src="${nm}/leaflet/dist/leaflet.js"></script>`);

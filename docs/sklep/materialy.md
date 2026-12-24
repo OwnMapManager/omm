@@ -1,0 +1,112 @@
+# Google Play – materiały do konsoli (pkt 616)
+
+Aplikacja: `io.github.ownmapmanager.omm`. Plik AAB: workflow „Wersja do Google Play” (`sklep.yml`) → wydanie `sklep`.
+Czym różni się od APK: `const SKLEP` w `app/omm.html` (bez nieoficjalnych map Google, bez linków do wpłat, link do sklepu zamiast APK).
+
+## Podpis (WAŻNE)
+Przy pierwszym wgraniu w „Integralność aplikacji / Podpisywanie aplikacji przez Google Play” **nie** przyjmować klucza
+wygenerowanego przez Google, tylko wybrać własny klucz (obecny klucz OMM „omm2”). Inaczej wersja ze sklepu i wersja z GitHuba
+nie będą się nawzajem aktualizować. Android 7–8: APK z GitHuba jest tam podpisany starszym kluczem – przejście wymaga ponownej instalacji.
+
+## Karta w sklepie – polski
+**Nazwa (≤ 30):** OMM – Twój notes na mapie
+
+**Krótki opis (≤ 80):** Rysuj, mierz, zapisuj miejsca i ślady GPS. Dane zostają w telefonie.
+
+**Pełny opis:**
+OMM (Own Map Manager) to prywatny notes na mapie. Zapisujesz miejsca, rysujesz pola i linie, mierzysz, nagrywasz ślady i prowadzisz się do celu. Bez konta, bez reklam i bez śledzenia.
+
+NOTES NA MAPIE
+• Punkty z ikoną, opisem i zdjęciami, ułożone w mapy i warstwy
+• Rysowanie pól, linii i okręgów z podpisem powierzchni i długości
+• Pomiar odległości i powierzchni, także z narożników z GPS
+• Obrys działki ewidencyjnej w Polsce jako gotowe pole
+
+ŚLADY I TRENING
+• Nagrywanie trasy także przy zgaszonym ekranie
+• Długość, czas, prędkość i profil wysokości
+• Bieg, marsz, rower i inne aktywności
+
+NAWIGACJA I TRASY
+• Pieszo, rowerem i autem, z komunikatami głosowymi
+• Własne profile rowerowe i pętle po okolicy
+• Tablice z kierunkiem i pasami oraz trasy bez płatnych dróg
+
+MAPY
+• OpenStreetMap, mapy turystyczne, ortofotomapa i mapy Geoportalu
+• Szlaki, ochrona przyrody, mapy leśne
+• Mapa bez internetu dla wybranych województw
+
+TWOJE DANE SĄ TWOJE
+• Wszystko zapisuje się w telefonie
+• Kopia zapasowa tam, gdzie wskażesz, także zaszyfrowana hasłem
+• Eksport i import GPX, KML i GeoJSON
+• Otwarty kod źródłowy
+
+Mapy internetowe, trasy, wyszukiwanie i pogoda wymagają internetu. Dane map pochodzą od społeczności OpenStreetMap i urzędów i mogą zawierać błędy. W drodze pierwszeństwo mają znaki i przepisy.
+
+## Karta w sklepie – angielski
+**Title:** OMM – Your notes on a map
+
+**Short description:** Draw, measure, save places and record GPS tracks. Data stays on your phone.
+
+**Full description:**
+OMM (Own Map Manager) is a private notebook on a map. Save places, draw areas and lines, measure, record tracks and navigate. No account, no ads, no tracking.
+
+NOTES ON A MAP
+• Points with icons, descriptions and photos, organised in maps and layers
+• Areas, lines and circles labelled with size and length
+• Distance and area measurement, also from GPS corners
+• Land parcel outlines in Poland as ready-made areas
+
+TRACKS AND WORKOUTS
+• Recording also with the screen off
+• Distance, time, speed and elevation profile
+• Running, walking, cycling and more
+
+NAVIGATION AND ROUTES
+• On foot, by bike and by car, with voice prompts
+• Own cycling profiles and round trips
+• Direction signs, lane arrows and toll-free routes
+
+MAPS
+• OpenStreetMap, tourist maps and Polish Geoportal imagery
+• Trails, nature protection and forest maps
+• Offline map for selected Polish regions
+
+YOUR DATA IS YOURS
+• Everything is stored on your phone
+• Backup wherever you choose, optionally encrypted
+• GPX, KML and GeoJSON import and export
+• Open source
+
+Online maps, routing, search and weather need internet access. Map data comes from the OpenStreetMap community and public offices and may contain errors. Road signs and traffic law always take precedence.
+
+## Ustawienia aplikacji w konsoli
+- Kategoria: Mapy i nawigacja. Bezpłatna, bez reklam, bez zakupów w aplikacji.
+- Grupa docelowa: 18+ (albo 16+); nie jest kierowana do dzieci.
+- Dostęp do aplikacji: wszystko dostępne bez logowania.
+- Polityka prywatności: https://github.com/OwnMapManager/omm/blob/main/docs/prywatnosc.md
+- Kraje na start: Polska (test zamknięty). Ostrzeganie o fotoradarach jest w części krajów zabronione, więc kraje dodawać świadomie.
+
+## Bezpieczeństwo danych (Data safety) – propozycja odpowiedzi
+Zatwierdza Paweł; przed wysłaniem porównać z aktualnymi definicjami w formularzu.
+- Czy aplikacja zbiera lub udostępnia dane: **tak** (Google liczy jako zbieranie także wysłanie punktu trasy do serwera).
+- **Lokalizacja dokładna i przybliżona**: wysyłana do serwerów map, tras, adresów i pogody, tylko do działania funkcji;
+  opcjonalna; przetwarzana doraźnie z punktu widzenia OMM. Autor jej nie otrzymuje.
+- **Historia wyszukiwania w aplikacji**: wpisany adres trafia do Nominatim, tylko do działania funkcji.
+- Zdjęcia, pliki, kontakty, identyfikatory urządzenia, diagnostyka: nie są zbierane.
+- Szyfrowanie podczas przesyłania: tak (tylko https). Usuwanie danych: w aplikacji (Reset aplikacji); kont nie ma.
+
+## Usługa na pierwszym planie – typ „location”
+**Opis:** Użytkownik sam uruchamia nagrywanie śladu, trening albo nawigację przyciskiem w aplikacji. Aplikacja musi wtedy odczytywać
+położenie także przy zgaszonym ekranie, inaczej ślad miałby dziury, a nawigacja by zamilkła. Trwa to do naciśnięcia „Zakończ”,
+a przez cały czas widać powiadomienie. (OMM nie prosi o ACCESS_BACKGROUND_LOCATION).
+
+**Film (30–60 s, nagranie ekranu, link do YouTube „niepubliczny”):**
+1. Otwórz OMM, pokaż mapę.
+2. Naciśnij „Nagraj” (REC) i zgódź się na lokalizację.
+3. Rozwiń pasek powiadomień i pokaż powiadomienie nagrywania.
+4. Zgaś ekran na kilkanaście sekund i przejdź kawałek.
+5. Włącz ekran i pokaż, że ślad się wydłużył.
+6. Naciśnij ■, zakończ i pokaż, że powiadomienie zniknęło.

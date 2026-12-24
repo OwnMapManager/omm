@@ -1,0 +1,114 @@
+# 616: plik AAB do Google Play (ręcznie: Actions → „Wersja do Google Play” → Run workflow). Ten sam kod co APK, ale z OMM_SKLEP=1:
+# bez nieoficjalnych map Google, linków do wpłat i linku do APK (scripts/prepare-www.mjs, SKLEP w app/omm.html).
+# Podpis: klucz „omm2” (ten sam, którym podpisany jest APK na Androidzie 9+). Nie zmienia „najnowszego wydania” na GitHubie.
+name: Wersja do Google Play
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: sklep
+  cancel-in-progress: true
+jobs:
+  testy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          node tests/omm/run.mjs
+  aab:
+    if: github.ref == 'refs/heads/main'
+    needs: testy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      ver: ${{ steps.ver.outputs.ver }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Zależności i poprawka Capacitora
+        run: |
+          npm ci --ignore-scripts
+          node scripts/patch-capacitor.mjs
+          grep -q "OMM-R07" node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/CapacitorWebView.java
+      - name: Strona aplikacji (wersja sklepowa)
+        id: ver
+        env:
+          OMM_SKLEP: '1'
+        run: |
+          node scripts/prepare-www.mjs
+          grep -q "const SKLEP = true;" www/app.js
+          ! grep -q "google.com" www/index.html || { echo "::error::adres Google w CSP wersji sklepowej"; exit 1; }
+          npx cap sync android
+          echo "ver=$(cat www/version.txt)" >> "$GITHUB_OUTPUT"
+      - name: Certyfikaty wystawców Geoportalu
+        run: bash scripts/geoportal-ca.sh
+      - uses: gradle/actions/wrapper-validation@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - name: Zbuduj AAB (bez kluczy podpisu)
+        working-directory: android
+        run: |
+          grep -Eq '^distributionSha256Sum=[0-9a-f]{64}' gradle/wrapper/gradle-wrapper.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease
+          ls -l app/build/outputs/bundle/release/
+      - name: Podpisz AAB
+        env:
+          NEW_B64: ${{ secrets.OMM_KEYSTORE_NEW_B64 }}
+          NEW_PASS: ${{ secrets.OMM_KEYSTORE_NEW_PASSWORD }}
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          NEWFP=a5d63e2b35da55cd4c2ec6ce520a1a731227df05ecf8abc43523f3bdb21bc4e5
+          [ -n "$NEW_B64" ] && [ -n "$NEW_PASS" ] || { echo "::error::Brak klucza podpisu w sekretach"; exit 1; }
+          umask 077
+          K="$RUNNER_TEMP/omm2.p12"; trap 'rm -f "$K"' EXIT
+          printf '%s' "$NEW_B64" | tr -d ' \r\n' | base64 -d > "$K"
+          fp() { grep -m1 'SHA256:' | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f'; }
+          [ "$(keytool -list -v -storetype PKCS12 -keystore "$K" -storepass:env NEW_PASS | fp)" = "$NEWFP" ] || { echo "::error::Inny klucz niż oczekiwany"; exit 1; }
+          O="omm-sklep-v$VER.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O"
+          jarsigner -storetype PKCS12 -keystore "$K" -storepass:env NEW_PASS -sigalg SHA256withRSA -digestalg SHA-256 "$O" omm2 >/dev/null
+          jarsigner -verify "$O" | grep -q "jar verified"
+          [ "$(keytool -printcert -jarfile "$O" | fp)" = "$NEWFP" ] || { echo "::error::Zły podpis AAB"; exit 1; }
+          chmod 644 "$O"; ls -l "$O"; sha256sum "$O"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aab
+          path: omm-sklep-v${{ steps.ver.outputs.ver }}.aab
+          if-no-files-found: error
+          retention-days: 7
+  oddaj:
+    needs: aab
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tylko to zadanie publikuje plik, bez uruchamiania kodu projektu
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: aab
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view sklep >/dev/null 2>&1 || gh release create sklep --prerelease --latest=false --title "Pliki do Google Play" --notes "Pliki AAB do wgrania w Google Play Console. Tego pliku nie da się zainstalować w telefonie – aplikację pobierzesz z najnowszego wydania OMM."
+          gh release upload sklep omm-sklep-v*.aab --clobber

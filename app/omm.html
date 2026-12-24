@@ -15260,13 +15260,17 @@ try {
   if (localStorage.getItem('omm-lock')) document.documentElement.classList.add('locked');
 } catch (e) {}
 const APP_MAIL = 'onemanmanufacture@gmail.com'; // kontakt: uwagi, zgłoszenia błędów, prośby o zgodę
+// 616: wersja do Google Play (scripts/prepare-www.mjs z OMM_SKLEP=1 zmienia false na true): bez nieoficjalnych map Google,
+// bez linków do wpłat poza systemem Google i bez pobierania APK (zasady sklepu); reszta aplikacji taka sama
+const SKLEP = false;
+const APP_PRYW = 'https://github.com/OwnMapManager/omm/blob/main/docs/prywatnosc.md'; // polityka prywatności (PL i EN)
 const APP_NAME = 'OMM',
   APP_FULL = 'Own Map Manager',
   APP_AUTHOR = 'Paweł Jewuła',
   APP_YEAR = '2026',
-  APP_COFFEE = 'https://buycoffee.to/omm', // „Postaw kawę” – pusty: ramka się nie pokazuje
-  APP_IBAN = '88 2910 0006 0000 0000 0274 6999', // wpłaty bezpośrednie (v66) – pusty: ramka się nie pokazuje
-  APP_RELEASES = 'https://github.com/OwnMapManager/omm/releases/latest'; // strona z najnowszą wersją (v66)
+  APP_COFFEE = SKLEP ? '' : 'https://buycoffee.to/omm', // „Postaw kawę” – pusty: ramka się nie pokazuje
+  APP_IBAN = SKLEP ? '' : '88 2910 0006 0000 0000 0274 6999', // wpłaty bezpośrednie (v66) – pusty: ramka się nie pokazuje
+  APP_RELEASES = SKLEP ? 'https://play.google.com/store/apps/details?id=io.github.ownmapmanager.omm' : 'https://github.com/OwnMapManager/omm/releases/latest'; // strona z najnowszą wersją (v66)
 // ---------- ikony punktów: grupy, własne rysunki SVG (grzyby, rośliny, teren) ----------
 const O = 'stroke="#3b2a1f" stroke-width="0.9" stroke-linejoin="round"';
 const dome = (cx, cy, w, h, f, ex) =>
@@ -19752,6 +19756,7 @@ const BASES = {
   ),
   'Bez podkładu (siatka)': L.layerGroup()
 };
+if (SKLEP) ['Satelita – Google (nieoficjalnie)', 'Hybryda – Google (nieoficjalnie)'].forEach(k => delete BASES[k]);
 // region każdej mapy (pl – tylko Polska, us – tylko USA, w – świat); w Ustawieniach → „Mapy pod ikoną mapy” można je ukryć
 const MAP_REG = {
   OpenStreetMap: 'w',
@@ -19777,6 +19782,7 @@ const MAP_REG = {
   wmt: 'w',
   wmc: 'w'
 };
+Object.keys(MAP_REG).forEach(k => BASES[k] || delete MAP_REG[k]); // 616: map, których nie ma w tej wersji, nie ma też w ustawieniach
 // ukryte mapy; domyślnie: po polsku ukryte mapy USA, po angielsku – mapy tylko dla Polski
 const mapHid = () => {
   try {
@@ -32276,6 +32282,7 @@ const ABOUT_AUTHOR = () => `<p id="egg" style="font-size:17px;margin:0 0 4px;use
 <li><b>Twoje dane są Twoje.</b> Wszystko zapisuje się w telefonie. Kopia to zwykły plik w otwartym formacie (GeoJSON, GPX, KML) – otworzysz go w innych programach i nie jesteś przywiązany do OMM.</li>
 <li><b>Działa w terenie.</b> Punkty, ślady i pomiary działają bez zasięgu, a mapy da się pobrać wcześniej.</li>
 <li><b>Otwarty kod.</b> Każdy może sprawdzić, co aplikacja robi (GitHub: OwnMapManager/omm).</li>
+<li><b>Polityka prywatności</b>: <a href="${APP_PRYW}" target="_blank" rel="noopener">co OMM zapisuje i co wysyła</a>.</li>
 </ul>
 <div class="abx"><b>Masz uwagę, pomysł albo znalazłeś błąd?</b> Napisz – każda opinia pomaga ulepszać aplikację.<br><a href="mailto:${APP_MAIL}?subject=${encodeURIComponent(APP_NAME + ' ' + APP_VER + ' – uwagi')}">${APP_MAIL}</a>
 <div class="abl">${ico('dlapk', 16)} <b>Najnowsza wersja OMM</b><br><a href="${APP_RELEASES}" target="_blank" rel="noopener">${APP_RELEASES.replace(/^https:\/\//, '')}</a></div></div>
@@ -32288,10 +32295,10 @@ const ABOUT_INFO = () => `<p class="muted" style="margin:0 0 10px">© ${APP_YEAR
 <li><b>Ikony i logo</b> – CC BY-NC-ND 4.0: wolno pokazywać z podaniem autora, bez zmian i bez użytku komercyjnego.</li>
 <li><b>Nazwa „OMM – Own Map Manager”</b> jest zastrzeżona – zmienione wersje muszą nosić inną nazwę i informację, że nie są wersją oficjalną.</li>
 </ul>
-<p><b>Źródła danych mapowych:</b> © autorzy OpenStreetMap (ODbL) · Geoportal / GUGiK (ortofotomapa, NMT, działki, uzbrojenie terenu) · Bank Danych o Lasach · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless, EOX IT Services (CC BY-NC-SA 4.0, zawiera zmodyfikowane dane Copernicus Sentinel) · USGS The National Map (domena publiczna) · Google (zdjęcia satelitarne – nieoficjalnie, tylko do użytku prywatnego). Biblioteka mapy: Leaflet (BSD-2), obrót mapy w nawigacji: leaflet-rotate (GPL-3.0, Raruto i współautorzy). Krój pisma w wyglądzie „Mapa i krawędzie”: Outfit (SIL Open Font License 1.1).</p>`;
+<p><b>Źródła danych mapowych:</b> © autorzy OpenStreetMap (ODbL) · Geoportal / GUGiK (ortofotomapa, NMT, działki, uzbrojenie terenu) · Bank Danych o Lasach · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless, EOX IT Services (CC BY-NC-SA 4.0, zawiera zmodyfikowane dane Copernicus Sentinel) · USGS The National Map (domena publiczna)${SKLEP ? '' : ' · Google (zdjęcia satelitarne – nieoficjalnie, tylko do użytku prywatnego)'}. Biblioteka mapy: Leaflet (BSD-2), obrót mapy w nawigacji: leaflet-rotate (GPL-3.0, Raruto i współautorzy). Krój pisma w wyglądzie „Mapa i krawędzie”: Outfit (SIL Open Font License 1.1).</p>`;
 // źródła danych mapowych (wersja angielska; polska jest w ABOUT_INFO)
 const MAP_SOURCES_EN = () =>
-  '© OpenStreetMap contributors (ODbL) · Geoportal / GUGiK, Poland (orthophoto, DTM, parcels, utilities) · Polish Forest Data Bank · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless by EOX IT Services (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data) · USGS The National Map (public domain) · Google (satellite images – unofficial, for private use only)';
+  '© OpenStreetMap contributors (ODbL) · Geoportal / GUGiK, Poland (orthophoto, DTM, parcels, utilities) · Polish Forest Data Bank · Waymarked Trails (CC BY-SA) · OpenTopoMap-R / openmaps.fr (CC-BY-SA) · CyclOSM / OSM France · Sentinel-2 cloudless by EOX IT Services (CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data) · USGS The National Map (public domain)' + (SKLEP ? '' : ' · Google (satellite images – unofficial, for private use only)');
 // wersja angielska tekstów „O OMM” (te same treści co po polsku)
 const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook on a map: save places, record tracks, plan routes and measure. Everything stays on the phone. Saved data and GPS work without signal; the base map, road routes and address search need internet."],
 ["Save a place","Press and hold the map and choose “Save” – name, description, icon and layer. The suggested address disappears when you start typing. The Point button drops a point with one tap."],
@@ -32359,6 +32366,7 @@ const ABOUT_AUTHOR_EN = () => `<p id="egg" style="font-size:17px;margin:0 0 4px;
 <li><b>Your data are yours.</b> Everything is saved on your phone. A backup is a plain file in an open format (GeoJSON, GPX, KML) – it opens in other programs and you are not tied to OMM.</li>
 <li><b>Works in the field.</b> Points, tracks and measurements work without signal, and maps can be downloaded in advance.</li>
 <li><b>Open source.</b> Anyone can check what the app does (GitHub: OwnMapManager/omm).</li>
+<li><b>Privacy policy</b>: <a href="${APP_PRYW}" target="_blank" rel="noopener">what OMM stores and sends</a>.</li>
 </ul>
 <div class="abx"><b>Have a remark or an idea, or found a bug?</b> Write to me – every opinion helps make the app better.<br><a href="mailto:${APP_MAIL}?subject=${encodeURIComponent(APP_NAME + ' ' + APP_VER + ' – feedback')}">${APP_MAIL}</a>
 <div class="abl">${ico('dlapk', 16)} <b>Latest OMM version</b><br><a href="${APP_RELEASES}" target="_blank" rel="noopener">${APP_RELEASES.replace(/^https:\/\//, '')}</a></div></div>

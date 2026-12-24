@@ -11,6 +11,10 @@ import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync} from 'node:fs';
 
 const src = 'app/omm.html';
 let html = readFileSync(src, 'utf8');
+// 616: wersja do Google Play – OMM_SKLEP=1 (workflow sklep.yml); co się wtedy zmienia: patrz SKLEP w app/omm.html
+const sklep = process.env.OMM_SKLEP === '1';
+if (html.split('const SKLEP = false;').length !== 2) throw new Error('W ' + src + ' nie ma dokładnie jednego „const SKLEP = false;”');
+if (sklep) html = html.replace('const SKLEP = false;', 'const SKLEP = true;');
 
 const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
 for (const f of ['leaflet.css', 'leaflet.js']) {
@@ -50,7 +54,7 @@ const TILES = [
   'https://mapserver.bdl.lasy.gov.pl',
   'https://tile.openstreetmap.org',
   'https://tile.waymarkedtrails.org',
-  'https://*.google.com',
+  ...(sklep ? [] : ['https://*.google.com']),
   'https://server.arcgisonline.com',
   // mapy „światowe” (v54)
   'https://tile.openmaps.fr',
@@ -90,4 +94,4 @@ writeFileSync('www/version.txt', ver[1] + '\n');
 cpSync('node_modules/leaflet/dist', 'www/lib/leaflet', {recursive: true});
 cpSync('node_modules/@capacitor/core/dist/capacitor.js', 'www/lib/capacitor.js');
 cpSync('node_modules/leaflet-rotate/dist/leaflet-rotate.js', 'www/lib/leaflet-rotate.js');
-console.log(`www/ gotowe – OMM v${ver[1]}`);
+console.log(`www/ gotowe – OMM v${ver[1]}${sklep ? ' (Google Play)' : ''}`);
