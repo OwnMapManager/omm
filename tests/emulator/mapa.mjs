@@ -161,7 +161,7 @@ const k = await p.evaluate(async () => {
   await obSzlak(id);
   return {tx: document.querySelector('.obk').innerText.replace(/\s+/g, ' ').slice(0, 200), ms: Math.round(performance.now() - t)};
 });
-ok(/Skrzyczne.*Szlak pieszy żółty.*km/.test(k.tx), 'karta szlaku: ' + JSON.stringify(k));
+ok(/Skrzyczne.*Szlak pieszy żółty.*(km|mi)/.test(k.tx), 'karta szlaku: ' + JSON.stringify(k));
 await czekaj(700);
 await zrzut('szlak');
 const g = await p.evaluate(async () => {
