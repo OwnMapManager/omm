@@ -173,7 +173,19 @@ const g = await p.evaluate(async () => {
   return {ms: Math.round(performance.now() - t), km: Math.round(GT.prof.len / 100) / 10, up: Math.round(GT.prof.up), seg: GT.seg.length};
 });
 ok(g.km > 11 && g.km < 17 && g.up > 650 && g.up < 950, 'trasa po szlakach bez sieci: ' + JSON.stringify(g));
-await czekaj(2500);
+const st = await p.evaluate(async () => {
+  const t = performance.now(),
+    s = () => [map.getZoom(), curBase._tileZoom, Object.values(curBase._tiles).filter(t => t.current && !t.loaded).length, !!map._animatingZoom].join('/'),
+    o = [];
+  for (let i = 0; i < 24; i++) {
+    o.push(s());
+    if (i > 3 && !curBase.isLoading() && curBase._tileZoom === Math.round(map.getZoom())) break;
+    await new Promise(r => setTimeout(r, 500));
+  }
+  return {ms: Math.round(performance.now() - t), o};
+});
+ok(st.ms < 8000, 'mapa po dopasowaniu widoku: ' + JSON.stringify(st));
+await czekaj(1000);
 await zrzut('trasa');
 sh('cmd connectivity airplane-mode disable');
 log(zle ? 'BŁĘDÓW: ' + zle : 'WSZYSTKO DZIAŁA');
