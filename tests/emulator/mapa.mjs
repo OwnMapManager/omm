@@ -89,7 +89,7 @@ const mapa = (p, la, lo, z, styl) =>
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 0; i < d.length; i += 404) kol.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]);
     });
-    return {ms, kafli: cs.length, kolorow: kol.size, pliki: (await omFiles()).map(r => r.id).join(), online: navigator.onLine};
+    return {ms, kafli: cs.length, kolorow: kol.size, pliki: (await omFiles()).map(r => r.id).join(), tur: OM_RT.map(r => r.id).join(), online: navigator.onLine};
   }, [la, lo, z, styl]);
 
 let p = await start();
@@ -143,14 +143,38 @@ for (const [n, la, lo, z, st] of [
   ['marcinow', 51.7524, 18.8551, 14, 'turyst'],
   ['katowice', 50.2594, 19.0216, 15, 'zwykla'],
   ['beskidy', 49.6839, 19.0302, 13, 'turyst'],
+  ['beskidy-topo', 49.6839, 19.0302, 15, 'topo'],
   ['granica', 50.985, 19.17, 12, 'zwykla'],
   ['daleko', 50.9, 19.2, 8, 'zwykla']
 ]) {
   const r = await mapa(p, la, lo, z, st);
-  ok(r.kolorow > 12 && r.pliki === 'lodzkie,slaskie', n + ' ' + JSON.stringify(r));
+  ok(r.kolorow > 12 && r.pliki === 'lodzkie,slaskie' && r.tur === 'lodzkie-tur,slaskie-tur', n + ' ' + JSON.stringify(r));
   await czekaj(700);
   await zrzut(n);
 }
+// v1.67 / v1.68: karta szlaku i układanie trasy – bez internetu (dojścia proste, profil z pobranej mapy)
+await mapa(p, 49.6795, 19.0165, 13, 'turyst');
+const k = await p.evaluate(async () => {
+  const t = performance.now();
+  await obTap({latlng: L.latLng(49.685, 18.998)});
+  const id = 9893892;
+  await obSzlak(id);
+  return {tx: document.querySelector('.obk').innerText.replace(/\s+/g, ' ').slice(0, 200), ms: Math.round(performance.now() - t)};
+});
+ok(/Skrzyczne.*Szlak pieszy żółty.*km/.test(k.tx), 'karta szlaku: ' + JSON.stringify(k));
+await czekaj(700);
+await zrzut('szlak');
+const g = await p.evaluate(async () => {
+  await gtStart();
+  GT.E = [{k: 'p', ll: [49.7158, 19.0318], nm: 'Szczyrk'}, {k: 's', id: 1599623, tap: [49.694, 19.02]}, {k: 'p', ll: [49.6845, 19.0302], nm: 'Skrzyczne', ele: 1257}, {k: 's', id: 1274539, tap: [49.6815, 19.0215]}, {k: 'p', ll: [49.6779, 19.0098], nm: 'Małe Skrzyczne', ele: 1211}, {k: 's', id: 9893892, tap: [49.685, 18.998]}];
+  const t = performance.now();
+  await gtLicz();
+  gtPokaz();
+  return {ms: Math.round(performance.now() - t), km: Math.round(GT.prof.len / 100) / 10, up: Math.round(GT.prof.up), seg: GT.seg.length};
+});
+ok(g.km > 11 && g.km < 17 && g.up > 650 && g.up < 950, 'trasa po szlakach bez sieci: ' + JSON.stringify(g));
+await czekaj(2500);
+await zrzut('trasa');
 sh('cmd connectivity airplane-mode disable');
 log(zle ? 'BŁĘDÓW: ' + zle : 'WSZYSTKO DZIAŁA');
 await dev.close();
