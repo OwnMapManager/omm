@@ -8,6 +8,8 @@ Przy pierwszym wgraniu w „Integralność aplikacji / Podpisywanie aplikacji pr
 wygenerowanego przez Google, tylko wybrać własny klucz (obecny klucz OMM „omm2”). Inaczej wersja ze sklepu i wersja z GitHuba
 nie będą się nawzajem aktualizować. Android 7–8: APK z GitHuba jest tam podpisany starszym kluczem – przejście wymaga ponownej instalacji.
 
+Zrzuty z telefonu (1080×1920): `docs/sklep/zrzuty/pl-*.png` i `en-*.png`, po 5 na język, w kolejności z nazwy.
+
 ## Karta w sklepie – polski
 **Nazwa (≤ 30):** OMM – Twój notes na mapie
 
