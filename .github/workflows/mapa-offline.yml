@@ -19,19 +19,17 @@ jobs:
             curl -fsSL -A "OMM (github.com/OwnMapManager/omm)" -o $w.pbf "https://download.geofabrik.de/europe/poland/$w-latest.osm.pbf"
             python3 scripts/szlaki.py $w.pbf out/$w-szlaki.geojsonl; ls -la out; gzip -k9 out/$w-szlaki.geojsonl
           done
-      - name: NMT z Geoportalu (WCS)
+      - name: Wysokości terenu
         continue-on-error: true
         run: |
-          U=https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF
-          curl -ksS -m 60 "$U?SERVICE=WCS&REQUEST=GetCapabilities" | head -c 6000; echo
-          curl -ksS -m 60 "$U?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCapabilities" | grep -o '<wcs:CoverageId>[^<]*' | head
-          for id in DTM_PL-KRON86-NH_TIFF DTM_PL-EVRF2007-NH_TIFF; do
-            curl -ksS -m 60 "$U?SERVICE=WCS&VERSION=2.0.1&REQUEST=DescribeCoverage&COVERAGEID=$id" | head -c 2500; echo
+          export GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR GDAL_HTTP_TIMEOUT=60 GDAL_HTTP_CONNECTTIMEOUT=15
+          for u in https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif https://s3.opengeohub.org/global/edtm/legendtm_rf_30m_m_s_20000101_20231231_go_epsg.4326_v20250130.tif; do
+            echo "== $u"; timeout 90 gdalinfo /vsicurl/$u 2>&1 | head -45 || true
           done
-      - name: Wysokości Copernicus i SRTM
-        continue-on-error: true
-        run: |
-          for t in N49_00_E018 N49_00_E019 N51_00_E019; do curl -fsS -o cop-$t.tif "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_${t}_00_DEM/Copernicus_DSM_COG_10_${t}_00_DEM.tif" && ls -la cop-$t.tif; done
+          G=/vsicurl/https://s3.opengeohub.org/global/dtm/v1.2/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif
+          timeout 120 gdal_translate -q -projwin 18.93 49.74 19.13 49.60 $G out/szczyrk-ged.tif || true
+          timeout 120 gdal_translate -q -projwin 19.38 51.92 19.62 51.80 $G out/lodz-ged.tif || true
+          for t in N49_00_E018 N49_00_E019 N51_00_E019; do timeout 200 curl -fsS --connect-timeout 15 -o cop-$t.tif "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_${t}_00_DEM/Copernicus_DSM_COG_10_${t}_00_DEM.tif" && ls -la cop-$t.tif; done
           gdalwarp -q -te 18.93 49.60 19.13 49.74 cop-N49_00_E018.tif cop-N49_00_E019.tif out/szczyrk-cop.tif
           gdalwarp -q -te 19.38 51.80 19.62 51.92 cop-N51_00_E019.tif out/lodz-cop.tif
       - name: Oddaj
