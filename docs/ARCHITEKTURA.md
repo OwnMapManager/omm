@@ -108,6 +108,14 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
   Czas pieszo: 4 km/h oraz 300 m w górę / 500 m w dół na godzinę (większy + połowa mniejszego).
 - Pobieranie: `omBrak` mówi, której części brakuje; `omGet` pobiera je po kolei; usuwanie kasuje obie.
 
+### Trasa po szlakach (v1.68, pkt 619)
+- `mode = 'gt'`, stan `GT`: etapy `E` (`p` – punkt, `s` – szlak z miejscem dotknięcia `tap` i poprawkami palcem `a` / `b` w metrach
+  od początku szlaku). `gtUklad` wybiera wejście i zejście ze wszystkich szlaków naraz (najtańsze przejście: metr po szlaku 0,3,
+  poza nim 1,7, ominięcie miejsca dotknięcia 4), `gtDoj` dobiera resztę (BRouter `hiking-mountain`, zapasowo Valhalla,
+  zapytania po kolei), `gtProfil` liczy wysokości z pobranej mapy.
+- Palcem: `gtUchwyt` (kółka na szlaku), `gtCiagnij` / `gtUpusc` (przytrzymany odcinek). Cofanie `gtHist`, szkic `omm-gt-szkic` (7 dni).
+- Zapis: ślad bez czasu w Śladach; „Nawiguj” – `routeNavDlg` jak po linii. Test: 16-trasa-po-szlakach.
+
 ## Kafle bez odpowiedzi (v1.67, pkt 614)
 - `kafPilnuj` co 4 s: kafel podkładu lub nakładki bez odpowiedzi od 8 s albo z błędem jest pobierany ponownie, a warstwa,
   która została na innym zbliżeniu niż mapa – ustawiana od nowa (`_resetView`). Wpisy w Diagnostyce. Test: 15-kafle.
