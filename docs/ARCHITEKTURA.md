@@ -101,12 +101,22 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
   `scripts/tur.py` w `mapa-offline.yml`: zadanie `obiekty` (cała Polska: szlaki i rzeki z OSM, długości, profile),
   potem `tur` (wycinek województwa + wysokości GEDTM30, CC BY 4.0). Układ PMTiles, treść własna:
   numer kafla z9 / z12 = szlaki i nazwy rzek w kaflu (JSON), `1e13 + numer` kafla z8 / z10 / z12 = wysokości 264×264
-  co 0,5 m, `2e13 + id` = cały szlak (id relacji OSM) albo rzeka (`1e12 + …`) z profilem.
+  co 0,5 m, od v1.69 w kaflu z12 także `p: [[x, y, {t rodzaj, n nazwa, h godziny, f telefon, w strona, c miejsca, l noclegi}]…]`, `2e13 + id` = cały szlak (id relacji OSM) albo rzeka (`1e12 + …`) z profilem.
 - W aplikacji: `tuRaw` → `tuKaf` / `tuWys` / `tuObj`, `tuDane` (wszystko dla kafla danych), `tuCien` (cieniowanie), `tuPoz`
   (poziomice metodą „marching squares”; z14 co 20 m, na łagodnych stokach 10 m, z15+ co 10 m, opisy co 100 / 50 m).
 - Dotknięcie: `obTap` → `obSzukaj` (szczyt, szlaki, rzeka pod palcem) → karty `obSzlak`, `obSzczyt`, `obRzeka` (`.obk`).
   Czas pieszo: 4 km/h oraz 300 m w górę / 500 m w dół na godzinę (większy + połowa mniejszego).
 - Pobieranie: `omBrak` mówi, której części brakuje; `omGet` pobiera je po kolei; usuwanie kasuje obie.
+
+### Miejsca, drogi i obszary pod palcem (v1.69, pkt 621)
+- Kolejność: `obTap` (szczyt → ikona albo nazwa miejscowości `obIkona` → szlaki → rzeka) → GDOŚ → BDL → `obTlo` (droga → budynek →
+  woda → las / łąka → park). `obTlo` nie działa przy otwartej karcie: takie dotknięcie tylko ją zamyka.
+- `obIkona` szuka w gotowym układzie napisów (`omLabels`, pole `fe`), więc klikalne jest dokładnie to, co widać. Godziny, telefon
+  i liczbę miejsc dokłada `obOpis` z pliku „tur” (ta sama nazwa do 200 m albo ten sam rodzaj do 45 m).
+- `obObszar` składa obszar pocięty na kafle: idzie do sąsiadów przez brzegi kafli, tnie obrysy do kafla (`obTnij`) i łączy koniec odcinka
+  z najbliższym początkiem po drugiej stronie. Najwyżej 60 kafli z14, park najpierw z14, potem z11 i z8. Zapisane pole: sam obrys,
+  do 800 punktów (`obPole`), bez dziur, bo pola OMM ich nie mają.
+- Drzewka `omDrzewa`: miejsca liczone z położenia na świecie, od zbliżenia 13, tylko w lasach (`drz` w paletach `turyst` i `topo`).
 
 ### Trasa po szlakach (v1.68, pkt 619)
 - `mode = 'gt'`, stan `GT`: etapy `E` (`p` – punkt, `s` – szlak z miejscem dotknięcia `tap` i poprawkami palcem `a` / `b` w metrach

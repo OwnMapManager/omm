@@ -296,7 +296,7 @@ export const testy = {
           const s = new Set();
           document.querySelectorAll('canvas.omt').forEach(c => {
             const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-            for (let i = 0; i < d.length; i += 4) if (d[i] < 60 && d[i + 1] > 85 && d[i + 1] < 115 && d[i + 2] > 180) s.add(i); // niebieski szlak
+            for (let i = 0; i < d.length; i += 4) if (d[i] < 85 && d[i + 1] > 85 && d[i + 1] < 132 && d[i + 2] > 170) s.add(i); // niebieski szlak
           });
           return s.size;
         },
@@ -364,5 +364,152 @@ export const testy = {
     sprawdz(Math.abs(r.kier.lat - r.pocz[0]) < 1e-5 && r.zap.join() === '1,true,true,true,false', JSON.stringify(r));
     sprawdz(r.pod && r.tap && r.tapKarta && r.zamk && /Bzura-Łagiewniczanka.*ok\. [\d,]+ km/.test(r.rzeka) && r.naMapie.join() === 'true,line,Bzura-Łagiewniczanka', JSON.stringify(r));
     sprawdz(r.czas.join() === '2.47,2.5', 'czas przejścia: ' + r.czas);
+  },
+  // v1.69 (pkt 621): obszar pocięty na kafle wraca w jednym kawałku, z dziurą i dokładną powierzchnią
+  async 'obszar z wielu kafli: obrys, dziura, powierzchnia, brak sąsiedniego kafla'({page, url}) {
+    await otworz(page, url);
+    const r = await page.evaluate(async () => {
+      // kształt w jednostkach wspólnych dla 3×3 kafli: litera L z dziurą na styku kafli
+      const X0 = 9000,
+        Y0 = 5400,
+        U = [[1000, 1000], [9000, 1500], [9100, 5000], [5000, 5200], [5200, 11000], [900, 10800], [1000, 1000]],
+        D = [[3000, 3000], [3000, 5000], [5000, 4900], [4800, 3100], [3000, 3000]],
+        kaf = (tx, ty) => {
+          // cięcie z zapasem 64 jednostek, jak w prawdziwych kaflach, i zaokrąglenie
+          const b = [tx * 4096 - 64, ty * 4096 - 64, tx * 4096 + 4160, ty * 4096 + 4160],
+            tnij = R => {
+              for (const [o, v, s] of [[0, b[0], 1], [0, b[2], -1], [1, b[1], 1], [1, b[3], -1]]) {
+                const N = [];
+                for (let i = 0; i < R.length; i++) {
+                  const p = R[(i + R.length - 1) % R.length],
+                    q = R[i],
+                    a = (p[o] - v) * s >= 0,
+                    c = (q[o] - v) * s >= 0,
+                    t = (v - p[o]) / (q[o] - p[o]);
+                  if (a !== c) N.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+                  if (c) N.push(q);
+                }
+                R = N;
+                if (!R.length) return null;
+              }
+              R = R.map(q => [Math.round(q[0] - tx * 4096), Math.round(q[1] - ty * 4096)]);
+              return [...R, R[0]];
+            },
+            g = [tnij(U.slice(1)), tnij(D.slice(1))].filter(Boolean);
+          if (!g[0]) return {landcover: []};
+          const x = g[0].map(q => q[0]),
+            y = g[0].map(q => q[1]);
+          return {landcover: [{t: 3, p: {class: 'wood'}, g, b: [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]}]};
+        },
+        ll = q => omLL(14, X0, Y0, q),
+        wzor = area(U.slice(1).map(ll)) - area(D.slice(1).map(ll)),
+        o = {};
+      let brak = '';
+      omData = async (z, x, y) => (x - X0 + ',' + (y - Y0) === brak ? null : kaf(x - X0, y - Y0));
+      for (const [k, q] of [['a', [2000, 2000]], ['b', [6000, 4500]], ['c', [2000, 9000]]]) {
+        const tx = Math.floor(q[0] / 4096),
+          ty = Math.floor(q[1] / 4096),
+          R = await obObszar('landcover', kaf(tx, ty).landcover[0], 14, X0 + tx, Y0 + ty, [q[0] - tx * 4096, q[1] - ty * 4096], () => true);
+        o[k] = [+(R.m2 / wzor).toFixed(3), R.dziury.length, R.luka, R.kaf.size > 4];
+        o.pole = +(area(obPole(R)) / R.pelne).toFixed(3);
+      }
+      brak = '0,2';
+      const R = await obObszar('landcover', kaf(0, 0).landcover[0], 14, X0, Y0, [2000, 2000], () => true);
+      o.brak = [R.luka, R.m2 < wzor * 0.97 && R.m2 > wzor * 0.5, +(R.m2 / wzor).toFixed(2)];
+      o.duzy = await obObszar('landcover', kaf(0, 0).landcover[0], 14, X0, Y0, [2000, 2000], () => true, 3);
+      return o;
+    });
+    sprawdz([r.a, r.b, r.c].every(q => q.join() === '1,1,false,true') && r.pole === 1, JSON.stringify(r));
+    sprawdz(r.brak.slice(0, 2).join() === 'true,true' && r.duzy === null, JSON.stringify(r));
+  },
+  async 'dotknięcie miejsca, jeziora, drogi i lasu: karty, godziny i telefon, zapis pola, druga karta zamyka'({page, url}) {
+    const bledy = [];
+    page.on('pageerror', e => bledy.push(e.message));
+    await otworz(page, url);
+    await wgrajTur(page);
+    await kafle(page);
+    const r = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)),
+        o = {},
+        n = 2 ** 14,
+        x = Math.floor(((19.472 + 180) / 360) * n),
+        y = Math.floor(((1 - Math.asinh(Math.tan((51.842 * Math.PI) / 180)) / Math.PI) / 2) * n),
+        T = await omData(14, x, y),
+        tx = () => (document.querySelector('.obk') || {textContent: ''}).textContent,
+        tap = async ll => {
+          const e = {latlng: L.latLng(ll)};
+          return (await obTap(e)) || (await obTlo(e));
+        },
+        it = () => window.eval('P').items;
+      map.setView([51.842, 19.472], 16, {animate: false});
+      await w(1200);
+      // ikona: pałac
+      const pal = T.poi.find(f => f.p.class === 'castle'),
+        pl = omLL(14, x, y, pal.g[0][0]);
+      map.setView(pl, 16, {animate: false});
+      await w(1200);
+      const K = await tuKaf(12, x >> 2, y >> 2);
+      K.p.push([((x / 4) % 1) * 8192 + pal.g[0][0][0] / 2, ((y / 4) % 1) * 8192 + pal.g[0][0][1] / 2, {t: 'castle', n: pal.p.name, h: 'Mo-Fr 08:00-16:00', f: '+48 42 111 22 33', w: 'https://www.przyklad.pl/', c: 12}]);
+      o.t1 = await tap(pl);
+      o.palac = tx();
+      o.przyc = [...document.querySelectorAll('.obk .obb button')].map(b => b.textContent.trim()).join('|');
+      // przy otwartej karcie dotknięcie drogi tylko zamyka
+      const las = T.landcover.find(f => f.p.class === 'wood' && f.g[0].length > 6);
+      o.zamyka = [await tap(omLL(14, x, y, las.g[0][0])), !!document.querySelector('.obk') && tx() === o.palac];
+      obClose();
+      // jezioro
+      const wn = T.water_name.find(f => f.t === 1 && T.water.some(g => obW(f.g[0][0], g.g))),
+        e = {latlng: L.latLng(omLL(14, x, y, wn.g[0][0]))};
+      map.setView(e.latlng, 16, {animate: false});
+      o.t2 = await obTlo(e);
+      o.jez = [omNm(wn.p), tx()];
+      const n0 = it().length;
+      [...document.querySelectorAll('.obk button')].find(b => b.textContent.trim() === 'Zapisz jako pole').click();
+      const p = it()[it().length - 1];
+      o.pole = [it().length - n0, p.t, p.nm === omNm(wn.p), p.p.length > 8, area(p.p) > 5000];
+      // droga z nazwą
+      const dr = T.transportation_name.find(f => f.p.name === 'Okólna'),
+        q = dr.g[0][Math.floor(dr.g[0].length / 2)],
+        ed = {latlng: L.latLng(omLL(14, x, y, q))};
+      map.setView(ed.latlng, 16, {animate: false});
+      o.t3 = await obTlo(ed);
+      o.droga = tx();
+      obClose();
+      o.zak = [obZakazy({class: 'path', foot: 'no', bicycle: 'no'}).length, obZakazy({class: 'minor', access: 'no', bicycle: 'yes'})[0], obZakazy({class: 'minor'}).length, obZakazy({class: 'motorway'})[0]];
+      o.park = [{class: 'nature_reserve', name: 'Rezerwat Kopce'}, {class: 'nature_reserve', name: 'Żabie Doły'}, {class: 'protected_area', name: 'Park Krajobrazowy X'}].map(obParkTxt).join('|');
+      return o;
+    });
+    sprawdz(r.t1 && /Zamek lub pałac/.test(r.palac) && /08:00-16:00/.test(r.palac) && /42 111 22 33/.test(r.palac) && /przyklad\.pl/.test(r.palac) && /Liczba miejsc: 12/.test(r.palac), JSON.stringify(r));
+    sprawdz(r.przyc === 'Zapisz|Nawiguj|Ułóż trasę z tym miejscem' && r.zamyka[1] === false, JSON.stringify(r));
+    sprawdz(r.t2 && r.jez[1].startsWith(r.jez[0]) && /Jezioro lub zbiornik|Staw/.test(r.jez[1]) && r.pole.join() === '1,poly,true,true,true', JSON.stringify(r));
+    sprawdz(r.t3 && /^Okólna/.test(r.droga) && /Droga|Ulica/.test(r.droga), JSON.stringify(r));
+    sprawdz(r.zak.join('|') === '2|Bez wstępu albo droga prywatna – rowerem wolno|0|Zakaz dla pieszych i rowerów' && r.park === 'Rezerwat przyrody|Obszar chroniony|Park krajobrazowy' && !bledy.length, JSON.stringify([r, bledy]));
+  },
+  async 'profil w stopach: równa podziałka i zero bez przecinka; drzewka tylko w lesie i od zbliżenia 13'({page, url}) {
+    await otworz(page, url, () => localStorage.setItem('omm-units', 'imp'));
+    const r = await page.evaluate(() => {
+      const e = Array.from({length: 40}, (_, i) => 500 + i * 10),
+        t = () => [...obProfil(e, 5000, '#000').querySelectorAll('text:not([font-weight])')].map(q => q.textContent),
+        o = {os: t()};
+      const lic = (z, kl) => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 256;
+        const x = c.getContext('2d'),
+          f = {t: 3, p: {class: kl}, g: [[[0, 0], [2048, 0], [2048, 4096], [0, 4096], [0, 0]]], b: [0, 0, 2048, 4096]},
+          T = {landcover: [f], _lb: new Map()};
+        omPaint(x, T, {x: 9000, y: 5400, z}, z, 9000, 5400, 1, 'turyst', 0, null);
+        const d = x.getImageData(0, 0, 256, 256).data,
+          k = [1, 3, 5].map(i => parseInt(OM_K.turyst[0].drz.slice(i, i + 2), 16)),
+          n = [0, 0];
+        for (let i = 0; i < d.length; i += 4) if (d[i] === k[0] && d[i + 1] === k[1] && d[i + 2] === k[2]) n[(i / 4) % 256 < 134 ? 0 : 1]++;
+        return n;
+      };
+      o.las = lic(14, 'wood');
+      o.trawa = lic(14, 'grass');
+      o.daleko = lic(12, 'wood');
+      return o;
+    });
+    sprawdz(+r.os[0] >= 1500 && r.os.slice(0, 2).every(v => +v % 100 === 0) && r.os.includes('0 mi'), JSON.stringify(r));
+    sprawdz(r.las[0] > 200 && r.las[1] === 0 && !r.trawa[0] && !r.daleko[0], JSON.stringify(r));
   }
 };
