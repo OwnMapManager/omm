@@ -241,14 +241,18 @@ const gest = async (a, b) => {
 const cel = await p.evaluate(() => {
   const q = GT.seg.find(q => q.w === 'powrot') || GT.seg[0],
     a = q.p[0],
-    b = q.p[q.p.length - 1];
-  map.setView([(a[0] + b[0]) / 2 - 0.004, (a[1] + b[1]) / 2], 14, {animate: false});
-  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    b = q.p[q.p.length - 1],
+    c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  GT.mini = true;
+  gtKarta();
+  map.setView([c[0] - 0.006, c[1]], 14, {animate: false});
+  return c;
 });
 await czekaj(3000);
+log('chwytam: ' + (await p.evaluate(c => JSON.stringify([gtHit(map.latLngToContainerPoint(c)), GT.seg.map(q => q.w || 's')]), cel)));
 const A0 = await ekran(cel),
   n0 = await p.evaluate(() => GT.E.length);
-await gest(A0, [A0[0] + 180, A0[1] + 60]);
+await gest(A0, [A0[0] + 260, A0[1] + 40]);
 const ci = await p.evaluate(() => ({n: GT.E.length, zazn: String(getSelection()), drag: !!GT.drag}));
 ok(ci.n === n0 + 1 && !ci.zazn && !ci.drag, 'przeciąganie trasy palcem: ' + JSON.stringify([n0, ci, A0, gora]));
 await zrzut('ciagniecie');
