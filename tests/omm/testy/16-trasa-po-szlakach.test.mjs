@@ -40,10 +40,8 @@ export const testy = {
         B = gtAt(T, t0 + 900),
         S = [A[0] + 0.002, A[1]],
         s = () => GT.seg.map(q => q.w || 's').join();
-      GT.E.push({k: 'p', ll: S, nm: 'Start'});
-      gtLicz();
-      await __gt();
-      o.pas1 = document.querySelector('.gtbar').textContent;
+      GT.faza = 'trasa';
+      GT.E.push({k: 'p', ll: S, nm: 'Start', kr: 'start'});
       gtDodaj({k: 's', id: 165257, tap: gtAt(T, t0)});
       await __gt();
       gtDodaj({k: 'p', ll: B, nm: 'Meta'});
@@ -58,7 +56,9 @@ export const testy = {
       o.karta1 = document.querySelector('.gtk').innerText.replace(/\s+/g, ' ');
       o.prof = !!document.querySelector('.gtk .obp') && GT.prof.e.length > 20;
       // bez powrotu
-      document.querySelector('.gtp input').click();
+      gtHist();
+      GT.back = false;
+      gtLicz();
       await __gt();
       o.bez = s();
       gtCofnij();
@@ -79,9 +79,9 @@ export const testy = {
       o.ciagla = P.every((p, i) => !i || hav(p, P[i - 1]) < 1500) && hav(P[0], P[P.length - 1]) < 5;
       return o;
     });
-    sprawdz(r.mode === 'gt' && r.baza === 'Mapa offline' && r.sty === 'turyst' && /Skąd ruszasz/.test(r.pas) && r.karta && /Start wybrany/.test(r.pas1), JSON.stringify(r));
+    sprawdz(r.mode === 'gt' && r.baza === 'Mapa offline' && r.sty === 'turyst' && /Dotykaj w dowolnej kolejności/.test(r.pas) && !r.karta, JSON.stringify(r));
     sprawdz(/^dojscie,s,(przejscie,)?powrot$/.test(r.seg) && r.obejmuje && r.wej[0] < 60 && r.wej[1] < 60 && r.br >= 2 && r.pasek, JSON.stringify(r));
-    sprawdz(r.uch >= 1 && /km · ok\. .*powrót do startu.*Start start.*żółty.*Meta.*powrót dobrany przez OMM.*Powrót do startu Zapisz Nawiguj/.test(r.karta1) && r.prof, JSON.stringify(r));
+    sprawdz(r.uch >= 1 && /km · ok\. .*powrót do startu.*Start start.*żółty.*Meta.*powrót dobrany przez OMM.*Zapisz Nawiguj Zaznaczam dalej/.test(r.karta1) && r.prof, JSON.stringify(r));
     sprawdz(!/powrot/.test(r.bez) && r.cof === r.seg + 'true' && r.popr.join() === 'true,true,1' && r.ciagla && !bledy.length, JSON.stringify([r, bledy]));
   },
   async 'upuszczanie: przerywana na szlaku i obok, kolor na inny szlak; szkic, brak sieci, zapis'({page, url}) {
@@ -96,6 +96,7 @@ export const testy = {
         T2 = await gtTrail(inny),
         // miejsce, gdzie drugi szlak biegnie sam
         q2 = T2.P.map((p, i) => ({p, d: gtNear(T, p).d, h: hav(p, [51.842, 19.472])})).filter(q => q.d > 150 && q.h < 1500).sort((a, b) => a.h - b.h)[0].p;
+      GT.faza = 'trasa';
       GT.E = [{k: 'p', ll: [51.846, 19.476], nm: 'A'}, {k: 's', id: 165257, tap: gtAt(T, t0)}, {k: 'p', ll: gtAt(T, t0 + 700), nm: 'B'}];
       gtLicz();
       await __gt();
@@ -145,5 +146,135 @@ export const testy = {
     });
     sprawdz(r.wej && r.pkt && r.inny && r.szkic === 4 && r.bezT && r.siec, JSON.stringify(r));
     sprawdz(r.zap.join() === '1,true,true,true,true,true' && r.po.join() === ',false,0,,none', JSON.stringify(r));
+  },
+  // v1.70 (pkt 622, 624): zaznaczanie jak leci, jedno „Ułóż”, kolejność dobiera OMM
+  async 'wycieczka: zaznaczanie, odznaczanie, cofanie, punkt pośredni, własne obiekty, start i meta, rower'({page, url}) {
+    const bledy = [];
+    page.on('pageerror', e => bledy.push(e.message));
+    await start(page, url);
+    const r = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)),
+        o = {},
+        T = await gtTrail(165257),
+        t0 = gtNear(T, [51.842, 19.472]).s,
+        tap = async ll => {
+          await gtTap({latlng: L.latLng(ll)});
+          await w(60);
+        },
+        kl = t => [...document.querySelectorAll('.gtk button')].find(b => b.textContent.trim().startsWith(t)).click(),
+        tx = () => document.querySelector('.gtk').innerText.replace(/\s+/g, ' ');
+      await w(1200);
+      o.pusto = [tx(), [...document.querySelectorAll('.gtk button')].find(b => /Ułóż/.test(b.textContent)).disabled];
+      await tap(gtAt(T, t0));
+      o.s1 = GT.Z.map(e => e.k + (e.ids || []).includes(165257)).join();
+      await tap(gtAt(T, t0 + 60));
+      o.odzn = GT.Z.length; // ten sam szlak = odznaczenie
+      gtCofnij();
+      o.cof = GT.Z.length;
+      // własne obiekty
+      const l = allL()[0].l.id,
+        A = gtAt(T, t0 - 900);
+      P.items.push({id: 'pp', t: 'pin', p: [[A[0] + 0.001, A[1]]], i: '📍', c: '#d00', l, nm: 'Moja wiata', up: 1}, {id: 'pl', t: 'line', p: [[51.845, 19.47], [51.846, 19.474]], c: '#0a0', l, nm: 'Moja ścieżka', up: 1});
+      render();
+      LAY.pp.fire('click', {latlng: L.latLng(A[0] + 0.001, A[1])});
+      LAY.pl.fire('click', {latlng: L.latLng(51.8455, 19.472)});
+      o.wlasne = GT.Z.map(e => (e.wl ? 'l' : e.k) + (e.src || '')).join();
+      gtPrzelacz({k: 'p', ll: [51.838, 19.468], nm: '', sh: 1}, () => false);
+      o.opis = tx();
+      gtTap({latlng: L.latLng(51.838, 19.468)});
+      await w(300);
+      o.shOdzn = GT.Z.some(e => e.sh);
+      gtCofnij();
+      // układanie
+      myPosNow = () => [51.8445, 19.4655];
+      kl('Ułóż trasę');
+      await w(100);
+      o.karta = tx();
+      o.typ = [...document.querySelectorAll('.gttyp button')].map(b => b.className.includes('on') + '').join();
+      kl('Ułóż');
+      await w(300);
+      await __gt();
+      o.E = [GT.faza, GT.E.length, GT.E[0].nm, GT.E[0].kr, GT.back, GT.E.filter(e => e.k === 's').every(e => e.A !== undefined)];
+      o.wynik = tx();
+      // meta gdzie indziej, rower
+      kl('Zmień start');
+      await w(100);
+      document.querySelector('.gtk .gtp input').click();
+      GT.meta = {t: 'z', z: GT.Z.find(e => e.src === 'pp').z};
+      GT.typ = 'r';
+      gtKarta();
+      o.karta2 = tx();
+      kl('Ułóż');
+      await w(300);
+      await __gt();
+      const Z = GT.E[GT.E.length - 1];
+      o.meta = [Z.nm, Z.kr, GT.back, GT.seg.some(q => q.w === 'powrot'), GT.E.filter(e => e.src === 'pp').length];
+      // powrót do zaznaczania: nic nie ginie, meta nie dubluje się
+      kl('Zaznaczam dalej');
+      await w(100);
+      o.dalej = [GT.faza, GT.Z.length, GT.Z.filter(e => e.src === 'pp').length];
+      // szkic
+      const d = gtDraft();
+      o.szkic = [d.faza, d.Z.length, !/"T"/.test(localStorage.getItem(GT_KEY))];
+      o.sel = [getComputedStyle(document.getElementById('map')).userSelect, getComputedStyle(document.querySelector('.gtk b')).userSelect, document.querySelector('.gtk b').dispatchEvent(new Event('selectstart', {bubbles: true, cancelable: true}))];
+      return o;
+    });
+    sprawdz(/Zaplanuj wycieczkę/.test(r.pusto[0]) && r.pusto[1] && r.s1 === 'strue' && r.odzn === 0 && r.cof === 1, JSON.stringify(r));
+    sprawdz(r.wlasne === 's,ppp,lpl' && /Zaznaczone: 4 1 szlak · 1 linia · 1 miejsce · 1 punkt pośredni/.test(r.opis) && !r.shOdzn, JSON.stringify(r));
+    sprawdz(/Pieszo Rower Start Moja pozycja › Meta tam, gdzie start Zaznaczam dalej Ułóż/.test(r.karta) && r.typ === 'true,false' && r.E.join() === 'trasa,5,Moja pozycja,start,true,true' && /km · ok\./.test(r.wynik), JSON.stringify(r));
+    sprawdz(/Meta Moja wiata/.test(r.karta2) && r.meta.join() === 'Moja wiata,meta,false,false,1' && r.dalej.join() === 'zaz,4,1' && r.szkic.join() === 'zaz,4,true', JSON.stringify(r));
+    sprawdz(r.sel[0] === 'none' && r.sel[1] === 'none' && r.sel[2] === false && !bledy.length, JSON.stringify([r, bledy]));
+  },
+  async 'kolejność: pętla bez krzyżowania, miękkie dotknięcie szlaku, bez powtarzania drogi, lepsze wejście'({page, url}) {
+    await start(page, url);
+    const r = await page.evaluate(async () => {
+      const o = {},
+        K = Math.cos((51.84 * Math.PI) / 180) * 111195,
+        ll = (x, y) => [51.84 + y / 111195, 19.47 + x / K],
+        pk = (n, x, y) => ({k: 'p', ll: ll(x, y), nm: n}),
+        S = pk('S', 0, 0),
+        prosty = (x0, y0, x1, y1) => {
+          const P = Array.from({length: 101}, (_, i) => ll(x0 + ((x1 - x0) * i) / 100, y0 + ((y1 - y0) * i) / 100)),
+            C = [0];
+          for (let i = 1; i < P.length; i++) C.push(C[i - 1] + hav(P[i - 1], P[i]));
+          return {P, C, len: C[C.length - 1], d: {r: 'p', c: 'red'}};
+        };
+      // cztery rogi zaznaczone na krzyż → obwód
+      o.obwod = (await gtKolej(S, [pk('C', 2000, 2000), pk('A', 0, 2000), pk('B', 2000, 0)], null)).map(e => e.nm).join('');
+      // osiem punktów na okręgu, pomieszane
+      const O8 = [3, 0, 6, 1, 5, 2, 7, 4].map(i => pk(String(i), 1500 * Math.cos(((i + 0.5) * Math.PI) / 4.5) - 1500, 1500 * Math.sin(((i + 0.5) * Math.PI) / 4.5)));
+      const k8 = (await gtKolej(S, O8, null)).map(e => +e.nm);
+      o.okrag = k8.every((v, i) => !i || Math.abs(v - k8[i - 1]) === 1);
+      // szlak dotknięty 400 m za punktem: trasa nie idzie do dotknięcia i z powrotem
+      const T = prosty(-3000, 500, 6000, 500),
+        E = [{...S, kr: 'start'}, {k: 's', id: 1, tap: ll(2400, 500), T}, pk('X', 2000, 700)];
+      gtUklad(E, true);
+      o.miekko = Math.round(Math.max(E[1].A, E[1].B) - 3000);
+      const F = [E[0], {k: 's', id: 1, tap: ll(2400, 500), tw: 1, T}, E[2]];
+      gtUklad(F, true);
+      o.twardo = Math.round(Math.max(F[1].A, F[1].B) - 3000);
+      // powrót tą samą drogą → drugie zapytanie z niechęcią do zajętej
+      const zap = [];
+      gtDoj = async (a, b, om = '') => (zap.push(om), {p: om ? [a, ll(1000, 300), b] : [a, b], ok: 1});
+      const seg = [
+        {t: 'x', a: ll(0, 0), b: ll(2000, 0), p: [ll(0, 0), ll(2000, 0)], ok: 1, len: 2000},
+        {t: 'x', a: ll(2000, 0), b: ll(0, 0), p: [ll(2000, 0), ll(0, 0)], ok: 1, len: 2000}
+      ];
+      await gtOmijaj(seg, () => true);
+      o.omija = [zap.length, /^&nogos=[\d.,|]+$/.test(zap[0]), seg[0].p.length, seg[1].p.length, Math.round(gtPowtorki([ll(0, 0), ll(2000, 0)], [T]).m)];
+      // wejście na szlak: droga wprost do końca łączy się z nim dalej niż najbliższe miejsce
+      const e = {k: 's', id: 1, T, A: 3000, B: 3600},
+        s2 = [
+          {t: 'x', a: ll(0, 0), b: ll(0, 500), p: [ll(0, 0), ll(-300, 250), ll(0, 500)], ok: 1, len: 780},
+          {t: 's', e, p: gtCut(T, 3000, 3600), len: 600}
+        ];
+      gtDoj = async (a, b) => ({p: [a, ll(300, 500), b], ok: 1});
+      await gtWejscia(s2, () => true);
+      o.wejscie = [Math.round(e.A / 10) * 10, e.B, Math.round(s2[0].len / 10) * 10, hav(s2[0].p[s2[0].p.length - 1], s2[1].p[0]) < 1];
+      return o;
+    });
+    sprawdz(/^(ACB|BCA)$/.test(r.obwod) && r.okrag, JSON.stringify(r));
+    sprawdz(r.miekko < 2150 && r.twardo >= 2390, JSON.stringify(r));
+    sprawdz(r.omija.join() === '1,true,2,3,0' && Math.abs(r.wejscie[0] - 3300) <= 20 && r.wejscie[1] === 3600 && Math.abs(r.wejscie[2] - 580) <= 20 && r.wejscie[3], JSON.stringify(r));
   }
 };

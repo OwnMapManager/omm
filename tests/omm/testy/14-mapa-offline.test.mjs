@@ -480,7 +480,7 @@ export const testy = {
       return o;
     });
     sprawdz(r.t1 && /Zamek lub pałac/.test(r.palac) && /08:00-16:00/.test(r.palac) && /42 111 22 33/.test(r.palac) && /przyklad\.pl/.test(r.palac) && /Liczba miejsc: 12/.test(r.palac), JSON.stringify(r));
-    sprawdz(r.przyc === 'Zapisz|Nawiguj|Ułóż trasę z tym miejscem' && r.zamyka[1] === false, JSON.stringify(r));
+    sprawdz(r.przyc === 'Zapisz|Nawiguj|Zaplanuj wycieczkę' && r.zamyka[1] === false, JSON.stringify(r));
     sprawdz(r.t2 && r.jez[1].startsWith(r.jez[0]) && /Jezioro lub zbiornik|Staw/.test(r.jez[1]) && r.pole.join() === '1,poly,true,true,true', JSON.stringify(r));
     sprawdz(r.t3 && /^Okólna/.test(r.droga) && /Droga|Ulica/.test(r.droga), JSON.stringify(r));
     sprawdz(r.zak.join('|') === '2|Bez wstępu albo droga prywatna – rowerem wolno|0|Zakaz dla pieszych i rowerów' && r.park === 'Rezerwat przyrody|Obszar chroniony|Park krajobrazowy' && !bledy.length, JSON.stringify([r, bledy]));

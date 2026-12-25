@@ -189,6 +189,7 @@ await zrzut('las');
 await p.evaluate(() => obClose());
 const g = await p.evaluate(async () => {
   await gtStart();
+  GT.faza = 'trasa';
   GT.E = [{k: 'p', ll: [49.7158, 19.0318], nm: 'Szczyrk'}, {k: 's', id: 1599623, tap: [49.694, 19.02]}, {k: 'p', ll: [49.6845, 19.0302], nm: 'Skrzyczne', ele: 1257}, {k: 's', id: 1274539, tap: [49.6815, 19.0215]}, {k: 'p', ll: [49.6779, 19.0098], nm: 'Małe Skrzyczne', ele: 1211}, {k: 's', id: 9893892, tap: [49.685, 18.998]}];
   const t = performance.now();
   await gtLicz();
@@ -210,6 +211,48 @@ const st = await p.evaluate(async () => {
 ok(st.ms < 8000, 'mapa po dopasowaniu widoku: ' + JSON.stringify(st));
 await czekaj(1000);
 await zrzut('trasa');
+// v1.70 (pkt 623, 624): prawdziwy gest Androida – przytrzymanie dodaje punkt, przeciąganie trasy nie zaznacza napisów
+const ekran = f =>
+  p.evaluate(q => {
+    const c = map.getContainer().getBoundingClientRect(),
+      z = map.latLngToContainerPoint(q),
+      k = devicePixelRatio;
+    return [Math.round((c.left + z.x) * k), Math.round((c.top + z.y) * k)];
+  }, f);
+const gest = async (a, b) => {
+  sh(`input motionevent DOWN ${a[0]} ${a[1]}`);
+  await czekaj(900);
+  if (b)
+    for (let i = 1; i <= 6; i++) {
+      sh(`input motionevent MOVE ${Math.round(a[0] + ((b[0] - a[0]) * i) / 6)} ${Math.round(a[1] + ((b[1] - a[1]) * i) / 6)}`);
+      await czekaj(60);
+    }
+  const e = b || a;
+  sh(`input motionevent UP ${e[0]} ${e[1]}`);
+  await czekaj(1500);
+};
+const cel = await p.evaluate(() => {
+  const q = GT.seg.find(q => q.w === 'powrot') || GT.seg[0],
+    a = q.p[0],
+    b = q.p[q.p.length - 1];
+  map.setView([(a[0] + b[0]) / 2 - 0.004, (a[1] + b[1]) / 2], 14, {animate: false});
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+});
+await czekaj(3000);
+const A0 = await ekran(cel),
+  n0 = await p.evaluate(() => GT.E.length);
+await gest(A0, [A0[0] + 180, A0[1] + 60]);
+const ci = await p.evaluate(() => ({n: GT.E.length, zazn: String(getSelection()), drag: !!GT.drag}));
+ok(ci.n === n0 + 1 && !ci.zazn && !ci.drag, 'przeciąganie trasy palcem: ' + JSON.stringify([n0, ci, A0]));
+await zrzut('ciagniecie');
+await p.evaluate(() => gtDalej());
+await czekaj(1500);
+const z0 = await p.evaluate(() => GT.Z.length),
+  M0 = await p.evaluate(() => [map.getCenter().lat + 0.003, map.getCenter().lng - 0.006]);
+await gest(await ekran(M0));
+const pp = await p.evaluate(() => ({n: GT.Z.length, sh: GT.Z.filter(e => e.sh).length, zazn: String(getSelection())}));
+ok(pp.n === z0 + 1 && !pp.zazn, 'przytrzymanie mapy – punkt pośredni: ' + JSON.stringify([z0, pp]));
+await zrzut('zaznaczanie');
 sh('cmd connectivity airplane-mode disable');
 log(zle ? 'BŁĘDÓW: ' + zle : 'WSZYSTKO DZIAŁA');
 await dev.close();

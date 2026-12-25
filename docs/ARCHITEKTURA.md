@@ -118,12 +118,18 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
   do 800 punktów (`obPole`), bez dziur, bo pola OMM ich nie mają.
 - Drzewka `omDrzewa`: miejsca liczone z położenia na świecie, od zbliżenia 13, tylko w lasach (`drz` w paletach `turyst` i `topo`).
 
-### Trasa po szlakach (v1.68, pkt 619)
-- `mode = 'gt'`, stan `GT`: etapy `E` (`p` – punkt, `s` – szlak z miejscem dotknięcia `tap` i poprawkami palcem `a` / `b` w metrach
-  od początku szlaku). `gtUklad` wybiera wejście i zejście ze wszystkich szlaków naraz (najtańsze przejście: metr po szlaku 0,3,
-  poza nim 1,7, ominięcie miejsca dotknięcia 4), `gtDoj` dobiera resztę (BRouter `hiking-mountain`, zapasowo Valhalla,
-  zapytania po kolei), `gtProfil` liczy wysokości z pobranej mapy.
-- Palcem: `gtUchwyt` (kółka na szlaku), `gtCiagnij` / `gtUpusc` (przytrzymany odcinek). Cofanie `gtHist`, szkic `omm-gt-szkic` (7 dni).
+### Planowanie wycieczki (v1.68 pkt 619, przebudowane w v1.70 pkt 622 i 624)
+- `mode = 'gt'`, stan `GT`, trzy fazy: `zaz` (zaznaczanie do `Z`, bez potwierdzania; `gtPrzelacz` zaznacza i odznacza, `hz` – cofanie),
+  `uloz` (pieszo / rower, start, meta) i `trasa` (etapy `E`, poprawki palcem). `gtDalej` wraca do zaznaczania.
+- Zaznaczenie: `p` – miejsce (`sh` – punkt pośredni z przytrzymania, `src` – własny obiekt), `s` – szlak (`ids` – wszystkie szlaki tą samą
+  ścieżką; wybór przy układaniu: pieszo pieszy, rowerem rowerowy) albo własna linia czy ślad (`wl`).
+- Kolejność: `gtKolej` – do 6 rzeczy wszystkie ustawienia, więcej: wstawianie i poprawki. Koszt jak w `gtUklad`: metr po szlaku 0,3,
+  poza nim 1,7; `gtNaSzlaku` – dotknięcie wskazuje szlak, nie miejsce (500 m luzu; bez luzu, gdy zaznaczone są same szlaki albo szlak
+  upuszczono palcem – `tw`).
+- Odcinki: `gtDoj` (BRouter `hiking-mountain`, rowerem własny profil `tur`, zapasowo Valhalla, po kolei). Potem `gtWejscia` (wejście na
+  szlak po prawdziwych ścieżkach) i `gtOmijaj` (odcinek po już zajętej drodze liczony drugi raz z `nogos` o wadze 4).
+- Palcem: `gtUchwyt` (kółka na szlaku), `gtCiagnij` / `gtUpusc` (przytrzymany odcinek). `gtHist` – cofanie zmian trasy, szkic
+  `omm-gt-szkic` (`v: 2`, 7 dni). Zaznaczanie napisów wyłączone na mapie i kartach (pkt 623) – Android przerywał nim przeciąganie.
 - Zapis: ślad bez czasu w Śladach; „Nawiguj” – `routeNavDlg` jak po linii. Test: 16-trasa-po-szlakach.
 
 ## Kafle bez odpowiedzi (v1.67, pkt 614)
