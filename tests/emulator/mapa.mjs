@@ -251,9 +251,10 @@ const cel = await p.evaluate(() => {
 await czekaj(3000);
 log('chwytam: ' + (await p.evaluate(c => JSON.stringify([gtHit(map.latLngToContainerPoint(c)), GT.seg.map(q => q.w || 's')]), cel)));
 const A0 = await ekran(cel),
-  n0 = await p.evaluate(() => GT.E.length);
+  n0 = await p.evaluate(() => GT.hist.length);
 await gest(A0, [A0[0] + 260, A0[1] + 40]);
-const ci = await p.evaluate(() => ({n: GT.E.length, zazn: String(getSelection()), drag: !!GT.drag}));
+const ci = await p.evaluate(() => ({n: GT.hist.length, zazn: String(getSelection()), drag: !!GT.drag}));
+// zmiana trasy = nowy krok cofania (punkt na trasie albo przejście na inny szlak)
 ok(ci.n === n0 + 1 && !ci.zazn && !ci.drag, 'przeciąganie trasy palcem: ' + JSON.stringify([n0, ci, A0, gora]));
 await zrzut('ciagniecie');
 await p.evaluate(() => gtDalej());
