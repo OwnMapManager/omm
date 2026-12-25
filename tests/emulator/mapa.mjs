@@ -212,13 +212,20 @@ ok(st.ms < 8000, 'mapa po dopasowaniu widoku: ' + JSON.stringify(st));
 await czekaj(1000);
 await zrzut('trasa');
 // v1.70 (pkt 623, 624): prawdziwy gest Androida – przytrzymanie dodaje punkt, przeciąganie trasy nie zaznacza napisów
+let gora = 0; // o tyle strona zaczyna się niżej niż ekran (pasek stanu)
+try {
+  sh('uiautomator dump /sdcard/u.xml');
+  const m = sh('cat /sdcard/u.xml').match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]/);
+  gora = m ? +m[2] : 0;
+} catch (e) {}
 const ekran = f =>
   p.evaluate(q => {
     const c = map.getContainer().getBoundingClientRect(),
       z = map.latLngToContainerPoint(q),
       k = devicePixelRatio;
     return [Math.round((c.left + z.x) * k), Math.round((c.top + z.y) * k)];
-  }, f);
+  }, f)
+    .then(q => [q[0], q[1] + gora]);
 const gest = async (a, b) => {
   sh(`input motionevent DOWN ${a[0]} ${a[1]}`);
   await czekaj(900);
@@ -243,7 +250,7 @@ const A0 = await ekran(cel),
   n0 = await p.evaluate(() => GT.E.length);
 await gest(A0, [A0[0] + 180, A0[1] + 60]);
 const ci = await p.evaluate(() => ({n: GT.E.length, zazn: String(getSelection()), drag: !!GT.drag}));
-ok(ci.n === n0 + 1 && !ci.zazn && !ci.drag, 'przeciąganie trasy palcem: ' + JSON.stringify([n0, ci, A0]));
+ok(ci.n === n0 + 1 && !ci.zazn && !ci.drag, 'przeciąganie trasy palcem: ' + JSON.stringify([n0, ci, A0, gora]));
 await zrzut('ciagniecie');
 await p.evaluate(() => gtDalej());
 await czekaj(1500);
