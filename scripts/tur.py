@@ -4,7 +4,8 @@
 #   tur.py wojew    obiekty.pkl  wys30.tif  granica.json  wynik.pmtiles   – wycinek dla województwa
 #
 # Plik ma układ PMTiles v3 (jeden katalog), ale treść własną; numery wpisów (czyta je app/omm.html, „tur”):
-#   numer kafla z9 / z12        – JSON (gzip): szlaki {o: {id: [rodzaj, kolor, nazwa, numer]}, t: [[[id…], [x, y, dx, dy…]]…], w: [[id, nazwa]…]}
+#   numer kafla z9 / z12        – JSON (gzip): szlaki {o: {id: [rodzaj, kolor, nazwa, numer]}, t: [[[id…], [x, y, dx, dy…]]…], w: [[id, nazwa]…],
+#                                 z12 od v1.69 także p: [[x, y, {t: rodzaj, n: nazwa, h: godziny, f: telefon, w: strona, c: miejsca, l: noclegi}]…] – miejsca}
 #   1e13 + numer kafla z8/10/12 – wysokości 264×264 (4 px zapasu z każdej strony), co 0,5 m, różnice, dwie płaszczyzny bajtów, gzip
 #   2e13 + id                   – obiekt (JSON, gzip): szlak albo rzeka z całym przebiegiem i profilem
 # Dane: OpenStreetMap (ODbL), wysokości GEDTM30 v1.2 (OpenLandMap / OpenGeoHub, CC BY 4.0) – teren bez drzew i budynków.
@@ -15,6 +16,35 @@ KOL = {'red', 'blue', 'green', 'yellow', 'black', 'orange', 'purple', 'violet', 
 ROD = {'hiking': 'p', 'foot': 'p', 'walking': 'p', 'bicycle': 'r', 'mtb': 'r'}
 RZ = 10 ** 12  # rzeki: RZ + id
 R_Z = 6371008.8
+MIEJSCA = ('amenity', 'shop', 'tourism', 'historic', 'leisure', 'healthcare')
+
+
+def miejsce(t):
+    """godziny, telefon, strona i liczba miejsc z opisu w OpenStreetMap; None = nie ma czego pokazać"""
+    k = next((q for q in MIEJSCA if q in t), None)
+    if not k:
+        return None
+    o = {}
+    h = (t.get('opening_hours') or '').strip()
+    if 1 < len(h) <= 200:
+        o['h'] = h
+    f = re.sub(r'[^0-9+ ();-]', '', t.get('phone') or t.get('contact:phone') or t.get('contact:mobile') or '').split(';')[0].strip()
+    if 7 <= len(re.sub(r'\D', '', f)) <= 15:
+        o['f'] = f[:24]
+    w = (t.get('website') or t.get('contact:website') or t.get('url') or '').split(';')[0].strip()
+    if re.fullmatch(r'https?://[^\s"\'<>]{4,150}', w):
+        o['w'] = w
+    for a, b in (('c', 'capacity'), ('l', 'beds')):
+        if re.fullmatch(r'[1-9]\d{0,4}', (t.get(b) or '').strip()):
+            o[a] = int(t.get(b))
+    if 'l' not in o and 'c' in o and t.get('tourism') in ('alpine_hut', 'wilderness_hut', 'hotel', 'hostel', 'guest_house', 'motel', 'chalet', 'apartment'):
+        o['l'] = o.pop('c')
+    if not o:
+        return None
+    o['t'] = (t.get(k) or '')[:24]
+    if t.get('name'):
+        o['n'] = t.get('name')[:80]
+    return o
 
 
 def dist(a, b):
@@ -186,13 +216,17 @@ def obiekty(pbf, tif, wyn):
     import osmium
     rel, wrel, wany = [], [], set()
     MIE = collections.defaultdict(list)
+    POI = []
 
     class A(osmium.SimpleHandler):
         def node(s, n):
             nm = n.tags.get('name')
-            if nm and ('place' in n.tags or 'natural' in n.tags or 'railway' in n.tags or 'tourism' in n.tags):
+            if nm and ('place' in n.tags or 'natural' in n.tags or 'railway' in n.tags or n.tags.get('tourism') == 'alpine_hut'):
                 for w in bez(nm):
                     MIE[w[:6]].append((n.location.lon, n.location.lat))
+            m = miejsce(n.tags) if len(n.tags) > 1 else None
+            if m:
+                POI.append((n.location.lon, n.location.lat, m))
 
         def relation(s, r):
             t = r.tags
@@ -212,6 +246,12 @@ def obiekty(pbf, tif, wyn):
 
     class B(osmium.SimpleHandler):
         def way(s, w):
+            m = miejsce(w.tags) if len(w.tags) > 1 else None
+            if m:
+                q = [(n.lon, n.lat) for n in w.nodes if n.location.valid()]
+                if q:
+                    a, b = zip(*q)
+                    POI.append(((min(a) + max(a)) / 2, (min(b) + max(b)) / 2, m))
             rz = w.tags.get('waterway') in ('river', 'stream', 'canal') and w.tags.get('name')
             if w.id not in wany and not rz:
                 return
@@ -222,7 +262,7 @@ def obiekty(pbf, tif, wyn):
                     RW.append((w.id, w.tags.get('waterway'), w.tags.get('name')))
 
     B().apply_file(pbf, locations=True)
-    print('szlaki', len(rel), 'rzeki-relacje', len(wrel), 'drogi', len(G), 'odcinki rzek', len(RW), flush=True)
+    print('szlaki', len(rel), 'rzeki-relacje', len(wrel), 'drogi', len(G), 'odcinki rzek', len(RW), 'miejsca z opisem', len(POI), flush=True)
     wys = Wys(tif)
     OB, SEG = {}, collections.defaultdict(set)
     for i, t, m in rel:
@@ -348,7 +388,7 @@ def obiekty(pbf, tif, wyn):
         for q in (m.geoms if m.geom_type == 'MultiLineString' else [m]):
             c = list(q.coords)
             LIN.append((k, c if c[0] <= c[-1] else c[::-1]))
-    pickle.dump((OB, LIN), open(wyn, 'wb'))
+    pickle.dump((OB, LIN, POI), open(wyn, 'wb'))
     sz = [o for o in OB.values() if o['r'] != 'w']
     print('obiekty', len(OB), 'szlaki', len(sz), 'z profilem', sum('e' in o for o in sz), 'skąd-dokąd', sum(bool(o['a']) for o in sz), 'linie', len(LIN))
     for n in ('Żylica', 'Bzura', 'Skawa', 'Warta', 'Wisła', 'Pilica'):
@@ -387,7 +427,7 @@ def gz(b):
 def wojew(pkl, tif, gran, wyn):
     from shapely.geometry import LineString, Polygon, box
     from shapely.prepared import prep
-    OB, LIN = pickle.load(open(pkl, 'rb'))
+    OB, LIN, POI = pickle.load(open(pkl, 'rb'))
     g = json.load(open(gran))
     W = prep(Polygon([(mx(a), my(b)) for a, b in g]).buffer(2e-6))
     xs, ys = [mx(a) for a, b in g], [my(b) for a, b in g]
@@ -450,6 +490,12 @@ def wojew(pkl, tif, gran, wyn):
                             S.add((int((a + (e - a) * k / st) * n), int((b + (f - b) * k / st) * n)))
                 for x, y in S:
                     K[x, y]['w'].append([i, nm])
+            for lo, la, m in POI:
+                a, b = mx(lo) * n, my(la) * n
+                if B[0] * n - 1 <= a <= B[2] * n + 1 and B[1] * n - 1 <= b <= B[3] * n + 1:
+                    T = K[int(a), int(b)]
+                    T.setdefault('p', []).append([round((a - int(a)) * 8192), round((b - int(b)) * 8192), m])
+                    ile['ile miejsc'] += 1
         for (x, y), T in K.items():
             if W.intersects(box(x / n, y / n, (x + 1) / n, (y + 1) / n)):
                 if not T['w']:
