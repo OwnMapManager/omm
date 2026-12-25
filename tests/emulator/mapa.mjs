@@ -164,6 +164,29 @@ const k = await p.evaluate(async () => {
 ok(/Skrzyczne.*Szlak pieszy żółty.*(km|mi)/.test(k.tx), 'karta szlaku: ' + JSON.stringify(k));
 await czekaj(700);
 await zrzut('szlak');
+// v1.69: miejsce z godzinami i las złożony z kafli – bez internetu
+await mapa(p, 49.70645, 19.0132, 17, 'turyst');
+const m = await p.evaluate(async () => {
+  const c = t => (document.querySelector('.obk') || {innerText: 'BRAK'}).innerText.replace(/\s+/g, ' ').slice(0, 200),
+    o = {};
+  await obTap({latlng: L.latLng(49.70645, 19.0132)});
+  o.park = c();
+  return o;
+});
+ok(/Parking Zbójnik.*(798|zbojnik)/.test(m.park), 'karta miejsca: ' + JSON.stringify(m));
+await czekaj(700);
+await zrzut('miejsce');
+await p.evaluate(() => obClose());
+await mapa(p, 49.7, 19.04, 14, 'turyst');
+const las = await p.evaluate(async () => {
+  const t = performance.now(),
+    r = await obTlo({latlng: L.latLng(49.7, 19.04)});
+  return {r, ms: Math.round(performance.now() - t), tx: (document.querySelector('.obk') || {innerText: 'BRAK'}).innerText.replace(/\s+/g, ' ').slice(0, 160)};
+});
+ok(las.r && /Las|Forest/.test(las.tx) && las.ms < 6000, 'las z kafli: ' + JSON.stringify(las));
+await czekaj(700);
+await zrzut('las');
+await p.evaluate(() => obClose());
 const g = await p.evaluate(async () => {
   await gtStart();
   GT.E = [{k: 'p', ll: [49.7158, 19.0318], nm: 'Szczyrk'}, {k: 's', id: 1599623, tap: [49.694, 19.02]}, {k: 'p', ll: [49.6845, 19.0302], nm: 'Skrzyczne', ele: 1257}, {k: 's', id: 1274539, tap: [49.6815, 19.0215]}, {k: 'p', ll: [49.6779, 19.0098], nm: 'Małe Skrzyczne', ele: 1211}, {k: 's', id: 9893892, tap: [49.685, 18.998]}];
