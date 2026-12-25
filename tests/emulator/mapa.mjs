@@ -165,7 +165,7 @@ ok(/Skrzyczne.*Szlak pieszy żółty.*(km|mi)/.test(k.tx), 'karta szlaku: ' + JS
 await czekaj(700);
 await zrzut('szlak');
 // v1.69: miejsce z godzinami i las złożony z kafli – bez internetu
-await mapa(p, 49.70645, 19.0132, 17, 'turyst');
+await mapa(p, 49.70645, 19.0132, 18, 'turyst'); // przy 17 ta ikona ustępuje miejsca sąsiednim
 const m = await p.evaluate(async () => {
   const c = t => (document.querySelector('.obk') || {innerText: 'BRAK'}).innerText.replace(/\s+/g, ' ').slice(0, 200),
     o = {};
