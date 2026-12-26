@@ -1,0 +1,22 @@
+diff --git a/app/omm.html b/app/omm.html
+index 9d6b8ea..cd33ac4 100644
+--- a/app/omm.html
++++ b/app/omm.html
+@@ -57094,9 +57094,14 @@ function navDraw() {
+     let m = NAV._pk === NAV.posT && NAV._m ? NAV._m : null;
+     if (!m) {
+       m = segBest(0, P.length);
+-      if (NAV.j != null) {
+-        const w = segBest(NAV.j - 20, NAV.j + 600); // ok. 200 m wstecz, 6 km naprzód
+-        if (w.d <= m.d + 15) m = w;
++      // v1.72: pętla (start i meta w tym samym miejscu) – w pierwszej połowie trasy koniec się nie liczy, inaczej nawigacja
++      // ruszająca ze startu od razu mówiła „Na miejscu”
++      const kolko = P.length > 20 && hav(P[0], P[P.length - 1]) < 150,
++        pol = Math.floor(P.length / 2);
++      if (NAV.j != null || kolko) {
++        const j0 = NAV.j || 0,
++          w = segBest(j0 - 20, kolko && j0 < pol ? Math.min(j0 + 600, Math.floor(P.length * 0.75)) : j0 + 600); // ok. 200 m wstecz, 6 km naprzód
++        if (w.d <= m.d + (NAV.j == null ? 40 : 15)) m = w;
+       }
+       if (P.length < 2) m = {i: 0, d: hav(pos, P[0]), q: P[0]};
+       NAV._pk = NAV.posT;
