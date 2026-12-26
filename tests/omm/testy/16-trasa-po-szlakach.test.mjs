@@ -53,6 +53,8 @@ export const testy = {
       o.br = __br;
       o.pasek = document.querySelector('.gtbar').hidden;
       o.uch = document.querySelectorAll('.gth').length;
+      GT.et = true; // v1.72: lista etapów rozwijana osobno
+      gtKarta();
       o.karta1 = document.querySelector('.gtk').innerText.replace(/\s+/g, ' ');
       o.prof = !!document.querySelector('.gtk .obp') && GT.prof.e.length > 20;
       // bez powrotu
@@ -116,7 +118,7 @@ export const testy = {
       const dlg0 = document.querySelectorAll('.dback').length,
         p = gtUpusc(GT.seg.find(q => q.t === 's'), L.latLng(q2));
       await w(300);
-      if (document.querySelectorAll('.dback').length > dlg0) document.querySelector('.dback .db button, .dback button').click();
+      if (document.querySelectorAll('.dback').length > dlg0) document.querySelector('.dback .db button').click();
       await p;
       await __gt();
       o.inny = GT.E[1].k === 's' && GT.E[1].id !== 165257 && GT.E[1].a === undefined;
@@ -132,15 +134,16 @@ export const testy = {
       await __gt();
       o.siec = /Spróbuj ponownie/.test(document.querySelector('.gtk').textContent);
       // zapis
-      const n = TRK.items.length;
+      const n = TRK.items.length,
+        GT_E = GT.E.length;
       gtZapisz();
       await w(200);
-      [...document.querySelectorAll('.dback button')].find(b => /›/.test(b.textContent)).click();
+      [...document.querySelectorAll('.dback button')].find(b => /ślady|›/.test(b.textContent)).click();
       await w(300);
       [...document.querySelectorAll('.dback button')].find(b => /^(OK|Zapisz|Gotowe)/.test(b.textContent.trim())).click();
       await w(300);
       const t = TRK.items[TRK.items.length - 1];
-      o.zap = [TRK.items.length - n, t.noTime, t.pts.length > 5, t.pts[3][2] > 100, /km · ok\./.test(t.ds), /^A – B/.test(t.nm)];
+      o.zap = [TRK.items.length - n, t.noTime, t.pts.length > 5, t.pts[3][2] > 100, !t.ds && t.wyc.E.length === GT_E && t.wyc.len > 500, /^A – B/.test(t.nm)];
       o.po = [mode, !!GT, document.querySelectorAll('.gtk, .gtbar').length, localStorage.getItem(GT_KEY), $('info').style.display];
       return o;
     });

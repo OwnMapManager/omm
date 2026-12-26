@@ -70,6 +70,8 @@ Co (stan v153/v154):
   ≤ 60 m) = jedno ostrzeżenie; urządzenie z kierunkiem w OSM (`from` → `to`/`force`/`device`, pole az w bazie) odpada, gdy
   kierunek dojazdu różni się o ≥ 75°, bez kierunku ostrzega zawsze. Po zamknięciu aplikacji w trasie nawigacja wraca
   (`navResume`: w nagrywaniu do 15 min od razu, inaczej pytanie, do 2 h). Instrukcja planera tylko z ⋮ → „Jak to działa”.
+- **v1.72 (pkt 635, zgoda Pawła 26.12)**: nawigacja po pętli (start i meta do 150 m od siebie) – w pierwszej połowie trasy koniec
+  się nie liczy przy szukaniu postępu (`navPos`), więc ruszenie ze startu nie kończy się od razu „Na miejscu”.
 - **v1.67 (pkt 615, zgoda Pawła 24.12, wariant A1)**: cel nawigacji w jednej wąskiej linii (`.ncel`, `navCelShow`: flaga i nazwa,
   13 px, za długa ucięta „…”) pod paskiem karty, na prawo od strzałki; widoczny całą jazdę, znika tylko, gdy w tym miejscu jest
   niebieska tablica drogowa. Cel bez nazwy – miejscowość i ulica z mapy.

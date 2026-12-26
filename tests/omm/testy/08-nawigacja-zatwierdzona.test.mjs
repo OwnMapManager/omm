@@ -594,6 +594,35 @@ export const testy = {
     });
     sprawdz(r.car && Math.abs(r.car[0] - 50.06003) < 0.0002, `miejsce auta zapamiętane: ${JSON.stringify(r)}`);
   },
+  // v1.72 (pkt 635, zgoda Pawła 26.12): pętla – start i meta w tym samym miejscu
+  async 'pętla ruszająca ze startu: nie „Na miejscu” od razu, dojazd dopiero po całym kole'({page, url}) {
+    sprawdz(await start(page, url), 'nawigacja się nie włączyła');
+    const r = await page.evaluate(async () => {
+      const P = [],
+        n = 12;
+      for (let k = 0; k <= n; k++) P.push([50.06, 19.93 + k * 0.0007]);
+      for (let k = 1; k <= n; k++) P.push([50.06 + k * 0.00045, 19.93 + n * 0.0007]);
+      for (let k = 1; k <= n; k++) P.push([50.06 + n * 0.00045, 19.93 + (n - k) * 0.0007]);
+      for (let k = 1; k <= n; k++) P.push([50.06 + (n - k) * 0.00045, 19.93]);
+      navStop(true);
+      navStart(P[P.length - 1], 'Pętla', P, {prof: 'foot'});
+      await new Promise(r => setTimeout(r, 300));
+      const all = NAV.suf[0];
+      await window.__step(50.06003, 19.930015, 90); // stoi na starcie, odrobinę bliżej ostatniego odcinka
+      const o = {start: [!!NAV.arrived, NAV.left > all * 0.9]};
+      let gdzie = null;
+      for (let k = 0; k < P.length; k++) {
+        await window.__step(P[k][0], P[k][1], 0);
+        if (NAV.arrived) {
+          gdzie = k / (P.length - 1);
+          break;
+        }
+      }
+      o.gdzie = gdzie;
+      return o;
+    });
+    sprawdz(r.start.join() === 'false,true' && r.gdzie > 0.9, `pętla: ${JSON.stringify(r)}`);
+  },
   async 'nawigacja z nagrywaniem – ■ z pauzą i czasem'({page, url}) {
     sprawdz(await start(page, url, {rec: true}), 'nawigacja się nie włączyła');
     await czekaj(1500);

@@ -196,7 +196,7 @@ export const testy = {
       window.fetch = f;
       return o;
     });
-    sprawdz(r.ile > 100 && r.guziki.join() === '4,2,true' && r.nazwa && r.schowane && r.brak, JSON.stringify(r));
+    sprawdz(r.ile > 100 && r.guziki.join() === '3,2,true' && r.nazwa && r.schowane && r.brak, JSON.stringify(r));
     sprawdz(r.wiaty.join() === 'true,true,true' && r.mapa.join() === 'true,true,true,true,true' && r.kolej && r.przycisk && r.po.join() === 'true,true', JSON.stringify(r));
     sprawdz(r.karta.join() === 'true,true' && r.wraca.join() === 'true,true' && r.koniec.join() === 'true,0,false' && !bledy.length, JSON.stringify([r, bledy]));
     sprawdz(/odmówił odpowiedzi \(kod 403\)/.test(r.odmowa) && !/nic nie znaleziono/.test(r.odmowa), r.odmowa);
