@@ -337,7 +337,7 @@ export const testy = {
       kl('Zapisz');
       await w(100);
       const n0 = TRK.items.length;
-      [...document.querySelectorAll('.dback button')].find(b => /›/.test(b.textContent)).click();
+      [...document.querySelectorAll('.dback button')].find(b => /ślady|›/.test(b.textContent)).click();
       await w(200);
       const t = TRK.items[TRK.items.length - 1];
       o.zap = [TRK.items.length - n0, t.noTime, t.pts.length > 50, t.pts[5][2] > 100, !!OBK];

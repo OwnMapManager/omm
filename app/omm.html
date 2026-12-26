@@ -9460,6 +9460,7 @@ html .dbox button.ombx, .ombx { display: inline-flex; align-items: center; justi
 html.sk-krawedzie .dbox.srchdlg > .db.ombrow.omb4 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; overflow: visible; }
 html.sk-krawedzie .dback .dbox.srchdlg > .db.ombrow.omb4 button.omb { width: auto; max-width: none; margin: 0; }
 html.sk-krawedzie .dbox.srchdlg.pisze > .db.ombrow.omb4 { display: none !important; }
+html.sk-krawedzie .dbox.srchdlg > .db.ombrow.omb4 button:nth-child(3):last-child { grid-column: 1 / -1; }
 html .dbox .ombrow button.omb, .ombrow .omb { flex: 1 1 0; min-width: 0; padding: 6px 6px; font-size: 13px; white-space: normal; text-align: left; }
 .srchdlg { position: relative; }
 .srchdlg .srchx0 { position: absolute; top: 8px; right: 8px; z-index: 2; }
@@ -10819,6 +10820,7 @@ html.sk-krawedzie .dback .dbox .dt, #prof .pt { font: 700 18px/1.25 var(--ff), s
 .obk .shx, .obk .gtu { width: 44px; height: 44px; margin: -11px 0 -11px; padding: 11px; }
 .obk .gtu + .gtu { margin-left: -11px; }
 .obk .shx { margin-right: -11px; margin-left: -11px; }
+.obk .gtu + .shx { margin-left: -15px; }
 .obk .gtu svg { width: 22px; height: 22px; }
 .gtk .gtc.open svg, .wynk .gtc.open svg { transform: none !important; }
 .obk .gtc svg { transition: transform 0.15s; }
@@ -10883,6 +10885,11 @@ html.sk-krawedzie #skinfo .skdate { font: 700 18px/1.25 var(--ff), sans-serif !i
 #skinfo .skdate::first-letter { text-transform: uppercase; }
 #plcard .plpb, #plcard .rpsub button { border-radius: 12px !important; }
 .stwb { display: block; width: 100%; min-height: 44px; margin: 10px 0 0 !important; border: 0 !important; border-radius: 14px !important; background: none !important; color: var(--txt) !important; box-shadow: inset 0 0 0 1.3px var(--okln) !important; font: 600 14px var(--ff), sans-serif !important; }
+/* komunikaty: ta sama karta co podpowiedzi, nad przyciskami dołu; przy otwartym oknie u góry – niczego nie zasłania */
+html.sk-krawedzie body:not(.navon) .toast:not(.afbar) { left: 12px !important; right: 104px !important; bottom: calc(14px + var(--sa)) !important; padding: 10px 14px !important; min-height: 24px; border-radius: 14px !important; box-shadow: 0 0 0 1.3px var(--okln), 0 4px 14px rgba(0, 0, 0, 0.14) !important; font-size: 14.5px !important; }
+html.sk-krawedzie body:is(.rec, .trnon):not(.navon) .toast:not(.afbar) { right: 12px !important; bottom: calc(84px + var(--sa)) !important; }
+html.sk-krawedzie body:is(.skpopo, .obon, .gton, .planon, .sks):not(.navon) .toast:not(.afbar) { right: 12px !important; top: calc(62px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; }
+html.sk-krawedzie .leaflet-popup.skpop .tph { align-items: flex-start !important; }
 .rmenu { padding: 6px 0 !important; border-radius: 14px !important; }
 #bmenu .okgl, #dmenu .okgl, #plcard .okgl { display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin: 0 0 8px; padding: 0 !important; }
 #bmenu .okgl b, #dmenu .okgl b, #plcard .okgl b { flex: 1; font: 700 18px/1.25 var(--ff), sans-serif; letter-spacing: 0; text-transform: none; color: var(--txt); }
@@ -39513,6 +39520,7 @@ function trkRender() {
     recAll = !!REC && recTrkOn() && !FOCUS; // v126 (pkt 391): w czasie nagrywania widać wszystkie widoczne ślady trybu – cieńsze, przygaszone
   TRK.items.forEach(t => {
     const l = trkLayer(t);
+    if ((GT && GT.edit === t) || (PLN && PLN.edit === t)) return; // v1.72: poprawiana trasa – widać tylko nową linię
     if (FOCUS && FOCUS.k === 'trk' && FOCUS.t !== t) return; // v99 (Q1): tryb skupienia – tylko otwarty ślad
     if (!(FOCUS && FOCUS.t === t) && !viewTrkOk(t) && !recAll) return; // v102: Ślady – tylko otwarta grupa / warstwa (v126: w czasie nagrywania wszystkie)
     if (!l || !l.vis || t.vis === false || !cv.has(l.cat)) return;
@@ -40444,7 +40452,7 @@ function trasaDane(t) {
     typ: c === 'auto' ? 'a' : c === 'bicycle' ? 'r' : c === 'horse' ? 'k' : 'p'
   };
 }
-const trasaCzasPodp = typ => ({p: _t('ok. pieszo'), r: _t('ok. rowerem'), a: _t('ok. autem'), k: _t('ok. konno')})[typ] || _t('ok. tyle czasu');
+const trasaCzasPodp = typ => ({p: _t('ok. pieszo'), r: _t('ok. rowerem'), a: _t('ok. autem'), k: _t('ok. konno')})[typ] || _t('czas ok.');
 function trasaPopup(t, ll, el, act, actW) {
   const r = t.plan,
     hd = h('div', 'tph'),
@@ -42933,14 +42941,14 @@ function trkSheet() {
         // nazwa, a pod nią data, dystans i czas
         nm.append(
           h('span', 'tnm', t.nm || _t('Ślad')),
-          isPlanT(t)
-            ? h('span', 'tdt', _t('Zaplanowana trasa') + ' · ' + fkm(s.d) + (t.plan.up != null ? ' · ↑ ' + fel(t.plan.up) : ''))
+          isTrasa(t)
+            ? h('span', 'tdt', fkm(s.d) + ' · ' + (isPlanT(t) ? _t('Zaplanowana trasa') : _t('Wycieczka'))) // v1.72: długość pierwsza – nie ucina się
             : h(
             'span',
             'tdt',
-            fday(t.st) +
+            fkm(s.d) +
               ' · ' +
-              fkm(s.d) +
+              fday(t.st) +
               (s.dur ? ' · ' + fdur(s.dur) : '') +
               // v90: zdjęcia i punkty dodane do śladu
               ((n => (n ? ' · 📷 ' + n : ''))((t.wp || []).filter(w => w.ph && w.ph.length).length)) +
@@ -54315,6 +54323,7 @@ function gtKoniec() {
   if (!GT) return;
   const me = GT;
   GT = null;
+  if (me.edit) trkRender();
   if (me.card) me.card.remove();
   if (me.bar) me.bar.remove();
   map.removeLayer(me.g);
@@ -54375,6 +54384,7 @@ async function gtZapisz() {
     t = ed || {id: uid(), l: lid, nm: (nm.trim() || gtNazwa()).slice(0, 200), st: Date.now()};
   if (ed) wycZDawnej(ed);
   Object.assign(t, {wyc: JSON.parse(JSON.stringify(wyc)), pts, sg: [], noTime: true, up: Date.now()});
+  if (!ed && pr && pr.e) t.cm = 'wysokosc'; // linia i profil w tych samych kolorach
   if (l) l.vis = true;
   if (c) c.vis = true;
   if (!ed) TRK.items.push(t);
@@ -54414,6 +54424,7 @@ async function gtPopraw(t) {
   await gtStart(null, true);
   if (!GT) return;
   GT.edit = t;
+  trkRender();
   gtWczytaj({...JSON.parse(JSON.stringify(w)), faza: 'trasa', typW: 1});
 }
 function gtWczytaj(d) {
@@ -64076,7 +64087,7 @@ function searchDlg(pick, sopt) {
       }, 'omb'),
       BI('route', _t('Zaplanuj trasę'), () => (fin(), trasaDlg()), 'omb') // v1.72: wycieczka i pętla w środku
     );
-  bt.classList.toggle('omb4', bt.children.length > 3);
+  bt.classList.toggle('omb4', bt.children.length > 2);
   back.append(box);
   back.addEventListener('click', e => {
     if (e.target === back) fin();
@@ -66758,6 +66769,7 @@ function planStart(edit) {
   }
   planUi();
   planRoute();
+  if (edit) trkRender(); // v1.72: bez starej linii pod poprawianą
   // v161 (pkt 588): instrukcja planera tylko na żądanie (⋮ → „Jak to działa”) – przy pierwszej trasie zasłaniała mapę
   // v133 (pkt 456): bez podpowiedzi o niezapisanej trasie – zasłaniała „Zapisz” i „Nawiguj”; ostatni cel jest w Szukaj → Ostatnie
 }
@@ -67641,7 +67653,9 @@ function planExit() {
   setTimeout(() => !NAV && !PLN && algClear(), 0); // v144: wyniki „wzdłuż trasy” zostają tylko na nawigację
   loopEnd();
   if (PLN && PLN.av) PLN.av.dead = true;
+  const ed = PLN && PLN.edit;
   PLN = null;
+  if (ed) trkRender();
   mode = null;
   document.body.classList.remove('planon', 'rtpick');
   const c = $('plcard');
