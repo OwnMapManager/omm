@@ -10880,6 +10880,11 @@ html.sk-krawedzie .leaflet-popup.skpop .wyc .tstg span { font-size: 13px; margin
 html.npw .wyc .tstg, html.npw .leaflet-popup.skpop .tstg { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 22px; }
 html.sk-krawedzie .leaflet-popup.skpop .tph, html.sk-krawedzie .leaflet-popup.skpop .cph { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 html.sk-krawedzie .leaflet-popup.skpop .leaflet-popup-content-wrapper { padding: 0 !important; }
+html.sk-krawedzie .leaflet-popup.skpop .cpop2 { padding-top: 0 !important; margin-top: 0 !important; }
+html.sk-krawedzie .leaflet-popup.skpop .cpop2 .cpt { margin: 0 !important; padding: 0 !important; }
+.cpop2 .cpwx { margin: -10px 0 !important; }
+.cpop2 .cpwx[hidden] { display: none !important; }
+#bmenu .okgl, #dmenu .okgl { margin-top: 3px; }
 html.sk-krawedzie #skside .skfog.b { background: rgba(var(--kfog), 0.975) !important; }
 html.sk-krawedzie #skinfo .skdate { font: 700 18px/1.25 var(--ff), sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--txt) !important; }
 #skinfo .skdate::first-letter { text-transform: uppercase; }
@@ -54397,7 +54402,12 @@ function trasaPoZapisie(t, l, c, ed) {
   // v1.72 (pkt 630): po zapisaniu od razu widać trasę, a „Moje” otworzy się na Śladach
   if (l && l.cat && trkCats().some(q => q.id === l.cat)) TRK[isW() ? 'catW' : 'catP'] = l.cat;
   mojeTab('slady');
-  toastMsg(ed ? _t('Zapisano zmiany trasy „') + (t.nm || '') + '”' : _t('Zapisano. Trasa jest w Moje › Ślady › ') + (l ? l.name : ''));
+  const tx = ed ? _t('Zapisano zmiany trasy „') + (t.nm || '') + '”' : _t('Zapisano. Trasa jest w Moje › Ślady › ') + (l ? l.name : '');
+  if (viewKind() === 'map') {
+    // widok przechodzi na Ślady – jeden komunikat zamiast dwóch po sobie
+    viewSetKind('trk');
+    toastAct(tx, _t('Pokaż też mapę'), () => viewSet('all'));
+  } else toastMsg(tx);
   trkFocus(t);
 }
 async function gtPopraw(t) {

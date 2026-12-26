@@ -32,6 +32,24 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - Menedżer „Moje” (`menuOpen('moje')`, `mojeTabsUi`, `mojeTab`): pasek `#ktop` z zakładkami `#ktabs` (Mapy | Ślady | Zdjęcia) (przekładki rysowane filtrem `#kinkf` = `SKL_INK`), wiersz `#sh`: ‹ `#mname` `#mnew` ✕; podpowiedź pustej mapy `mHint`.
 - Ikony „Tusz z plamką”: `scripts/ikony-zrodlo.mjs` → `scripts/ikony-tusz.mjs` generuje `IC`; rejestr `IC` w omm.html.
 
+### Jeden wzór okna (v1.72, pkt 627–629)
+- Style w ostatniej warstwie CSS („v1.72 (pkt 628): JEDEN WZÓR OKNA”): `.obk` (karty), `.leaflet-popup.skpop` (okienka mapy, śladów, tras),
+  `.dback .dbox` (pytania i listy), `#plcard`, `#bmenu`, `#dmenu`. Tło `--kfogb` 0,975, obrys przycisków `--okln`, główny przycisk `--okzi`.
+- `.okx` w każdym okienku mapy: ptaszek `.okxz` + ✕ `.okxx` (dokłada je `popupopen`); w kartach `.gtc` + `.shx`; w oknach wyboru `.dokx`
+  (także obserwator `.dback` zamienia dolne „Zamknij” na ✕); nagłówek menu `okNagl()`.
+- `okZwin(R, z)`: klasa `zw`, zostaje nagłówek i `.okzt` (tekst z `R._okt` albo pierwsze cztery liczby). Karty z własnym stanem (WYN, GT) mają
+  `el._okz(z)`. Pociągnięcie nagłówka i dotknięcie zwiniętego paska – jeden globalny moduł zdarzeń. `okSlad()` – otwarte okno śladu / trasy.
+- `okNad(el, granice)`: mapa podjeżdża, żeby obiekt był nad oknem (`pop._okB` – cały kształt).
+- `poOknie(fn, wroc)`: po zamknięciu okna wraca to, z którego je otwarto (Statystyki → okno śladu, Pomoc → Ustawienia).
+- Komunikaty (`.toast`): karta u dołu obok REC, a przy otwartym oknie u góry. „Wielkość napisów w oknach”: `omm-napisy` → `--npz` (zoom treści okien).
+
+### Zapisane trasy (v1.72, pkt 627, 630)
+- `t.wyc = {typ, len, up, dn, back, E, Z, start, meta}` – wycieczka (walidacja w `cleanTrk`); `t.plan` – trasa z planera; sprzed v1.72 liczby są
+  w opisie (`wycDawna`, `WYC_RX`), przy zmianie opisu przechodzą do `t.wyc` (`wycZDawnej`). `trasaPopup` – jedno okno dla wszystkich trzech.
+- `gtPopraw(t)` → `gtStart(null, true)` + `gtWczytaj()`; bez etapów odtwarza trasę z punktów po drodze. `GT.edit` / `PLN.edit` – zapis w miejscu,
+  stara linia schowana w `trkRender`. `planStart(edit)` bierze przebieg z zapisanej linii – trasa nie zmienia się od samego otwarcia.
+- `trasaDlg()` (przycisk Trasa) – dojazd, wycieczka, pętla. Wysokości w planerze najpierw z pobranej mapy (`gtProfil`), potem z serwera.
+
 ## Mapa i podkłady
 - Leaflet 1.9.4 + leaflet-rotate 0.2.8. Własne panele mają „bliźniaka” na znaczniki (obracana mapa, stojące ikony).
 - Podkłady `BASES`; `baseWatch` przełącza na OSM, gdy podkład nie odpowiada 8 s.
