@@ -255,13 +255,13 @@ export const testy = {
       o.twardo = Math.round(Math.max(F[1].A, F[1].B) - 3000);
       // powrót tą samą drogą → drugie zapytanie z niechęcią do zajętej
       const zap = [];
-      gtDoj = async (a, b, om = '') => (zap.push(om), {p: om ? [a, ll(1000, 300), b] : [a, b], ok: 1});
+      gtDoj = async (a, b, om) => (zap.push(om), {p: om ? [a, ll(1000, 300), b] : [a, b], ok: 1});
       const seg = [
-        {t: 'x', a: ll(0, 0), b: ll(2000, 0), p: [ll(0, 0), ll(2000, 0)], ok: 1, len: 2000},
-        {t: 'x', a: ll(2000, 0), b: ll(0, 0), p: [ll(2000, 0), ll(0, 0)], ok: 1, len: 2000}
+        {t: 'x', a: ll(0, 0), b: ll(2000, 0), p: [ll(0, 0), ll(2000, 0)], ok: 1, tel: 1, len: 2000},
+        {t: 'x', a: ll(2000, 0), b: ll(0, 0), p: [ll(2000, 0), ll(0, 0)], ok: 1, tel: 1, len: 2000}
       ];
       await gtOmijaj(seg, () => true);
-      o.omija = [zap.length, /^&nogos=[\d.,|]+$/.test(zap[0]), seg[0].p.length, seg[1].p.length, Math.round(gtPowtorki([ll(0, 0), ll(2000, 0)], [T]).m)];
+      o.omija = [zap.length, Array.isArray(zap[0]) && zap[0].length > 20 && /^&nogos=[\d.,|]+$/.test(gtNogos(zap[0])), seg[0].p.length, seg[1].p.length, Math.round(gtPowtorki([ll(0, 0), ll(2000, 0)], [T]).m)];
       // wejście na szlak: droga wprost do końca łączy się z nim dalej niż najbliższe miejsce
       const e = {k: 's', id: 1, T, A: 3000, B: 3600},
         s2 = [

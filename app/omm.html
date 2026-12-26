@@ -9456,6 +9456,10 @@ html .dbox .db button.omb, html .dbox button.omb, .omb { display: inline-flex; a
 .omb .ic, .omb svg { flex: none; }
 html .dbox button.ombx, .ombx { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 1.6px solid var(--txt) !important; background: rgba(var(--kfog), 0.66) !important; color: var(--txt) !important; padding: 0; }
 .ombrow { display: flex !important; gap: 6px; flex-wrap: nowrap; }
+/* v1.71 (pkt 625): cztery przyciski w dwóch rzędach; po zaczęciu pisania ustępują wynikom */
+html.sk-krawedzie .dbox.srchdlg > .db.ombrow.omb4 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; overflow: visible; }
+html.sk-krawedzie .dback .dbox.srchdlg > .db.ombrow.omb4 button.omb { width: auto; max-width: none; margin: 0; }
+html.sk-krawedzie .dbox.srchdlg.pisze > .db.ombrow.omb4 { display: none !important; }
 html .dbox .ombrow button.omb, .ombrow .omb { flex: 1 1 0; min-width: 0; padding: 6px 6px; font-size: 13px; white-space: normal; text-align: left; }
 .srchdlg { position: relative; }
 .srchdlg .srchx0 { position: absolute; top: 8px; right: 8px; z-index: 2; }
@@ -10429,7 +10433,26 @@ body.rectrk .leaflet-trkP-pane, body.rectrk .leaflet-trkW-pane { display: block 
 #skrv { left: 16px; bottom: calc(74px + var(--sa)); min-height: 36px; }
 #ovprog { position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); top: calc(64px + var(--sat, 0px)); padding: 5px 12px; border-radius: 14px; background: var(--card, #fff); color: var(--txt); font: 500 12.5px var(--ff), sans-serif; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2); pointer-events: none; }
 #ovprog[hidden] { display: none; }
-#catchip { position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); top: calc(64px + var(--sat, 0px)); display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 14px; border: 0; border-radius: 18px; background: var(--card, #fff); color: var(--txt); font: 500 13px var(--ff), sans-serif; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.22); }
+/* v1.71 (pkt 625): znalezione miejsca na mapie – pinezki, lista na dole, „Szukaj w tej okolicy” u góry */
+.wynp { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)); }
+.wynp path:first-child { stroke: #fff; stroke-width: 2.5; }
+.wynk { display: flex; flex-direction: column; overflow: hidden; max-height: 46vh; }
+.wynk[hidden] { display: none; }
+.wynk .obg { flex: none; }
+.wynk .gtu { flex: none; width: 40px; height: 44px; margin: -11px -4px -8px 0; padding: 9px; border: 0; background: none; box-shadow: none; color: inherit; }
+.wynk .gtc svg { transition: transform 0.15s; }
+.wynk .gtc.open svg { transform: rotate(180deg); }
+.wynl { flex: 0 1 auto; max-height: 176px; min-height: 0; margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.wynl button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 54px; margin: 0; padding: 6px 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--txt) 14%, transparent); border-radius: 0; background: none; box-shadow: none; color: inherit; text-align: left; font: 500 13px/1.25 var(--ff), sans-serif; }
+.wynl button span:last-child { min-width: 0; overflow-wrap: anywhere; opacity: 0.75; }
+.wynl b { display: block; font: 600 15px/1.2 var(--ff), sans-serif; }
+.gtbar.wynb { padding: 0; }
+.gtbar.wynb[hidden] { display: none; }
+.gtbar.wynb button { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 18px; border: 0; background: none; box-shadow: none; color: inherit; font: 700 15px var(--ff), sans-serif; }
+.gtbar.wynb button:disabled { opacity: 0.6; }
+.trow .ti .obi { width: 26px; height: 26px; margin: 0; border-radius: 7px; font-size: 16px; }
+.trow .ti .obi svg { width: 19px; height: 19px; }
+html .dbox button.srchall { display: flex; width: 100%; margin: 8px 0 4px; }
 .catpt { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid #d2691e; color: #2e7d32; display: grid; place-items: center; box-shadow: 0 1px 3px #0005; }
 /* v127 (pkt 399): panel dymka / legendy z dołu – tworzenie i edycja */
 .bxp { position: fixed; z-index: 1002; left: 0; right: 0; bottom: 0; max-height: 52vh; display: flex; flex-direction: column; background: var(--card, #fff); color: var(--txt); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2); padding: 8px max(12px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-right, 0px)); }
@@ -10501,6 +10524,18 @@ body.gton #fin, body.gton #info, body.gton #tools { display: none !important; }
 .gtbar button { flex: none; display: flex; align-items: center; gap: 5px; min-height: 40px; margin: 0 -8px 0 0; padding: 0 10px; border: 0; border-radius: 12px; background: #4f6d39; color: #fff; font: 600 13px var(--ff), sans-serif; }
 .gtk { display: flex; flex-direction: column; max-height: 64vh; overflow: hidden; }
 .gtk > * { flex: none; }
+/* v1.71 (pkt 626): układanie trasy – kółko, pasek i kropki biegnące po trasie */
+.gtukl { --z: #4f6d39; padding-bottom: 2px; }
+.dark .gtukl { --z: #8fc46a; }
+.gtkr { flex: none; width: 36px; height: 36px; margin-right: 12px; }
+.gtkr svg { display: block; width: 36px; height: 36px; fill: none; stroke: var(--z); stroke-width: 4; stroke-linecap: round; animation: gtkr 0.9s linear infinite; }
+.gtkr circle { stroke: currentColor; opacity: 0.15; }
+.gtpas { position: relative; height: 5px; margin-top: 14px; border-radius: 3px; background: color-mix(in srgb, var(--txt) 12%, transparent); overflow: hidden; }
+.gtpas i { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; border-radius: 3px; background: var(--z); animation: gtpas 1.25s ease-in-out infinite; }
+.gtleci { animation: gtleci 0.45s linear infinite; }
+@keyframes gtkr { to { transform: rotate(360deg); } }
+@keyframes gtpas { from { transform: translateX(-105%); } to { transform: translateX(270%); } }
+@keyframes gtleci { to { stroke-dashoffset: -9; } }
 .gtk[hidden] { display: none; }
 body:has(.dback) .obk { visibility: hidden; } /* okno pytania na szkle – karta nie prześwituje pod nim */
 .gtk .gtu { flex: none; width: 40px; height: 44px; margin: -11px -4px -8px 0; padding: 9px; border: 0; background: none; box-shadow: none; color: inherit; }
@@ -10974,6 +11009,62 @@ const EN = {
   "Ślady · Zaplanowane trasy": "Tracks · Planned routes",
   "Kopia zapasowa, wygląd, GPS, nawigacja, pomoc": "Backup, appearance, GPS, navigation, help",
   "Panel Dziś – co i w jakiej kolejności pokazywać…": "Today panel – what to show and in what order…",
+  " najbliższych · przybliż, żeby zobaczyć resztę": " nearest · zoom in to see the rest",
+  " w tym widoku · od najbliższego": " in this view · nearest first",
+  " · od najbliższego": " · nearest first",
+  "). Spróbuj za chwilę.": "). Try again in a moment.",
+  "Automat paczkowy": "Parcel locker",
+  "Automaty paczkowe": "Parcel lockers",
+  "Bank": "Bank",
+  "Bar": "Bar",
+  "Bar lub pub": "Bar or pub",
+  "Bar szybkiej obsługi": "Fast food",
+  "Biblioteka": "Library",
+  "Biuro lub urząd": "Office",
+  "Boisko": "Sports pitch",
+  "Cmentarz": "Cemetery",
+  "Dentysta": "Dentist",
+  "Dom kultury lub urząd": "Community centre or town hall",
+  "Dom kultury lub świetlica": "Community centre",
+  "Drogeria": "Drugstore",
+  "Dworzec autobusowy": "Bus station",
+  "Jezioro, staw albo zalew": "Lake, pond or reservoir",
+  "Kapliczka": "Wayside shrine",
+  "Krzyż przydrożny": "Wayside cross",
+  "Kwiaciarnia": "Florist",
+  "Myjnia samochodowa": "Car wash",
+  "Na mapie · od najbliższego": "On the map · nearest first",
+  "Nie udało się szukać w tej okolicy – spróbuj za chwilę": "Could not search this area – try again in a moment",
+  "Obiekt sportowy": "Sports venue",
+  "Plac zabaw": "Playground",
+  "Pokaż listę": "Show list",
+  "Pokaż wszystkie na mapie": "Show all on the map",
+  "Przychodnia": "Clinic",
+  "Przystanek autobusowy": "Bus stop",
+  "Pytam serwer tras – to miejsce jest poza pobraną mapą": "Asking the routing server – this place is outside the downloaded map",
+  "Rzeźba lub mural": "Sculpture or mural",
+  "Salon kosmetyczny": "Beauty salon",
+  "Salon lub warsztat samochodowy": "Car dealer or garage",
+  "Serwer adresów odmówił odpowiedzi (kod ": "The address server refused to answer (code ",
+  "Sklep elektroniczny": "Electronics shop",
+  "Sklep meblowy": "Furniture shop",
+  "Sklep obuwniczy": "Shoe shop",
+  "Sklep z alkoholem": "Off-licence",
+  "Skrzynka pocztowa": "Post box",
+  "Stadion": "Stadium",
+  "Szukaj w tej okolicy": "Search this area",
+  "Szukam w Twoich mapach i śladach oraz wśród miejsc na pobranej mapie (sklep, paczkomat, szczyt, miejscowość) – bez internetu. Ulice i adresy – przyciskiem „Szukaj adresu” albo Enter.": "I search your maps and tracks and the places on the downloaded map (shop, parcel locker, peak, town) – without internet. For streets and addresses use “Search address” or Enter.",
+  "Szukam ścieżek": "Looking for paths",
+  "Szukam ścieżek między ": "Looking for paths between ",
+  "Tablica lub punkt informacyjny": "Information board or point",
+  "Teren chroniony": "Protected area",
+  "Urząd": "Town hall",
+  "W tym widoku nic takiego nie ma": "Nothing like that in this view",
+  "punktami": "points",
+  "punktem": "point",
+  "szlakami": "trails",
+  "szlakiem": "trail",
+  "Ładowarka samochodowa": "Car charger",
   "Dodaj szlak, szczyt albo miejsce": "Add a trail, peak or place",
   "Dotknij mapy tam, gdzie meta": "Tap the map where you finish",
   "Dotknij mapy tam, gdzie start": "Tap the map where you start",
@@ -11939,7 +12030,7 @@ const EN = {
   "Działki widać od przybliżenia ok. 1:30 000 (niżej i tak są nieczytelne). Raz obejrzane miejsca OMM pamięta przez 30 dni.": "Parcels appear from about 1:30,000 zoom (further out they are unreadable anyway). OMM remembers viewed places for 30 days.",
   "Długość w widocznym obszarze: ": "Length in the visible area: ",
   "Edytuj (tekst, wygląd, ogonek i ramka)": "Edit (text, look, tail and box)",
-  "Kropla z lupą – jak każde polecenie możesz ją przesunąć, wrzucić do folderu albo do schowka. Twoje punkty, ślady, adresy, współrzędne – i rodzaje miejsc w widocznym obszarze mapy, np. park, rzeka, wiata, źródło, a z rejestru GDOŚ: pomnik przyrody, rezerwat, park krajobrazowy, Natura 2000.": "The magnifier drop – like every command you can move it, put it in a folder or in the tray. Your points, tracks, addresses, coordinates – and kinds of places in the visible map area, e.g. park, river, shelter, spring, and from the GDOŚ register: natural monument, nature reserve, landscape park, Natura 2000.",
+  "Kropla z lupą – jak każde polecenie możesz ją przesunąć, wrzucić do folderu albo do schowka. Twoje punkty, ślady, adresy, współrzędne, miejsca z pobranej mapy (sklep, paczkomat, szczyt) – i rodzaje miejsc, np. park, rzeka, wiata, źródło, a z rejestru GDOŚ: pomnik przyrody, rezerwat, park krajobrazowy, Natura 2000.": "The magnifier drop – like every command you can move it, put it in a folder or in the tray. Your points, tracks, addresses, coordinates, places from the downloaded map (shop, parcel locker, peak) – and kinds of places, e.g. park, river, shelter, spring, and from the GDOŚ register: natural monument, nature reserve, landscape park, Natura 2000.",
   "Legenda bez opisów nie została zapisana": "A legend without descriptions was not saved",
   "Najpierw wybierz mapę i warstwę": "First choose a map and a layer",
   "Nowa legenda": "New legend",
@@ -15503,7 +15594,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v1.70'; // v1.70 = numer wewnętrzny 170 (scripts/prepare-www.mjs); po 1.99 jest 2.00
+const APP_VER = 'v1.71'; // v1.71 = numer wewnętrzny 171 (scripts/prepare-www.mjs); po 1.99 jest 2.00
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -32531,7 +32622,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Nagraj spacer","Czerwona kropka REC w prawym dolnym rogu zaczyna, ■ kończy i zapisuje. Działa przy zgaszonym ekranie."],
 ["Przyciski","Z lewej Punkt, Rysuj, Zmierz i Zdjęcie. Z prawej Trening, Moje i Podkład, u góry Szukaj i Moja pozycja. „PRYWATNY ▾” to tryb pracy i Ustawienia. Podpisy przycisków włączysz na stałe w Ustawieniach → Wygląd i język."]]],
 ["basemap","Mapa",[["Podkład i nakładki","Przycisk warstw po prawej: mapa zwykła, lotnicza, satelitarna, terenowa, rowerowa. Niżej nakładki w grupach: teren, działki i sieci, las i turystyka (szlaki, wiaty, „Zanocuj w lesie”), ochrona przyrody. Oko włącza i wyłącza. Działki i budynki widać dopiero po przybliżeniu."],
-["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie i śląskie, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu, ze szlakami, poziomicami i rzeźbą terenu (do starszej mapy: „Dociągnij szlaki i poziomice”). Wygląd: Turystyczna, Topograficzna albo Zwykła (bez szlaków). Miejsca spoza pobranego obszaru doczytują się z sieci, bez szlaków i poziomic. Szukanie adresów i trasy nadal wymagają internetu."],["Dotknięcie szlaku, szczytu, rzeki","Na mapie offline dotknij kolorowego szlaku: zobaczysz skąd dokąd prowadzi, długość, czas, podejścia, zejścia i profil, a cały szlak się podświetli. Możesz go odwrócić, zapisać w Śladach albo ruszyć z nawigacją. Szczyt pokazuje wysokość i swoje szlaki, a rzeka – cały bieg i długość. Czas jest szacunkowy, bez odpoczynków."],["Dotknięcie miejsca, drogi, lasu","Mapa offline: dotknij ikony albo nazwy miejscowości – karta z rodzajem miejsca, godzinami, telefonem i liczbą miejsc (jeśli są w OpenStreetMap) oraz Zapisz i Nawiguj. Droga lub ścieżka pokaże numer, nawierzchnię i zakazy. Budynek, las, łąka, staw, jezioro i rezerwat – powierzchnię i obwód, a „Zapisz jako pole” doda kształt do Twojej mapy. Przy otwartej karcie dotknięcie drogi lub obszaru tylko ją zamyka."],["Zaplanuj wycieczkę","Przytrzymaj miejsce na mapie → Wycieczka (jest też na karcie szlaku, w okienku Twojego obiektu i w Szukaj). Dotykaj szlaków, miejsc i swoich obiektów w dowolnej kolejności; ponowne dotknięcie odznacza, przytrzymanie mapy dodaje punkt pośredni. „Ułóż trasę” – pieszo albo rower, start i meta – a kolejność, dojścia i powrót dobierze OMM (potrzebny internet). Gotową trasę poprawisz, przytrzymując ją i ciągnąc."],["Poprawianie trasy po szlakach","Kółko na szlaku to miejsce wejścia albo zejścia: przesuń je wzdłuż szlaku, a dotknięciem przywrócisz propozycję OMM. Przytrzymaj kropkowany odcinek i przeciągnij, żeby trasa poszła tamtędy. Przytrzymany kolorowy odcinek upuść na innym szlaku, żeby się na niego przenieść. Dotknięcie etapu na liście: kolejność i usuwanie."],
+["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (na razie łódzkie i śląskie, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu, ze szlakami, poziomicami i rzeźbą terenu (do starszej mapy: „Dociągnij szlaki i poziomice”). Wygląd: Turystyczna, Topograficzna albo Zwykła (bez szlaków). Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie miejsc i wycieczki działają bez internetu; adresy i nawigacja nadal go wymagają."],["Dotknięcie szlaku, szczytu, rzeki","Na mapie offline dotknij kolorowego szlaku: zobaczysz skąd dokąd prowadzi, długość, czas, podejścia, zejścia i profil, a cały szlak się podświetli. Możesz go odwrócić, zapisać w Śladach albo ruszyć z nawigacją. Szczyt pokazuje wysokość i swoje szlaki, a rzeka – cały bieg i długość. Czas jest szacunkowy, bez odpoczynków."],["Dotknięcie miejsca, drogi, lasu","Mapa offline: dotknij ikony albo nazwy miejscowości – karta z rodzajem miejsca, godzinami, telefonem i liczbą miejsc (jeśli są w OpenStreetMap) oraz Zapisz i Nawiguj. Droga lub ścieżka pokaże numer, nawierzchnię i zakazy. Budynek, las, łąka, staw, jezioro i rezerwat – powierzchnię i obwód, a „Zapisz jako pole” doda kształt do Twojej mapy. Przy otwartej karcie dotknięcie drogi lub obszaru tylko ją zamyka."],["Szukanie miejsc", "Szukaj → wpisz nazwę albo rodzaj: „lidl”, „apteka”, „paczkomat”, „lod63m”, szczyt, wieś. Miejsca z pobranej mapy pojawiają się od razu, od najbliższego, bez internetu. „Pokaż wszystkie na mapie” stawia pinezki i listę na dole. Gdy przesuniesz mapę, dotknij „Szukaj w tej okolicy”. Dotknięcie pinezki otwiera kartę: Zapisz, Nawiguj."],["Zaplanuj wycieczkę","Przytrzymaj miejsce na mapie → Wycieczka (jest też na karcie szlaku, w okienku Twojego obiektu i w Szukaj). Dotykaj szlaków, miejsc i swoich obiektów w dowolnej kolejności; ponowne dotknięcie odznacza, przytrzymanie mapy dodaje punkt pośredni. „Ułóż trasę” – pieszo albo rower, start i meta – a kolejność, dojścia i powrót dobierze OMM (na pobranej mapie bez internetu). Gotową trasę poprawisz, przytrzymując ją i ciągnąc."],["Poprawianie trasy po szlakach","Kółko na szlaku to miejsce wejścia albo zejścia: przesuń je wzdłuż szlaku, a dotknięciem przywrócisz propozycję OMM. Przytrzymaj kropkowany odcinek i przeciągnij, żeby trasa poszła tamtędy. Przytrzymany kolorowy odcinek upuść na innym szlaku, żeby się na niego przenieść. Dotknięcie etapu na liście: kolejność i usuwanie."],
 ["Moja pozycja","Dotknięcie przenosi mapę do Ciebie. Zielona, bursztynowa lub czerwona plakietka ±N to dokładność GPS w metrach, jej dotknięcie otwiera Informacje GPS. Gdy mapa jest obrócona, na przycisku widać czerwoną strzałkę N – dotknięcie ustawia północ u góry."],
 ["Obracanie","Przekręć mapę wyraźnie dwoma palcami. Wyłączysz to w Ustawieniach → Mapa."],
 ["Informacje o miejscu","Przytrzymaj palec na mapie: adres, odległość, pogoda i słońce. „Więcej informacji” daje współrzędne w kilku układach, działkę ewidencyjną oraz Geoportal, Google Maps i Street View."],
@@ -32613,7 +32704,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Record a walk","The red REC dot in the bottom-right corner starts, ■ finishes and saves. It works with the screen off."],
 ["Buttons","On the left Point, Draw, Measure and Photo. On the right Workout, Mine and Base map; Search and My position at the top. “PRIVATE ▾” holds the work mode and Settings. To keep button labels on, go to Settings → Look and language."]]],
 ["basemap","Map",[["Base map and overlays","The layers button on the right: standard, aerial, satellite, terrain and cycling maps. Below are overlays in groups: terrain, parcels and utilities, forest and tourism (trails, shelters, forest camping), nature protection. The eye turns them on and off. Parcels and buildings appear only when zoomed in."],
-["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódzkie and Śląskie provinces, best over Wi‑Fi). The map then works without internet, with trails, contours and relief (for an older map: “Add trails and contours”). Look: Hiking, Topographic or Standard (no trails). Places outside the downloaded area load from the network, without trails and contours. Address search and routes still need internet."],["Tapping a trail, peak or river","On the offline map tap a coloured trail to see where it leads, its length, time, ascent, descent and profile, with the whole trail highlighted. You can reverse it, save it in Tracks or start navigation. A tapped peak shows its height and the trails over it, a river its whole course and length. The time is an estimate without breaks."],["Tapping a place, road, forest","Offline map: tap an icon or a place name – a card with the kind of place, opening hours, phone and capacity (if OpenStreetMap has them) plus Save and Navigate. A road or path shows its number, surface and bans. A building, forest, meadow, pond, lake or reserve shows its area and perimeter, and “Save as a field” adds the shape to your map. With a card open, tapping a road or area only closes it."],["Plan a trip","Hold a place on the map → Trip (also on a trail card, in your object’s window and in Search). Tap trails, places and your own objects in any order; tap again to deselect, hold the map to add a waypoint. “Build route” – on foot or by bike, start and finish – and OMM picks the order, approaches and the way back (needs internet). Hold and drag the finished route to correct it."],["Adjusting a trail route","A circle on a trail marks where you join or leave it: slide it along the trail, or tap it to restore OMM’s suggestion. Press and hold a dotted part and drag it to send the route that way. Drop a held coloured part on another trail to switch to it. Tap a stage on the list to reorder or remove it."],
+["Offline map","Base map → Offline map → Downloaded areas → Download (for now the Łódzkie and Śląskie provinces, best over Wi‑Fi). The map then works without internet, with trails, contours and relief (for an older map: “Add trails and contours”). Look: Hiking, Topographic or Standard (no trails). Places outside the downloaded area load from the network. Place search and trips work without internet; addresses and navigation still need it."],["Tapping a trail, peak or river","On the offline map tap a coloured trail to see where it leads, its length, time, ascent, descent and profile, with the whole trail highlighted. You can reverse it, save it in Tracks or start navigation. A tapped peak shows its height and the trails over it, a river its whole course and length. The time is an estimate without breaks."],["Tapping a place, road, forest","Offline map: tap an icon or a place name – a card with the kind of place, opening hours, phone and capacity (if OpenStreetMap has them) plus Save and Navigate. A road or path shows its number, surface and bans. A building, forest, meadow, pond, lake or reserve shows its area and perimeter, and “Save as a field” adds the shape to your map. With a card open, tapping a road or area only closes it."],["Finding places", "Search → type a name or a kind: “lidl”, “apteka”, “paczkomat”, “lod63m”, a peak, a village. Places from the downloaded map appear at once, nearest first, without internet. “Show all on the map” adds pins and a list at the bottom. After moving the map tap “Search this area”. Tapping a pin opens its card: Save, Navigate."],["Plan a trip","Hold a place on the map → Trip (also on a trail card, in your object’s window and in Search). Tap trails, places and your own objects in any order; tap again to deselect, hold the map to add a waypoint. “Build route” – on foot or by bike, start and finish – and OMM picks the order, approaches and the way back (offline on a downloaded map). Hold and drag the finished route to correct it."],["Adjusting a trail route","A circle on a trail marks where you join or leave it: slide it along the trail, or tap it to restore OMM’s suggestion. Press and hold a dotted part and drag it to send the route that way. Drop a held coloured part on another trail to switch to it. Tap a stage on the list to reorder or remove it."],
 ["My position","A tap moves the map to you. The green, amber or red ±N badge is GPS accuracy in metres; tap it for GPS information. When the map is rotated the button shows a red N arrow – a tap puts north up."],
 ["Rotating","Turn the map clearly with two fingers. Switch it off in Settings → Map."],
 ["About a place","Press and hold the map: address, distance, weather and sun. “More information” gives coordinates in several systems, the land parcel, Geoportal, Google Maps and Street View."],
@@ -48850,6 +48941,7 @@ function navStart(to, name, path, opt = {}) {
   obClose();
   navStop(true);
   srchPinClear(); // v147 (pkt 519): cel ma własny znacznik
+  wynZamknij();
   if (mode) setMode(null); // v65: otwarte narzędzie (planer, pomiar, rysowanie…) zamykamy – bez ✓ ✕ ↶ w trakcie prowadzenia
   map.closePopup();
   $('sheet').style.display = 'none';
@@ -49219,8 +49311,8 @@ const VT_Z = 14,
   VT_TJ = 'https://tiles.openfreemap.org/planet',
   VT_SUB = new Set(['park', 'garden', 'forest', 'wood', 'meadow', 'grassland', 'recreation_ground', 'village_green', 'allotments', 'scrub', 'heath', 'nature_reserve']),
   VT_PARK = new Set(['nature_reserve', 'national_park']);
-function mvtDecode(buf) {
-  // minimalny dekoder Mapbox Vector Tile (protobuf): tylko warstwy, cechy, znaczniki i geometria
+function mvtDecode(buf, tylko) {
+  // minimalny dekoder Mapbox Vector Tile (protobuf): tylko warstwy, cechy, znaczniki i geometria; tylko – jedna warstwa (v1.71)
   const u = new Uint8Array(buf);
   const rd = (s, e) => {
     let p = s;
@@ -49269,8 +49361,10 @@ function mvtDecode(buf) {
     const L = {name: '', ext: 4096, keys: [], vals: [], feats: []},
       Q = rd(t.s, t.e);
     for (let x; (x = Q.next()); ) {
-      if (x.f === 1) L.name = str(x.s, x.e);
-      else if (x.f === 5) L.ext = x.v;
+      if (x.f === 1) {
+        L.name = str(x.s, x.e);
+        if (tylko && L.name !== tylko) break;
+      } else if (x.f === 5) L.ext = x.v;
       else if (x.f === 3) L.keys.push(str(x.s, x.e));
       else if (x.f === 4) {
         const V = rd(x.s, x.e);
@@ -49282,7 +49376,7 @@ function mvtDecode(buf) {
         L.vals.push(v);
       } else if (x.f === 2) L.feats.push([x.s, x.e]);
     }
-    layers.push(L);
+    if (!tylko || L.name === tylko) layers.push(L);
   }
   // cecha: {tags: {klucz: wartość tekstowa}, type, geom: [polecenia]}
   const feat = ([s, e]) => {
@@ -50099,45 +50193,50 @@ async function tuSiatka(dz, dx, dy, N) {
     }
   return jest ? G : null;
 }
+async function tuLinie(dz, dx, dy) {
+  // same szlaki i rzeki w kaflu danych, bez terenu (v1.71 – także dla tras liczonych w telefonie)
+  const X = {t: [], w: [], o: {}, N: dz === 14 ? 128 : 256};
+  if (dz >= 9) {
+    const tz = dz >= 11 ? 12 : 9,
+      f = 2 ** (tz - dz),
+      n = Math.max(1, f);
+    for (let a = 0; a < n; a++)
+      for (let b = 0; b < n; b++) {
+        const x = f >= 1 ? dx * f + a : Math.floor(dx * f),
+          y = f >= 1 ? dy * f + b : Math.floor(dy * f),
+          K = await tuKaf(tz, x, y);
+        if (!K) continue;
+        Object.assign(X.o, K.o);
+        K.w.forEach(w => X.w.some(v => v[0] === w[0]) || X.w.push(w));
+        const s = 4096 / 8192 / f,
+          ox = (x / f - dx) * 4096,
+          oy = (y / f - dy) * 4096;
+        for (const [i, P0] of K.t) {
+          const e = [1e9, 1e9, -1e9, -1e9],
+            P = P0.map(q => {
+              const u = q[0] * s + ox,
+                v = q[1] * s + oy;
+              if (u < e[0]) e[0] = u;
+              if (v < e[1]) e[1] = v;
+              if (u > e[2]) e[2] = u;
+              if (v > e[3]) e[3] = v;
+              return [u, v];
+            });
+          if (e[0] > 4300 || e[2] < -200 || e[1] > 4300 || e[3] < -200) continue;
+          const pi = i.filter(q => K.o[q] && K.o[q][0] === 'p');
+          X.t.push({i, k: [...new Set(pi.map(q => K.o[q][1]).filter(Boolean))].sort(), p: pi.length, r: i.length - pi.length, P, b: e});
+        }
+      }
+  }
+  return X;
+}
 function tuDane(dz, dx, dy) {
   // wszystko, co „tur” ma dla kafla danych: {t: [{i, k: kolory pieszych, p, r, P, b}], w: [[id, nazwa]], o, G, N} – współrzędne 0–4096
   if (dz < 7) return Promise.resolve(null);
   return tuMem('d' + dz + '/' + dx + '/' + dy, async () => {
     await omFiles();
     if (!OM_RT.length) return null;
-    const X = {t: [], w: [], o: {}, N: dz === 14 ? 128 : 256};
-    if (dz >= 9) {
-      const tz = dz >= 11 ? 12 : 9,
-        f = 2 ** (tz - dz),
-        n = Math.max(1, f);
-      for (let a = 0; a < n; a++)
-        for (let b = 0; b < n; b++) {
-          const x = f >= 1 ? dx * f + a : Math.floor(dx * f),
-            y = f >= 1 ? dy * f + b : Math.floor(dy * f),
-            K = await tuKaf(tz, x, y);
-          if (!K) continue;
-          Object.assign(X.o, K.o);
-          K.w.forEach(w => X.w.some(v => v[0] === w[0]) || X.w.push(w));
-          const s = 4096 / 8192 / f,
-            ox = (x / f - dx) * 4096,
-            oy = (y / f - dy) * 4096;
-          for (const [i, P0] of K.t) {
-            const e = [1e9, 1e9, -1e9, -1e9],
-              P = P0.map(q => {
-                const u = q[0] * s + ox,
-                  v = q[1] * s + oy;
-                if (u < e[0]) e[0] = u;
-                if (v < e[1]) e[1] = v;
-                if (u > e[2]) e[2] = u;
-                if (v > e[3]) e[3] = v;
-                return [u, v];
-              });
-            if (e[0] > 4300 || e[2] < -200 || e[1] > 4300 || e[3] < -200) continue;
-            const pi = i.filter(q => K.o[q] && K.o[q][0] === 'p');
-            X.t.push({i, k: [...new Set(pi.map(q => K.o[q][1]).filter(Boolean))].sort(), p: pi.length, r: i.length - pi.length, P, b: e});
-          }
-        }
-    }
+    const X = await tuLinie(dz, dx, dy);
     X.G = await tuSiatka(dz, dx, dy, X.N);
     return X.G || X.t.length ? X : null;
   });
@@ -50962,6 +51061,7 @@ function obClose() {
   OBK.el.remove();
   OBK = null;
   document.body.classList.remove('obon');
+  wynKarta(); // v1.71: spod karty miejsca wraca lista znalezionych
   return true;
 }
 function obCard(title, sub, zn) {
@@ -50981,6 +51081,7 @@ function obCard(title, sub, zn) {
   document.body.append(el);
   document.body.classList.add('obon');
   OBK = {el, g: L.layerGroup().addTo(map)};
+  wynKarta();
   return el;
 }
 function obZnak(c, r) {
@@ -51376,7 +51477,47 @@ const OB_POI = {
   fire_station: _t('Straż pożarna'),
   kindergarten: _t('Przedszkole'),
   school: _t('Szkoła'),
+  parcel_locker: _t('Automat paczkowy'),
+  post_box: _t('Skrzynka pocztowa'),
   post: _t('Poczta'),
+  bus_stop: _t('Przystanek autobusowy'),
+  bus_station: _t('Dworzec autobusowy'),
+  playground: _t('Plac zabaw'),
+  atm: _t('Bankomat'),
+  bank: _t('Bank'),
+  cafe: _t('Kawiarnia'),
+  fast_food: _t('Bar szybkiej obsługi'),
+  bar: _t('Bar'),
+  beer: _t('Bar lub pub'),
+  cemetery: _t('Cmentarz'),
+  toilets: _t('Toaleta'),
+  spring: _t('Źródło'),
+  charging_station: _t('Ładowarka samochodowa'),
+  chemist: _t('Drogeria'),
+  florist: _t('Kwiaciarnia'),
+  beauty: _t('Salon kosmetyczny'),
+  electronics: _t('Sklep elektroniczny'),
+  furniture: _t('Sklep meblowy'),
+  shoes: _t('Sklep obuwniczy'),
+  alcohol: _t('Sklep z alkoholem'),
+  car: _t('Salon lub warsztat samochodowy'),
+  car_wash: _t('Myjnia samochodowa'),
+  office: _t('Biuro lub urząd'),
+  townhall: _t('Urząd'),
+  town_hall: _t('Dom kultury lub urząd'),
+  community_centre: _t('Dom kultury lub świetlica'),
+  library: _t('Biblioteka'),
+  doctors: _t('Przychodnia'),
+  clinic: _t('Przychodnia'),
+  dentist: _t('Dentysta'),
+  sports_centre: _t('Obiekt sportowy'),
+  pitch: _t('Boisko'),
+  stadium: _t('Stadion'),
+  artwork: _t('Rzeźba lub mural'),
+  information: _t('Tablica lub punkt informacyjny'),
+  wayside_shrine: _t('Kapliczka'),
+  wayside_cross: _t('Krzyż przydrożny'),
+  park: _t('Park'),
   station: _t('Stacja kolejowa'),
   halt: _t('Przystanek kolejowy'),
   tram_stop: _t('Przystanek tramwajowy'),
@@ -51470,18 +51611,20 @@ function obGuziki(el, s, naz, iko) {
   );
   el.append(bt, obTrasa(e));
 }
+function obZnakM(p) {
+  // kwadracik z ikoną rodzaju miejsca (karta, wyniki szukania)
+  const [z, c] = OM_POI[p.class] || ['star', '#6b7078'],
+    e = h('span', 'obi');
+  e.style.background = c;
+  if (z === 'P') e.textContent = 'P';
+  else e.innerHTML = '<svg viewBox="-1 -1 16 16" aria-hidden="true"><path d="' + OM_ZN[z] + '"/></svg>';
+  return e;
+}
 async function obMiejsce(s) {
-  const rodz = s.typ === 'poi' ? obPoiTxt(s.p) : OB_MIE[s.p.class] || _t('Miejscowość'),
+  const rodz = s.rodz || (s.typ === 'poi' ? obPoiTxt(s.p) : OB_MIE[s.p.class] || _t('Miejscowość')),
     o = s.typ === 'poi' ? await obOpis(s) : null,
     q = {...s, nm: s.nm || rodz};
-  let zn = null;
-  if (s.typ === 'poi') {
-    const [z, c] = OM_POI[s.p.class];
-    zn = h('span', 'obi');
-    zn.style.background = c;
-    if (z === 'P') zn.textContent = 'P';
-    else zn.innerHTML = '<svg viewBox="-1 -1 16 16" aria-hidden="true"><path d="' + OM_ZN[z] + '"/></svg>';
-  }
+  const zn = s.typ === 'poi' ? obZnakM(s.p) : null;
   const el = obCard(q.nm, s.nm ? rodz : llTxt(s.ll), zn);
   obKolko(s.ll);
   if (o) {
@@ -52078,6 +52221,486 @@ function gtUklad(E, back) {
   }
   return E;
 }
+//SILNIK-POCZATEK
+// ================= v1.71 (pkt 626): TRASY PIESZO I ROWEREM LICZONE W TELEFONIE =================
+// Sieć dróg i ścieżek składana z kafli mapy offline (z14, warstwa „transportation”), kafel po kaflu – dopiero gdy szukanie do
+// niego dojdzie. W kaflach skrzyżowania nie zawsze mają wspólny wierzchołek (uproszczenie linii), dlatego styki „T” i „X” na tym
+// samym poziomie są dokładane. Szlaki z części „tur” kosztują mniej, drogi z autami więcej. Szukanie: A* po metrach × mnożnik.
+// Kafel sieci: {x, y, n, X, Y (jednostki kafla), od (początek krawędzi węzła), do, m (metry), kp, kr (mnożniki pieszo / rower;
+// 0 – nie wolno), b: węzły na brzegu}.
+const SI_K = new Map(), // „x/y” → Promise z kaflem
+  SI_Z = 14,
+  SI_N = 16384;
+function siPieszo(p) {
+  const c = p.class,
+    f = p.foot;
+  if (/^(no|private)$/.test(f || '') || (/^(no|private)$/.test(p.access || '') && !f)) return 0;
+  const sb = p.subclass || '',
+    k =
+      c === 'path'
+        ? sb === 'steps'
+          ? 1.2
+          : sb === 'platform' || sb === 'corridor' || p.indoor
+            ? 1.8
+            : sb === 'cycleway' && !f
+              ? 1.25
+              : 1.05
+        : c === 'track' || c === 'pier'
+          ? 1.05
+          : {minor: 1.25, service: /parking|driveway|drive/.test(p.service || '') ? 1.7 : 1.3, busway: 2.5, tertiary: 1.7, secondary: 2.4, primary: 3.2, trunk: 6}[c] || 0;
+  return k && f === 'use_sidepath' ? k + 0.5 : k && c === 'minor' && p.surface === 'unpaved' ? 1.08 : k;
+}
+function siRower(p) {
+  const c = p.class,
+    b = p.bicycle,
+    sb = p.subclass || '';
+  if (/^(no|private)$/.test(p.access || '') && !b && !p.foot) return 0;
+  const wolno = /^(yes|designated|permissive|destination)$/.test(b || '');
+  let k = 0;
+  if (c === 'path') k = sb === 'steps' ? 7 : sb === 'platform' || sb === 'corridor' || p.indoor ? 5 : sb === 'cycleway' || wolno ? 1 : sb === 'footway' ? 1.6 : sb === 'pedestrian' ? 1.7 : 1.15;
+  else k = {track: 1.05, minor: 1.12, service: /parking|driveway|drive/.test(p.service || '') ? 1.7 : 1.25, tertiary: 1.45, secondary: 2.1, primary: 3, busway: 2.5, pier: 2}[c] || 0;
+  if (!k) return 0;
+  if (b === 'no' || b === 'private' || b === 'dismount') return p.foot === 'no' ? 0 : Math.max(k, 4); // rower prowadzony
+  if (b === 'use_sidepath') k += 0.8;
+  if (+p.mtb_scale >= 3) k *= 2;
+  return k;
+}
+function siBuduj(x, y, u, T, wys) {
+  // kafel wektorowy → sieć; T – linie szlaków w tym kaflu [{p, r, P, b}]; wys(a, b) – wysokość w miejscu kafla albo null
+  const {layers, feat} = mvtDecode(u, 'transportation'),
+    W = [], // odcinki: [węzeł a, węzeł b, cecha]
+    X = [],
+    Y = [],
+    wz = new Map(),
+    wezel = (a, b) => {
+      const k = Math.round(a * 2) * 16384 + Math.round(b * 2);
+      let i = wz.get(k);
+      if (i === undefined) (wz.set(k, (i = X.length)), X.push(a), Y.push(b));
+      return i;
+    },
+    C = [], // cechy: {p, r, w: poziom, jed: jednokierunkowa}
+    konce = new Set();
+  layers.forEach(L => {
+    const sk = 4096 / L.ext;
+    L.feats.forEach(q => {
+      const f = feat(q),
+        p = {};
+      if (f.type < 2) return;
+      for (let i = 0; i + 1 < f.tg.length; i += 2) p[L.keys[f.tg[i]]] = L.vals[f.tg[i + 1]];
+      if (f.type === 3 && p.class !== 'path') return;
+      const kp = siPieszo(p),
+        kr = siRower(p);
+      if (!kp && !kr) return;
+      const ci = C.push({p: kp, r: kr, w: (p.brunnel || '') + (+p.layer || 0), jed: +p.oneway || 0, sc: p.class === 'path' || p.class === 'track'}) - 1;
+      for (const l of mvtRings(f.geom)) {
+        if (sk !== 1) l.forEach(a => ((a[0] *= sk), (a[1] *= sk)));
+        const c = obTnij(l);
+        for (const P of c.c ? [c.c] : c.L) {
+          let a = -1;
+          P.forEach((q, i) => {
+            const b = wezel(q[0], q[1]);
+            if (a >= 0 && a !== b) W.push([a, b, ci]);
+            if (!i || i === P.length - 1) konce.add(b);
+            a = b;
+          });
+        }
+      }
+    });
+  });
+  // ---- styki bez wspólnego wierzchołka ----
+  const R = 96,
+    H = new Map(),
+    ciecia = new Map(),
+    tnij = (i, t, w) => (ciecia.has(i) ? ciecia.get(i).push([t, w]) : ciecia.set(i, [[t, w]])),
+    kom = (i, fn) => {
+      const [a, b] = W[i],
+        gx0 = Math.floor(Math.min(X[a], X[b]) / R),
+        gx1 = Math.floor(Math.max(X[a], X[b]) / R),
+        gy0 = Math.floor(Math.min(Y[a], Y[b]) / R),
+        gy1 = Math.floor(Math.max(Y[a], Y[b]) / R);
+      if ((gx1 - gx0 + 1) * (gy1 - gy0 + 1) <= 9) {
+        for (let g = gx0; g <= gx1; g++) for (let h = gy0; h <= gy1; h++) fn(g * 128 + h);
+        return;
+      }
+      const n = Math.ceil(Math.hypot(X[a] - X[b], Y[a] - Y[b]) / (R / 3)),
+        byl = new Set();
+      for (let s = 0; s <= n; s++) {
+        const px = X[a] + ((X[b] - X[a]) * s) / n,
+          py = Y[a] + ((Y[b] - Y[a]) * s) / n;
+        for (const dx of [-8, 8]) for (const dy of [-8, 8]) byl.add(Math.floor((px + dx) / R) * 128 + Math.floor((py + dy) / R));
+      }
+      byl.forEach(fn);
+    };
+  W.forEach((_, i) => kom(i, k => (H.has(k) ? H.get(k).push(i) : H.set(k, [i]))));
+  for (const e of konce) {
+    const ex = X[e],
+      ey = Y[e],
+      B = new Set();
+    for (const dx of [-3, 3]) for (const dy of [-3, 3]) for (const i of H.get(Math.floor((ex + dx) / R) * 128 + Math.floor((ey + dy) / R)) || []) B.add(i);
+    for (const i of B) {
+      const [a, b] = W[i];
+      if (a === e || b === e) continue;
+      const dx = X[b] - X[a],
+        dy = Y[b] - Y[a],
+        t = ((ex - X[a]) * dx + (ey - Y[a]) * dy) / (dx * dx + dy * dy || 1),
+        tt = Math.max(0, Math.min(1, t));
+      if (Math.hypot(X[a] + tt * dx - ex, Y[a] + tt * dy - ey) < 2.6) tnij(i, tt, e);
+    }
+  }
+  for (const L of H.values())
+    for (let q = 0; q < L.length; q++)
+      for (let s = q + 1; s < L.length; s++) {
+        const i = L[q],
+          j = L[s],
+          [a, b, c] = W[i],
+          [d, e, f] = W[j];
+        if (a === d || a === e || b === d || b === e || C[c].w !== C[f].w) continue;
+        const rx = X[b] - X[a],
+          ry = Y[b] - Y[a],
+          sx = X[e] - X[d],
+          sy = Y[e] - Y[d],
+          D = rx * sy - ry * sx;
+        if (!D) continue;
+        const t = ((X[d] - X[a]) * sy - (Y[d] - Y[a]) * sx) / D,
+          v = ((X[d] - X[a]) * ry - (Y[d] - Y[a]) * rx) / D;
+        if (t <= 0 || t >= 1 || v <= 0 || v >= 1) continue;
+        const w = wezel(X[a] + t * rx, Y[a] + t * ry);
+        tnij(i, t, w);
+        tnij(j, v, w);
+      }
+  // ---- szlaki ----
+  const HS = new Map(),
+    G = 128;
+  T.forEach((t, k) => {
+    for (let i = 1; i < t.P.length; i++) {
+      const a = t.P[i - 1],
+        b = t.P[i],
+        n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / (G / 2))),
+        byl = new Set();
+      for (let s = 0; s <= n; s++) {
+        const px = a[0] + ((b[0] - a[0]) * s) / n,
+          py = a[1] + ((b[1] - a[1]) * s) / n;
+        for (const dx of [-20, 20]) for (const dy of [-20, 20]) byl.add(Math.floor((px + dx) / G) * 512 + Math.floor((py + dy) / G));
+      }
+      byl.forEach(q => (HS.has(q) ? HS.get(q) : HS.set(q, []).get(q)).push([a, b, k]));
+    }
+  });
+  const przy = (px, py, r) => {
+    let o = 0;
+    for (const [a, b, k] of HS.get(Math.floor(px / G) * 512 + Math.floor(py / G)) || []) {
+      const dx = b[0] - a[0],
+        dy = b[1] - a[1],
+        t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      if (Math.hypot(a[0] + t * dx - px, a[1] + t * dy - py) < r) o |= (T[k].p ? 1 : 0) | (T[k].r ? 2 : 0);
+    }
+    return o;
+  };
+  // ---- krawędzie ----
+  const mj = (40075016.7 / SI_N / 4096) * tuCos(SI_Z, y),
+    E = [],
+    deg = new Int32Array(X.length + 1),
+    HW = wys && X.map((_, i) => wys(X[i], Y[i])),
+    dodaj = (a, b, c) => {
+      if (a === b) return;
+      const m = Math.hypot(X[a] - X[b], Y[a] - Y[b]) * mj;
+      let s = 0,
+        st = 1;
+      if (HW && HW[a] != null && HW[b] != null) {
+        // rower: strome ścieżki i drogi polne coraz droższe od 8%, zwykłe drogi od 10%
+        const g = Math.abs(HW[a] - HW[b]) / Math.max(m, 25);
+        st = C[c].sc ? 1 + Math.min(5, Math.max(0, g - 0.08) * 16) : 1 + Math.min(2, Math.max(0, g - 0.1) * 5);
+      }
+      if (HS.size) {
+        s = przy((X[a] + X[b]) / 2, (Y[a] + Y[b]) / 2, 16);
+        if (s) s &= przy(X[a] * 0.85 + X[b] * 0.15, Y[a] * 0.85 + Y[b] * 0.15, 18) & przy(X[b] * 0.85 + X[a] * 0.15, Y[b] * 0.85 + Y[a] * 0.15, 18);
+      }
+      const q = C[c],
+        kp = q.p && s & 1 ? Math.max(SI_SZ, q.p * SI_SZ) : q.p,
+        kr = (q.r && s ? Math.max(SI_SZ, q.r * SI_SZ) : q.r) * st;
+      E.push(a, b, m, kp, q.jed < 0 ? Math.max(kr, 4) : kr, b, a, m, kp, q.jed > 0 && kr ? Math.max(kr, 4) : kr);
+      deg[a]++;
+      deg[b]++;
+    };
+  W.forEach(([a, b, c], i) => {
+    let p = a;
+    for (const [, w] of (ciecia.get(i) || []).sort((q, r) => q[0] - r[0])) (dodaj(p, w, c), (p = w));
+    dodaj(p, b, c);
+  });
+  const n = X.length,
+    od = new Int32Array(n + 1),
+    K = {x, y, n, X: Float32Array.from(X), Y: Float32Array.from(Y), od, do: new Int32Array(E.length / 5), m: new Float32Array(E.length / 5), kp: new Float32Array(E.length / 5), kr: new Float32Array(E.length / 5), b: [], mj};
+  for (let i = 0; i < n; i++) od[i + 1] = od[i] + deg[i];
+  const w = od.slice();
+  for (let i = 0; i < E.length; i += 5) {
+    const j = w[E[i]]++;
+    K.do[j] = E[i + 1];
+    K.m[j] = E[i + 2];
+    K.kp[j] = E[i + 3];
+    K.kr[j] = E[i + 4];
+  }
+  for (let i = 0; i < n; i++) if (X[i] < 0.5 || Y[i] < 0.5 || X[i] > 4095.5 || Y[i] > 4095.5) K.b.push(i);
+  return K;
+}
+const SI_SZ = 0.8; // metr po znakowanym szlaku
+function siKaf(x, y) {
+  const k = x + '/' + y;
+  let p = SI_K.get(k);
+  if (p) SI_K.delete(k);
+  else {
+    p = (async () => {
+      const L = (await omLocal(SI_Z, x, y)).filter(q => q.u.length),
+        cal = L.find(q => omFull(q.id, SI_Z, x, y)),
+        net = cal ? null : await omNet(SI_Z, x, y),
+        U = cal ? [cal.u] : net && net.length ? [net] : L.map(q => q.u);
+      if (!U.length) return (SI_K.delete(k), null);
+      const nie = !cal && U[0] !== net; // skraj mapy bez internetu – kafel może być niepełny
+      if (nie && navigator.onLine !== false) setTimeout(() => SI_K.delete(k), 60000);
+      const T = await tuLinie(SI_Z, x, y).catch(() => ({t: []}));
+      // skraj województwa bez internetu: kawałki z dwóch plików – większy
+      const W = await tuWys(12, x >> 2, y >> 2).catch(() => null),
+        ox = (x & 3) * 64 + 3.5,
+        oy = (y & 3) * 64 + 3.5,
+        wys = (a, b) => {
+          const u = a / 64 + ox,
+            v = b / 64 + oy,
+            i = Math.floor(u),
+            j = Math.floor(v),
+            p = u - i,
+            q = v - j,
+            k = j * 264 + i;
+          return (W[k] * (1 - p) + W[k + 1] * p) * (1 - q) + (W[k + 264] * (1 - p) + W[k + 265] * p) * q;
+        };
+      return Object.assign(siBuduj(x, y, U.sort((a, b) => b.length - a.length)[0], T.t, W && wys), {nie, tel: L.length > 0});
+    })();
+    p.catch(() => SI_K.delete(k));
+  }
+  SI_K.set(k, p);
+  while (SI_K.size > 140) SI_K.delete(SI_K.keys().next().value);
+  return p;
+}
+const siPobrane = async ll => {
+  // czy to miejsce leży na pobranej mapie
+  const [x, y] = siXY(ll).map(Math.floor);
+  const K = await siKaf(x, y).catch(() => null);
+  return !!K && K.tel;
+};
+const siXY = ll => [((ll[1] + 180) / 360) * SI_N, ((1 - Math.asinh(Math.tan((ll[0] * Math.PI) / 180)) / Math.PI) / 2) * SI_N],
+  siLL = (x, y) => [+((Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / SI_N))) * 180) / Math.PI).toFixed(6), +((x / SI_N) * 360 - 180).toFixed(6)];
+async function siTrasa(A, B, o = {}) {
+  // najtańsza droga z A do B: {p: [[szer, dł]…], len} albo null (brak danych, brak przejścia, za daleko);
+  // o: {r: rower, om: [[szer, dł]…] – miejsca już zajęte (cztery razy droższe), zyje: () => czy jeszcze potrzebne}
+  const S = [], // kafle użyte w tym szukaniu
+    SM = new Map(),
+    t0 = performance.now(),
+    kosz = o.r ? 'kr' : 'kp';
+  let ile = 0;
+  const kafel = async (x, y) => {
+    const k = x + '/' + y;
+    if (SM.has(k)) return SM.get(k);
+    if (S.length >= 500 || performance.now() - t0 > (o.max || 20000)) throw new Error('za duży obszar');
+    const K = await siKaf(x, y);
+    ile++;
+    let s = -1;
+    if (K) (s = S.length), S.push({K, D: new Float64Array(K.n).fill(Infinity), W: new Float64Array(K.n).fill(-1), Z: new Uint8Array(K.n), E: new Map()});
+    SM.set(k, s);
+    return s;
+  };
+  const [ax, ay] = siXY(A),
+    [bx, by] = siXY(B),
+    MJ = (40075016.7 / SI_N) * tuCos(SI_Z, Math.floor(ay)), // metrów na kafel
+    SZ = Math.min(SI_SZ, 1);
+  // ---- najbliższe miejsca na drogach ----
+  const zaczep = async (px, py, r0, ile) => {
+    const r = r0 / MJ,
+      O = [];
+    for (let x = Math.floor(px - r); x <= Math.floor(px + r); x++)
+      for (let y = Math.floor(py - r); y <= Math.floor(py + r); y++) {
+        const s = await kafel(x, y);
+        if (s < 0) continue;
+        const K = S[s].K,
+          qx = (px - x) * 4096,
+          qy = (py - y) * 4096,
+          R = r * 4096;
+        for (let a = 0; a < K.n; a++)
+          for (let j = K.od[a]; j < K.od[a + 1]; j++) {
+            const b = K.do[j];
+            if (b < a || !K[kosz][j]) continue;
+            const x0 = K.X[a],
+              y0 = K.Y[a],
+              dx = K.X[b] - x0,
+              dy = K.Y[b] - y0;
+            if ((x0 < qx - R && x0 + dx < qx - R) || (x0 > qx + R && x0 + dx > qx + R) || (y0 < qy - R && y0 + dy < qy - R) || (y0 > qy + R && y0 + dy > qy + R)) continue;
+            const t = Math.max(0, Math.min(1, ((qx - x0) * dx + (qy - y0) * dy) / (dx * dx + dy * dy || 1))),
+              d = (Math.hypot(x0 + t * dx - qx, y0 + t * dy - qy) / 4096) * MJ;
+            if (d <= r0) O.push({s, a, b, t, d, m: K.m[j], k: K[kosz][j], X: x + (x0 + t * dx) / 4096, Y: y + (y0 + t * dy) / 4096});
+          }
+      }
+    O.sort((a, b) => a.d - b.d);
+    const mn = O.length ? O[0].d : 0;
+    return O.filter(q => q.d <= mn * 1.6 + 25).slice(0, ile);
+  };
+  // ---- zajęte miejsca ----
+  const om = o.om && o.om.length ? new Set() : null,
+    KR = 24 / MJ; // komórka 24 m
+  if (om)
+    o.om.forEach(q => {
+      const [x, y] = siXY(q),
+        i = Math.floor((x - ax) / KR),
+        j = Math.floor((y - ay) / KR);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (Math.hypot((x - ax) / KR - i - 0.5 - a, (y - ay) / KR - j - 0.5 - b) < 1.05) om.add((i + a) * 1e6 + j + b);
+    });
+  const zajete = (x, y) => om.has(Math.floor((x - ax) / KR) * 1e6 + Math.floor((y - ay) / KR));
+  let mety = null,
+    starty = null;
+  for (const [r, n] of [[150, 8], [700, 24], [2500, 60]]) {
+    if (!starty || !starty.length) starty = await zaczep(ax, ay, r, n);
+    if (!mety || !mety.length) mety = await zaczep(bx, by, r, n);
+    if (starty.length && mety.length) break;
+  }
+  if (!starty.length || !mety.length) return null;
+  // ---- kolejka ----
+  const hk = [],
+    hv = [],
+    push = (k, v) => {
+      let i = hk.length;
+      hk.push(k);
+      hv.push(v);
+      while (i) {
+        const p = (i - 1) >> 1;
+        if (hk[p] <= k) break;
+        hk[i] = hk[p];
+        hv[i] = hv[p];
+        i = p;
+      }
+      hk[i] = k;
+      hv[i] = v;
+    },
+    pop = () => {
+      const v = hv[0],
+        k = hk.pop(),
+        w = hv.pop(),
+        n = hk.length;
+      if (n) {
+        let i = 0;
+        for (;;) {
+          let c = 2 * i + 1;
+          if (c >= n) break;
+          if (c + 1 < n && hk[c + 1] < hk[c]) c++;
+          if (hk[c] >= k) break;
+          hk[i] = hk[c];
+          hv[i] = hv[c];
+          i = c;
+        }
+        hk[i] = k;
+        hv[i] = w;
+      }
+      return v;
+    },
+    Q = 65536,
+    h = (s, i) => Math.hypot(S[s].K.x + S[s].K.X[i] / 4096 - bx, S[s].K.y + S[s].K.Y[i] / 4096 - by) * MJ * SZ,
+    ustaw = (s, i, c, w) => {
+      if (c >= S[s].D[i]) return;
+      S[s].D[i] = c;
+      S[s].W[i] = w;
+      push(c + h(s, i), s * Q + i);
+    },
+    POZA = 3; // metr na przełaj do najbliższej drogi
+  let naj = Infinity,
+    kon = null; // {q: zaczep mety, w: węzeł, z którego, albo -1: ten sam odcinek co start}
+  for (const q of starty) {
+    ustaw(q.s, q.a, q.d * POZA + q.t * q.m * q.k, -2 - starty.indexOf(q));
+    ustaw(q.s, q.b, q.d * POZA + (1 - q.t) * q.m * q.k, -2 - starty.indexOf(q));
+    for (const z of mety)
+      if (z.s === q.s && z.a === q.a && z.b === q.b) {
+        const c = (q.d + z.d) * POZA + Math.abs(z.t - q.t) * q.m * q.k;
+        if (c < naj) ((naj = c), (kon = {q: z, w: -1, st: q}));
+      }
+  }
+  const M = new Map(); // węzły przy mecie: klucz → [[koszt, zaczep]]
+  mety.forEach(z => {
+    for (const [i, t] of [
+      [z.a, z.t],
+      [z.b, 1 - z.t]
+    ]) {
+      const k = z.s * Q + i;
+      (M.has(k) ? M.get(k) : M.set(k, []).get(k)).push([z.d * POZA + t * z.m * z.k, z]);
+    }
+  });
+  let kr = 0;
+  while (hk.length) {
+    if (hk[0] >= naj) break;
+    const v = pop(),
+      s = Math.floor(v / Q),
+      i = v - s * Q,
+      k = S[s];
+    if (k.Z[i]) continue;
+    k.Z[i] = 1;
+    if (!(++kr & 16383)) {
+      await new Promise(r => setTimeout(r));
+      if (o.zyje && !o.zyje()) return null;
+    }
+    const d = k.D[i],
+      K = k.K;
+    for (const [c, z] of M.get(v) || []) if (d + c < naj) ((naj = d + c), (kon = {q: z, w: v}));
+    for (let j = K.od[i]; j < K.od[i + 1]; j++) {
+      const f = K[kosz][j],
+        b = K.do[j];
+      if (!f || k.Z[b]) continue;
+      let c = K.m[j] * f;
+      if (om) {
+        // długie odcinki sprawdzane co ok. 30 m
+        const n = Math.max(1, Math.round(K.m[j] / 30));
+        let z = 0;
+        for (let q = 0; q < n; q++) {
+          const t = (q + 0.5) / n;
+          if (zajete(K.x + (K.X[i] + (K.X[b] - K.X[i]) * t) / 4096, K.y + (K.Y[i] + (K.Y[b] - K.Y[i]) * t) / 4096)) z++;
+        }
+        if (z) c += ((K.m[j] * z) / n) * 4;
+      }
+      ustaw(s, b, d + c, v);
+    }
+    // przejście do sąsiedniego kafla
+    const px = K.X[i],
+      py = K.Y[i];
+    if (px < 0.5 || py < 0.5 || px > 4095.5 || py > 4095.5)
+      for (const [ox, oy] of [
+        [px < 0.5 ? -1 : px > 4095.5 ? 1 : 0, 0],
+        [0, py < 0.5 ? -1 : py > 4095.5 ? 1 : 0]
+      ]) {
+        if (!ox && !oy) continue;
+        const s2 = await kafel(K.x + ox, K.y + oy);
+        if (s2 < 0) continue;
+        const L = S[s2].K,
+          qx = px - ox * 4096,
+          qy = py - oy * 4096;
+        for (const e of L.b) if (Math.abs(L.X[e] - qx) < 6 && Math.abs(L.Y[e] - qy) < 6 && !S[s2].Z[e]) ustaw(s2, e, d + 0.01, v);
+      }
+  }
+  if (!kon) return null;
+  const p = [];
+  let u = kon.w,
+    st = kon.st,
+    nie = S[kon.q.s].K.nie;
+  p.push([bx, by], [kon.q.X, kon.q.Y]);
+  while (u >= 0) {
+    const s = Math.floor(u / Q),
+      i = u - s * Q;
+    p.push([S[s].K.x + S[s].K.X[i] / 4096, S[s].K.y + S[s].K.Y[i] / 4096]);
+    nie = nie || S[s].K.nie;
+    u = S[s].W[i];
+  }
+  if (u <= -2) st = starty[-2 - u];
+  p.push([st.X, st.Y], [ax, ay]);
+  const P = [];
+  for (const [x, y] of p.reverse()) {
+    const l = siLL(x, y),
+      z = P[P.length - 1];
+    if (!z || hav(z, l) > 0.3) P.push(l);
+  }
+  if (P.length < 2) P.push(siLL(bx, by));
+  return {p: P, nie: !!nie, koszt: naj, kaf: ile, wez: kr, off: [st.d, kon.q.d]};
+}
+//SILNIK-KONIEC
 // ================= v1.70 (pkt 622, 624): PLANOWANIE WYCIECZKI =================
 // Najpierw zaznaczanie (GT.faza 'zaz'): dotykasz szlaków, miejsc i swoich obiektów w dowolnej kolejności, bez potwierdzania;
 // przytrzymanie mapy = punkt pośredni. Potem karta „Ułóż trasę” ('uloz'): pieszo / rower, start, meta. Na końcu 'trasa' – OMM
@@ -52269,18 +52892,64 @@ function gtDalej() {
       const {T, A, B, a, b, kr, mk, tw, t0, ...q} = e;
       return q.z ? q : gtNowy(q);
     });
-  Object.assign(me, {faza: 'zaz', E: [], seg: [], hist: [], hz: [], prof: null, busy: false, wsk: null});
+  Object.assign(me, {faza: 'zaz', E: [], seg: [], hist: [], hz: [], prof: null, busy: false, anim: false, wsk: null});
   me.gen++;
   obClose();
   gtSave();
   gtRysuj();
   gtKarta();
 }
+function gtToSamo(a, b) {
+  const d = hav(a.ll, b.ll),
+    n = q => norm(q.nm || '').trim();
+  return d < 15 || (d < 80 && n(a) === n(b)) || (d < 40 && [a.nm, b.nm].includes(_t('Moja pozycja')));
+}
+function gtPrzerwij() {
+  // ✕ w czasie układania: przy pierwszym – z powrotem do zaznaczania, przy poprawce – trasa sprzed niej
+  const me = GT;
+  if (!me || !me.busy) return;
+  me.gen++;
+  me.busy = me.anim = false;
+  if (me.faza === 'trasa' && me.hist.length) return gtCofnij();
+  if (me.faza === 'trasa') return gtDalej();
+  me.faza = 'zaz';
+  gtSave();
+  gtRysuj();
+  gtKarta();
+}
+function gtKartaU(c) {
+  // „Układam trasę…”: mała karta, na której coś się rusza, bez listy etapów (v1.71, pkt 626)
+  const me = GT,
+    L0 = me.faza === 'trasa' ? me.E : me.Z,
+    s = L0.filter(e => e.k === 's').length,
+    p = L0.filter(e => e.k === 'p').length,
+    co = [s && s + ' ' + (s === 1 ? _t('szlakiem') : _t('szlakami')), p && p + ' ' + (p === 1 ? _t('punktem') : _t('punktami'))].filter(Boolean).join(_t(' i ')),
+    tx = me.siec ? _t('Pytam serwer tras – to miejsce jest poza pobraną mapą') : s + p > 1 ? _t('Szukam ścieżek między ') + co : _t('Szukam ścieżek');
+  let u = c.querySelector('.gtukl');
+  c.hidden = false;
+  if (!u) {
+    c.innerHTML = '';
+    u = h('div', 'gtukl');
+    const g = h('div', 'obg'),
+      t = h('div', 'obt'),
+      k = h('div', 'gtkr'),
+      b = h('div', 'gtpas');
+    k.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M18 4a14 14 0 0 1 14 14"/></svg>';
+    b.append(h('i'));
+    t.setAttribute('role', 'status');
+    t.append(h('b', null, _t('Układam trasę…')), h('small'));
+    g.append(k, t, IB('x', () => gtPrzerwij(), 'shx', _t('Przerwij')));
+    u.append(g, b);
+    c.append(u);
+  }
+  u.querySelector('small').textContent = tx;
+}
 async function gtUlozT() {
   // zaznaczenie → etapy we właściwej kolejności
   const me = GT;
   if (me.busy) return;
-  me.busy = true;
+  me.busy = me.anim = true;
+  me.siec = false;
   gtKarta();
   try {
     const miejsce = async s => {
@@ -52301,6 +52970,14 @@ async function gtUlozT() {
     const W = [];
     for (const e of me.Z) {
       if ((S.mk && e.z === S.z) || (M && M.mk && e.z === M.z)) continue;
+      if (e.k === 'p' && !e.sh) {
+        // to samo miejsce zaznaczone dwa razy (własna pinezka i ikona mapy, start i miejsce startu) – raz (v1.71)
+        const t = [S, ...W, ...(M ? [M] : [])].find(q => q.k === 'p' && !q.sh && gtToSamo(q, e));
+        if (t) {
+          if (t.nm === _t('Moja pozycja')) t.nm = e.nm;
+          continue;
+        }
+      }
       const q = {...e};
       if (q.k === 's' && !q.wl) {
         // kilka szlaków tą samą ścieżką: pieszo – pieszy, rowerem – rowerowy
@@ -52321,14 +52998,14 @@ async function gtUlozT() {
     const K = await gtKolej(S, W, M);
     if (GT !== me || me.faza !== 'uloz') return;
     K.forEach(e => delete e.kand);
-    Object.assign(me, {E: [S, ...K, ...(M ? [M] : [])], back: !M, faza: 'trasa', hist: [], mini: true, busy: false});
+    Object.assign(me, {E: [S, ...K, ...(M ? [M] : [])], back: !M, faza: 'trasa', hist: [], mini: true, busy: false, anim: true});
     localStorage.setItem('omm-gt-typ', me.typ);
     me.pokaz = 1;
   } catch (e) {
     diag('trasy', 'Wycieczka: ' + ((e && e.message) || e), (e && e.stack && e.stack.split('\n')[1]) || '');
     toastMsg(_t('Nie udało się ułożyć trasy'));
   } finally {
-    if (GT === me && me.faza === 'uloz') ((me.busy = false), gtKarta());
+    if (GT === me && me.faza === 'uloz') ((me.busy = me.anim = false), gtKarta());
   }
   if (GT !== me || !me.pokaz) return;
   me.pokaz = 0;
@@ -52514,26 +53191,39 @@ async function gtWejscia(seg, zyje) {
 }
 async function gtOmijaj(seg, zyje) {
   // odcinki dobrane przez OMM, które biegną po własnych śladach, liczone jeszcze raz z niechęcią do zajętej drogi
-  if (navigator.onLine === false) return;
   const tor = p => {
     const C = [0];
     for (let i = 1; i < p.length; i++) C.push(C[i - 1] + hav(p[i - 1], p[i]));
     return {P: p, C, len: C[C.length - 1]};
   };
+  const przyjmij = (q, r, U, m) => {
+    // nowy przebieg tylko wtedy, gdy naprawdę omija zajętą drogę i nie nadkłada za dużo
+    if (!r || r.ok !== 1) return;
+    const l = dist(r.p);
+    if (l <= q.len * 1.5 + 200 && gtPowtorki(r.p, U).m < m * 0.5) ((q.p = r.p), (q.len = l));
+  };
+  const sr = []; // odcinki z serwera – poprawiane jednym zapytaniem na końcu
   for (const [k, q] of seg.entries()) {
     if (q.t !== 'x' || q.ok !== 1 || q.len < 250) continue;
     const U = seg.filter((s, j) => (s.t === 's' || j < k) && s !== q && s.p.length > 1).map(s => tor(s.p)),
       w = U.length ? gtPowtorki(q.p, U) : {m: 0};
     if (w.m < 120) continue;
-    const co = Math.max(4, Math.ceil(w.M.length / 24)),
-      no = w.M.filter((_, i) => i % co === (co >> 1)).filter(m => hav(m, q.a) > 70 && hav(m, q.b) > 70);
+    const no = w.M.filter(m => hav(m, q.a) > 70 && hav(m, q.b) > 70);
     if (!no.length) continue;
-    const r = await gtDoj(q.a, q.b, '&nogos=' + no.map(m => m[1].toFixed(5) + ',' + m[0].toFixed(5) + ',35,4').join('|'));
+    if (!q.tel) {
+      sr.push({q, U, m: w.m, no});
+      continue;
+    }
+    const r = await gtDoj(q.a, q.b, no);
     if (!zyje()) return;
-    if (!r || r.ok !== 1) continue;
-    const l = dist(r.p);
-    if (l <= q.len * 1.5 + 200 && gtPowtorki(r.p, U).m < w.m * 0.5) ((q.p = r.p), (q.len = l));
+    przyjmij(q, r, U, w.m);
   }
+  if (!sr.length || navigator.onLine === false) return;
+  const W = await gtRazem(
+    sr.map(e => e.q),
+    sr.flatMap(e => e.no)
+  ).catch(() => null);
+  if (W && zyje()) sr.forEach((e, i) => przyjmij(e.q, W[i], e.U, e.m));
 }
 // ---- rysunek i karta zaznaczania ----
 function gtRysujZ() {
@@ -52615,33 +53305,107 @@ function gtKartaZ(c) {
   c.append(g, s, wiersz('start', _t('Start')), w, ...(me.metaO || me.meta ? [wiersz('meta', _t('Meta'))] : []), bt);
 }
 let GT_KOL = Promise.resolve();
-function gtDoj(a, b, om = '') {
-  // odcinki liczone po kolei – serwer odrzuca kilka zapytań naraz
-  const p = GT_KOL.then(() => gtDoj1(a, b, om));
+const gtProf = rw => (rw ? f => brBikeProf('tur', f) : async () => 'hiking-mountain'),
+  gtKlucz = (a, b, om) => (GT && GT.typ === 'r' ? 'r' : '') + [a, b].map(q => q[0].toFixed(5) + ',' + q[1].toFixed(5)).join('>') + (om && om.length ? '|' + om.map(q => q[0].toFixed(4) + ',' + q[1].toFixed(4)).join() : '');
+function gtPamiec(k, r) {
+  r.at = Date.now();
+  GT_LEG.set(k, r);
+  while (GT_LEG.size > 90) GT_LEG.delete(GT_LEG.keys().next().value);
+  return r;
+}
+async function gtTel(a, b, om) {
+  // odcinek policzony w telefonie z pobranej mapy (v1.71); null – poza nią albo bez przejścia
+  if (hav(a, b) > 30000 && navigator.onLine !== false) return null; // bardzo daleko szybciej liczy serwer
+  if (!(await siPobrane(a)) || !(await siPobrane(b))) return null;
+  const me = GT,
+    gen = me && me.gen;
+  try {
+    const q = await siTrasa(a, b, {r: !!me && me.typ === 'r', om, zyje: () => GT === me && (!me || gen === me.gen)});
+    return q && !(q.nie && navigator.onLine !== false) ? {p: q.p, ok: 1, tel: 1} : null;
+  } catch (e) {
+    diag('trasy', 'Trasa w telefonie: ' + ((e && e.message) || e), (e && e.stack && e.stack.split('\n')[1]) || '');
+    return null;
+  }
+}
+async function gtDoj(a, b, om) {
+  // odcinek dobrany przez OMM między szlakami i punktami: z pamięci, z pobranej mapy, na końcu z serwera (tam po kolei –
+  // kilka zapytań naraz odrzuca); om – [[szer, dł]…]: droga już zajęta przez tę trasę
+  const me = GT,
+    gen = me && me.gen,
+    k = gtKlucz(a, b, om),
+    m = GT_LEG.get(k);
+  if (m && (m.ok || Date.now() - m.at < 15000)) return m;
+  const t = await gtTel(a, b, om);
+  if (t) return gtPamiec(k, t);
+  if (GT !== me || (me && gen !== me.gen)) return {p: [a, b], ok: 0};
+  const p = GT_KOL.then(() => (GT !== me || (me && gen !== me.gen) ? {p: [a, b], ok: 0} : gtDoj1(a, b, om, k)));
   GT_KOL = p.catch(() => {});
   return p;
 }
-async function gtDoj1(a, b, om = '') {
-  // odcinek dobrany przez OMM między szlakami i punktami; om – „&nogos=…”: droga już zajęta przez tę trasę (v1.70)
-  const rw = !!GT && GT.typ === 'r',
-    k = (rw ? 'r' : '') + [a, b].map(q => q[0].toFixed(5) + ',' + q[1].toFixed(5)).join('>') + om,
-    m = GT_LEG.get(k);
-  if (m && (m.ok || Date.now() - m.at < 15000)) return m;
+async function gtDoj1(a, b, om, k) {
+  const rw = !!GT && GT.typ === 'r';
   let r = null;
   if (navigator.onLine !== false)
     try {
-      const q = await brRoute([a, b], false, 20000, rw ? f => brBikeProf('tur', f) : async () => 'hiking-mountain', om);
+      const q = await brRoute([a, b], false, 20000, gtProf(rw), om ? gtNogos(om) : '');
       r = {p: [a, ...q.p, b], ok: 1};
     } catch (e) {
       diag('trasy', 'Trasa po szlakach (BRouter): ' + ((e && e.message) || e), '');
-      const q = om ? null : await routeSeg(a, b, {prof: rw ? 'rower' : 'piesze'}).catch(() => null);
+      const q = om && om.length ? null : await routeSeg(a, b, {prof: rw ? 'rower' : 'piesze'}).catch(() => null);
       if (q && !q.bad) r = {p: q.p, ok: 1};
     }
-  if (!r) r = {p: [a, b], ok: 0};
-  r.at = Date.now();
-  GT_LEG.set(k, r);
-  while (GT_LEG.size > 60) GT_LEG.delete(GT_LEG.keys().next().value);
-  return r;
+  return gtPamiec(k, r || {p: [a, b], ok: 0});
+}
+function gtPotnij(R, V) {
+  // jedna trasa przez kolejne punkty V → miejsca podziału (rosnące numery wierzchołków), najbliżej punktów w sumie
+  const n = R.length,
+    B = [];
+  let c = R.map((_, i) => (i ? Infinity : 0));
+  for (let j = 1; j < V.length; j++) {
+    const w = new Int32Array(n),
+      d = new Array(n);
+    let m = Infinity,
+      k = 0;
+    for (let i = 0; i < n; i++) {
+      if (c[i] < m) ((m = c[i]), (k = i));
+      w[i] = k;
+      d[i] = m + (j === V.length - 1 ? (i === n - 1 ? 0 : Infinity) : hav(R[i], V[j]));
+    }
+    B.push(w);
+    c = d;
+  }
+  const o = [n - 1];
+  for (let j = B.length - 1; j >= 0; j--) o.unshift(B[j][o[0]]);
+  return o;
+}
+const gtNogos = om => {
+  // zajęta droga dla serwera: najwyżej 24 miejsca
+  const co = Math.max(4, Math.ceil(om.length / 24));
+  return om.length
+    ? '&nogos=' +
+        om
+          .filter((_, i) => i % co === co >> 1)
+          .map(m => m[1].toFixed(5) + ',' + m[0].toFixed(5) + ',35,4')
+          .join('|')
+    : '';
+};
+async function gtRazem(Q, om) {
+  // poza pobraną mapą: jedno zapytanie do serwera o wszystkie odcinki naraz zamiast osobnego o każdy;
+  // z om (zajęta droga) – zwraca przebiegi, bez zapamiętywania
+  const rw = GT.typ === 'r',
+    V = [],
+    nr = [];
+  Q.forEach(q => {
+    if (!V.length || hav(V[V.length - 1], q.a) > 15) V.push(q.a);
+    V.push(q.b);
+    nr.push(V.length - 2);
+  });
+  const K = Q.map(q => gtKlucz(q.a, q.b)),
+    r = await brRoute(V, false, 25000, gtProf(rw), om ? gtNogos(om) : ''),
+    c = gtPotnij(r.p, V),
+    W = Q.map((q, i) => ({p: [q.a, ...r.p.slice(c[nr[i]], c[nr[i] + 1] + 1), q.b], ok: 1}));
+  if (!om) W.forEach((w, i) => gtPamiec(K[i], w));
+  return W;
 }
 async function tuH(ll) {
   // wysokość z pobranej mapy (bez internetu); null – poza nią
@@ -52706,6 +53470,14 @@ async function gtLicz() {
     gen = ++me.gen;
   gtSave();
   me.busy = true;
+  me.siec = false;
+  if (!me.anim)
+    // krótkie przeliczenie (przeciągnięty odcinek) – karta bez mrugania; dłuższe – karta z animacją
+    setTimeout(() => {
+      if (GT !== me || gen !== me.gen || !me.busy) return;
+      me.anim = true;
+      gtKarta();
+    }, 350);
   gtKarta();
   try {
     for (const e of me.E) if (e.k === 's' && !e.T) await gtT(e);
@@ -52728,15 +53500,31 @@ async function gtLicz() {
     me.seg = seg;
     seg.forEach(q => (q.len = dist(q.p)));
     gtRysuj();
+    const zyje = () => GT === me && gen === me.gen,
+      X = seg.filter(q => q.t === 'x'),
+      brak = [];
+    for (const q of X) {
+      const k = gtKlucz(q.a, q.b),
+        m = GT_LEG.get(k),
+        r = (m && m.ok && m) || (await gtTel(q.a, q.b));
+      if (!zyje()) return;
+      if (r) r === m || gtPamiec(k, r);
+      else brak.push(q);
+    }
+    if (brak.length && navigator.onLine !== false) {
+      me.siec = true;
+      gtKarta();
+      if (brak.length > 1) await gtRazem(brak).catch(e => diag('trasy', 'Wycieczka jednym zapytaniem: ' + ((e && e.message) || e), ''));
+      if (!zyje()) return;
+    }
     await Promise.all(
-      seg
-        .filter(q => q.t === 'x')
-        .map(async q => {
-          const r = await gtDoj(q.a, q.b);
-          q.p = r.p;
-          q.ok = r.ok;
-          q.len = dist(r.p);
-        })
+      X.map(async q => {
+        const r = await gtDoj(q.a, q.b);
+        q.p = r.p;
+        q.ok = r.ok;
+        q.tel = r.tel;
+        q.len = dist(r.p);
+      })
     );
     if (GT !== me || gen !== me.gen) return;
     gtRysuj();
@@ -52755,7 +53543,7 @@ async function gtLicz() {
     diag('trasy', 'Trasa po szlakach: ' + ((e && e.message) || e), (e && e.stack && e.stack.split('\n')[1]) || '');
   } finally {
     if (GT === me && gen === me.gen) {
-      me.busy = false;
+      me.busy = me.anim = false;
       gtRysuj();
       gtKarta();
     }
@@ -52775,7 +53563,7 @@ function gtRysuj() {
   const ln = (p, o) => L.polyline(p, {interactive: false, ...o}).addTo(g);
   GT.seg.forEach(q => ln(q.p, {color: '#fff', weight: 10, opacity: 0.9}));
   GT.seg.forEach(q => {
-    if (q.t === 'x') return ln(q.p, {color: q.ok === 0 ? '#c25a00' : '#3a3a3a', weight: 4.5, dashArray: '1 8', lineCap: 'round'});
+    if (q.t === 'x') return ln(q.p, {color: q.ok === 0 ? '#c25a00' : '#3a3a3a', weight: 4.5, dashArray: '1 8', lineCap: 'round', className: GT.busy ? 'gtleci' : ''});
     ln(q.p, {color: '#1a1a1a', weight: 7, opacity: 0.8});
     ln(q.p, {color: omKol(q.e.T.d.c || '?'), weight: 5});
   });
@@ -52892,6 +53680,8 @@ function gtKarta() {
     L.DomEvent.disableClickPropagation(c);
     document.body.append(c);
   }
+  if (GT.busy && GT.anim) return gtKartaU(c);
+  if (GT.busy && c.firstChild) return; // chwila liczenia: karta zostaje, jaka była
   const top = c.querySelector('.gte') ? c.querySelector('.gte').scrollTop : 0;
   c.innerHTML = '';
   if (GT.faza !== 'trasa') return gtKartaZ(c);
@@ -61896,11 +62686,13 @@ const norm = s =>
 // Źródło: te same kafle wektorowe OpenFreeMap (dane OpenStreetMap) co zieleń do tras – bez osobnego serwera wyszukiwania.
 const VT_CATS = [
   // n – nazwa listy, st – początki słów (bez polskich znaków), m(warstwa, znaczniki) – czy cecha pasuje
-  {n: 'Parkingi', st: ['parking'], m: (l, t) => l === 'poi' && t.class === 'parking'},
-  {n: 'Parki', st: ['park'], m: (l, t) => (l === 'park' || (l === 'poi' && t.class === 'park')) && !!t.name},
-  {n: 'Rzeki', st: ['rzek', 'rzecz'], m: (l, t) => l === 'waterway' && t.class === 'river' && t.name},
-  {n: 'Strumienie i potoki', st: ['strum', 'potok'], m: (l, t) => l === 'waterway' && t.class === 'stream' && t.name},
-  {n: 'Kanały i rowy', st: ['kanal', 'row'], m: (l, t) => l === 'waterway' && /canal|ditch|drain/.test(t.class) && t.name},
+  // nix – nie ma ich w spisie miejsc przy mapie offline (obszary, linie, miejsca bez nazw): tylko z kafli widoku
+  {n: 'Automaty paczkowe', st: ['paczkom', 'automat pacz', 'automaty pacz', 'inpost', 'paczk', 'parcel'], m: (l, t) => l === 'poi' && t.subclass === 'parcel_locker'}, // v1.71 (pkt 625)
+  {n: 'Parkingi', nix: 1, st: ['parking'], m: (l, t) => l === 'poi' && t.class === 'parking'},
+  {n: 'Parki', nix: 1, st: ['park'], m: (l, t) => (l === 'park' || (l === 'poi' && t.class === 'park')) && !!t.name},
+  {n: 'Rzeki', nix: 1, st: ['rzek', 'rzecz'], m: (l, t) => l === 'waterway' && t.class === 'river' && t.name},
+  {n: 'Strumienie i potoki', nix: 1, st: ['strum', 'potok'], m: (l, t) => l === 'waterway' && t.class === 'stream' && t.name},
+  {n: 'Kanały i rowy', nix: 1, st: ['kanal', 'row'], m: (l, t) => l === 'waterway' && /canal|ditch|drain/.test(t.class) && t.name},
   {n: 'Jeziora i stawy', st: ['jezior', 'staw', 'zbiornik'], m: (l, t) => l === 'water_name' && t.name},
   {n: 'Wiaty i schrony', st: ['wiat', 'schron', 'zadasz'], m: (l, t) => l === 'poi' && /shelter/.test(t.subclass || t.class)},
   {n: 'Źródła', st: ['zrod'], m: (l, t) => l === 'poi' && /spring/.test(t.subclass || '')},
@@ -61954,7 +62746,6 @@ function vtCatFind(q) {
   );
   return best;
 }
-let CAT_HL = null; // podświetlenie znalezionej rzeki / parku na mapie
 async function gdosCatSearch(cat) {
   // WFS GDOŚ: obiekty danej formy ochrony w widocznym obszarze (najwyżej 150), od najbliższego
   const b = map.getBounds(),
@@ -61999,7 +62790,10 @@ async function vtScan(cat, keys, tpl) {
         const [x, y] = keys[i++];
         let buf;
         try {
-          buf = await netBin(tpl.replace('{z}', VT_Z).replace('{x}', x).replace('{y}', y), 12000);
+          // v1.71: z pobranej mapy, a gdy kafla tam nie ma – z internetu
+          const q = (await omLocal(VT_Z, x, y)).filter(q => q.u.length),
+            c = q.find(q => omFull(q.id, VT_Z, x, y)) || (tpl && navigator.onLine !== false ? null : q[0]);
+          buf = c ? c.u : tpl ? await netBin(tpl.replace('{z}', VT_Z).replace('{x}', x).replace('{y}', y), 12000) : null;
         } catch (e) {
           continue;
         }
@@ -62033,8 +62827,8 @@ async function vtScan(cat, keys, tpl) {
 }
 async function vtCatSearch(cat) {
   if (cat.g) return gdosCatSearch(cat);
-  const tpl = await vtTpl();
-  if (!tpl) throw new Error(_t('brak połączenia z mapą wektorową'));
+  const tpl = await vtTpl().catch(() => null);
+  if (!tpl && !(await miJest(map.getCenter()))) throw new Error(_t('brak połączenia z mapą wektorową'));
   const b = map.getBounds(),
     n2 = 2 ** VT_Z,
     tx = lo => Math.floor(((lo + 180) / 360) * n2),
@@ -62056,7 +62850,7 @@ async function vtCatSearch(cat) {
   }
   const keys = [];
   for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) keys.push([x, y]);
-  const c0 = me ? [me.getLatLng().lat, me.getLatLng().lng] : [map.getCenter().lat, map.getCenter().lng],
+  const c0 = miSkad().c,
     found = await vtScan(cat, keys, tpl);
   const out = [...found.values()].map(o => {
     // punkt do pokazania: najbliższy Tobie / środkowi mapy wierzchołek cechy
@@ -62069,37 +62863,321 @@ async function vtCatSearch(cat) {
     return {...o, c: best, d: bd};
   });
   out.sort((a, b) => a.d - b.d);
-  return {list: out.slice(0, 40), cut};
+  return {list: out.slice(0, 80), cut};
 }
-let CAT_ALL = null;
-function catAllClear() {
-  if (CAT_ALL) map.removeLayer(CAT_ALL);
-  CAT_ALL = null;
-  const c = document.getElementById('catchip');
-  if (c) c.remove();
+// ================= v1.71 (pkt 625): SPIS MIEJSC Z POBRANEJ MAPY =================
+// Wpisy 3e13 + 0…3 w części „tur” (scripts/nazwy.py): rodzaje, nazwy, numery rodzajów, położenie. Wczytywane przy otwarciu
+// Szukaj, zwalniane po kilku minutach. Szukanie w telefonie, bez internetu.
+let SM_S = null, // wczytany spis: [{n, k: [{l, p: {class, subclass}}], N: nazwy, s: „\nnazwa\nnazwa…” bez polskich znaków, od: początki, r, la, lo}]
+  SM_P = null,
+  SM_TM = 0;
+function miSpis() {
+  clearTimeout(SM_TM);
+  SM_TM = setTimeout(() => WYN || document.querySelector('.srchdlg') || (SM_S = SM_P = null), 3 * 60000);
+  if (SM_P) return SM_P;
+  SM_P = (async () => {
+    await omFiles();
+    const out = [];
+    for (const r of OM_RT)
+      try {
+        const cz = [];
+        for (let i = 0; i < 4; i++) {
+          const e = pmFind(r.root, 3e13 + i);
+          if (!e || e.id !== 3e13 + i) break;
+          cz.push(await omGunzip(await omRead(r.id, r.h.data + e.off, e.len)));
+        }
+        if (cz.length < 4) continue; // plik sprzed v1.71
+        const g = tuJson(cz[0]),
+          tx = new TextDecoder().decode(cz[1]),
+          s = '\n' + norm(tx) + '\n',
+          od = new Uint32Array(g.n + 1),
+          k = new DataView(cz[2].buffer, cz[2].byteOffset),
+          w = new DataView(cz[3].buffer, cz[3].byteOffset),
+          la = new Float64Array(g.n),
+          lo = new Float64Array(g.n),
+          R = new Uint16Array(g.n);
+        let a = 0,
+          b = 0;
+        for (let i = 0, j = 0; i < g.n; i++) {
+          od[i] = j + 1;
+          j = s.indexOf('\n', j + 1);
+          R[i] = k.getUint16(i * 2, true);
+          la[i] = (a += w.getInt32(i * 4, true)) / 1e5;
+          lo[i] = (b += w.getInt32((g.n + i) * 4, true)) / 1e5;
+        }
+        od[g.n] = s.length;
+        out.push({id: r.id.replace(/-tur$/, ''), n: g.n, N: tx.split('\n'), s, od, r: R, la, lo, k: g.k.map(q => (([l, c, p]) => ({l, p: {class: c, subclass: p || c}}))(q.split('/')))});
+      } catch (e) {
+        diag('mapa', 'Spis miejsc ' + r.id + ': ' + ((e && e.message) || e), '');
+      }
+    return (SM_S = out);
+  })();
+  return SM_P;
 }
-function catAll(cat, list) {
-  // v127 (pkt 403): wszystkie znalezione obiekty danego rodzaju na mapie – obszar, linia albo ikona; dotknięcie = okienko
-  catAllClear();
-  const C = '#d2691e',
-    g = L.featureGroup();
-  list.forEach(o => {
-    const click = e => (L.DomEvent.stop(e), catPopup(cat, o, e.latlng));
+const miTuJest = () => {
+  // spis wczytany i obejmuje środek mapy albo Twoją okolicę
+  const c = map.getCenter(),
+    x = siXY([c.lat, c.lng]).map(Math.floor);
+  return !!SM_S && SM_S.some(S => omFull(S.id, SI_Z, x[0], x[1]));
+};
+async function miJest(c) {
+  const x = siXY([c.lat, c.lng]).map(Math.floor);
+  return (await omFiles()).some(r => omFull(r.id, SI_Z, x[0], x[1]));
+}
+function miSkad() {
+  // od czego liczyć odległość: Twoja pozycja, gdy patrzysz na swoją okolicę, inaczej środek mapy
+  const c = map.getCenter(),
+    p = myPosNow();
+  return p && (map.getBounds().contains(p) || hav(p, [c.lat, c.lng]) < 3000) ? {c: [p[0], p[1]], ja: true} : {c: [c.lat, c.lng], ja: false};
+}
+const miOd = () => (miSkad().ja ? _t(' od Ciebie') : _t(' od środka mapy'));
+function miSzukaj({q, cat, b, ile = 60}) {
+  // q – tekst (każde słowo od początku któregoś słowa nazwy) albo cat – rodzaj; b – tylko w tym obszarze
+  if (!SM_S) return [];
+  const {c: c0} = miSkad(),
+    kx = Math.cos((c0[0] * Math.PI) / 180) * 111195,
+    out = [],
+    W = q ? norm(q).split(/[\s,;„”"]+/).filter(Boolean) : [],
+    pel = W.join(' ');
+  if (q && !W.length) return [];
+  const gl = W.slice().sort((a, b) => b.length - a.length)[0],
+    pocz = (s, i) => !/[a-z0-9]/.test(s[i - 1]);
+  for (const S of SM_S) {
+    const dodaj = (i, r) => {
+      if (b && !b.contains([S.la[i], S.lo[i]])) return;
+      out.push({S, i, d: Math.hypot((S.la[i] - c0[0]) * 111195, (S.lo[i] - c0[1]) * kx), r});
+    };
+    if (cat) {
+      const ok = S.k.map(k => !!cat.m(k.l, {...k.p, name: 'x'}));
+      for (let i = 0; i < S.n; i++) if (ok[S.r[i]]) dodaj(i, 1);
+      continue;
+    }
+    let ost = -1;
+    for (let p = S.s.indexOf(gl); p >= 0; p = S.s.indexOf(gl, p + 1)) {
+      if (!pocz(S.s, p)) continue;
+      let lo = 0,
+        hi = S.n;
+      while (hi - lo > 1) {
+        const m = (lo + hi) >> 1;
+        if (S.od[m] <= p) lo = m;
+        else hi = m;
+      }
+      if (lo === ost) continue;
+      ost = lo;
+      const l = S.s.slice(S.od[lo] - 1, S.od[lo + 1] - 1);
+      if (
+        W.length > 1 &&
+        !W.every(w => {
+          for (let i = l.indexOf(w); i >= 0; i = l.indexOf(w, i + 1)) if (pocz(l, i)) return true;
+          return false;
+        })
+      )
+        continue;
+      // cała nazwa, początek nazwy, dalsze słowo; miejscowość o tej nazwie nawet z daleka
+      const t = l.trim(),
+        k = S.k[S.r[lo]];
+      dodaj(lo, (t === pel ? 1 : t.startsWith(pel) ? 1.4 : 2.2) * (t !== pel ? 1 : k.l === 'place' ? 0.15 : k.l === 'mountain_peak' ? 0.5 : 1));
+    }
+  }
+  const byl = new Set();
+  return out
+    .sort((a, b) => (a.d + 150) * a.r - (b.d + 150) * b.r)
+    .filter(o => {
+      // styk województw: to samo miejsce w obu plikach
+      const k = o.S.la[o.i].toFixed(4) + o.S.lo[o.i].toFixed(4) + o.S.N[o.i];
+      return !byl.has(k) && byl.add(k);
+    })
+    .slice(0, ile)
+    .map(o => {
+      const k = o.S.k[o.S.r[o.i]],
+        nm = o.S.N[o.i];
+      return {nm, c: [o.S.la[o.i], o.S.lo[o.i]], d: o.d, l: k.l, type: 1, t: {...k.p, name: nm}};
+    });
+}
+const miRodz = o =>
+    o.l === 'place'
+      ? OB_MIE[o.t.class] || _t('Miejscowość')
+      : o.l === 'mountain_peak'
+        ? o.t.class === 'saddle'
+          ? _t('Przełęcz')
+          : _t('Szczyt')
+        : o.l === 'water_name'
+          ? _t('Jezioro, staw albo zalew')
+          : o.l === 'park'
+            ? _t('Teren chroniony')
+            : obPoiTxt(o.t),
+  miZnak = o => {
+    if (o.l === 'poi') return obZnakM(o.t);
+    const [d, c] = {place: [OM_ZN.hut, '#4a4d55'], mountain_peak: ['M1.5 12L7 2.500 12.500 12z', '#8a5a2a'], water_name: [OM_ZN.water, '#2b7fbd'], park: [OM_ZN.star, '#3b8a4a']}[o.l] || [OM_ZN.star, '#d2691e'],
+      e = h('span', 'obi');
+    e.style.background = c;
+    e.innerHTML = '<svg viewBox="-1 -1 16 16" aria-hidden="true"><path d="' + d + '"/></svg>';
+    return e;
+  };
+// ---- znalezione na mapie: pinezki, lista na dole i „Szukaj w tej okolicy” ----
+var WYN = null; // {spec: {q | cat}, L: wyniki, g, card, bar, sr: środek i zbliżenie, dla którego szukano, zw: zwinięta}
+function wynZamknij() {
+  if (!WYN) return;
+  const w = WYN;
+  WYN = null;
+  map.removeLayer(w.g);
+  w.card.remove();
+  w.bar.remove();
+  map.off('moveend', wynRuch);
+  if (!OBK) document.body.classList.remove('obon');
+}
+const wynNm = sp => (sp.cat ? _t(sp.cat.n) : '„' + sp.q + '”');
+function wynPokaz(spec, list, cut) {
+  // wyniki na mapie; list – od najbliższego
+  if (!WYN) {
+    const card = h('div', 'obk wynk'),
+      bar = h('div', 'gtbar wynb');
+    L.DomEvent.disableClickPropagation(card);
+    L.DomEvent.disableClickPropagation(bar);
+    bar.append(BI('search', _t('Szukaj w tej okolicy'), () => wynTutaj()));
+    bar.hidden = true;
+    document.body.append(card, bar);
+    WYN = {card, bar, g: L.layerGroup().addTo(map)};
+    map.on('moveend', wynRuch);
+  }
+  Object.assign(WYN, {spec, L: list, cut, sr: {c: map.getCenter(), z: map.getZoom()}});
+  WYN.bar.hidden = true;
+  const g = WYN.g,
+    cat = spec.cat,
+    C = '#d2691e';
+  g.clearLayers();
+  list.slice(0, 200).forEach((o, i) => {
+    const click = e => (L.DomEvent.stop(e), wynOtworz(o, cat, true));
     if (o.type === 3) o.parts.forEach(p => L.polygon(p, {color: C, weight: 2, fillColor: C, fillOpacity: 0.14, bubblingMouseEvents: false}).on('click', click).addTo(g));
     else if (o.type === 2) o.parts.forEach(p => L.polyline(p, {color: C, weight: 5, opacity: 0.85, bubblingMouseEvents: false}).on('click', click).addTo(g));
-    else
-      L.marker(o.c, {icon: L.divIcon({className: '', html: '<div class="catpt">' + ico(cat.g === 'PomnikiPrzyrody' ? 'star' : 'pin', 16) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13]})})
+    else {
+      const [z, k] = (o.l === 'poi' && OM_POI[o.t.class]) || ['star', C];
+      L.marker(o.c, {
+        keyboard: false,
+        zIndexOffset: 500 - i, // bliższe na wierzchu
+        icon: L.divIcon({
+          className: '',
+          iconSize: [34, 42],
+          iconAnchor: [17, 40],
+          html:
+            '<svg class="wynp" viewBox="0 0 34 42" width="34" height="42" aria-hidden="true"><path d="M17 40C10 30 3 24 3 16a14 14 0 0 1 28 0c0 8-7 14-14 24z" fill="' +
+            k +
+            '"/>' +
+            (z === 'P'
+              ? '<text x="17" y="22.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">P</text>'
+              : '<g transform="translate(9 8) scale(1.15)" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + OM_ZN[z] + '" style="stroke-width:1.4"/></g>') +
+            '</svg>'
+        })
+      })
         .on('click', click)
         .addTo(g);
+    }
   });
-  CAT_ALL = g.addTo(map);
-  const ch = h('button', null);
-  ch.id = 'catchip';
-  ch.type = 'button';
-  ch.innerHTML = '<span>' + esc(_t(cat.n)) + ' · ' + list.length + '</span>' + ico('x', 16);
-  ch.title = _t('Wyczyść zaznaczenie');
-  ch.onclick = catAllClear;
-  document.body.append(ch);
+  wynKarta();
+}
+function wynKarta() {
+  // lista na dole; ustępuje karcie miejsca, planowaniu wycieczki i nawigacji
+  if (!WYN) return;
+  const w = WYN,
+    c = w.card,
+    n = w.L.length;
+  c.hidden = !!OBK || !!GT || !!NAV;
+  if (c.hidden) return void (w.bar.hidden = true);
+  document.body.classList.add('obon');
+  const top = c.querySelector('.wynl') ? c.querySelector('.wynl').scrollTop : 0;
+  c.innerHTML = '';
+  const g = h('div', 'obg'),
+    t = h('div', 'obt');
+  t.append(h('b', null, wynNm(w.spec)), h('small', null, !n ? _t('W tym widoku nic takiego nie ma') : w.cut ? n + _t(' najbliższych · przybliż, żeby zobaczyć resztę') : n + _t(' w tym widoku · od najbliższego')));
+  const zw = IB('chev', () => ((w.zw = !w.zw), wynKarta()), 'gtu gtc' + (w.zw ? '' : ' open'), w.zw ? _t('Pokaż listę') : _t('Zwiń'));
+  g.append(t, ...(n ? [zw] : []), IB('x', () => wynZamknij(), 'shx', _t('Zamknij')));
+  c.append(g);
+  if (n && !w.zw) {
+    const l = h('div', 'wynl');
+    w.L.slice(0, 60).forEach(o => {
+      const b = B('', () => wynOtworz(o, w.spec.cat)),
+        s = h('span'),
+        z = o.type === 1 && !(w.spec.cat && w.spec.cat.g) ? miZnak(o) : '📍';
+      s.append(h('b', null, o.nm || (w.spec.cat && w.spec.cat.g) ? o.nm || _t('(bez nazwy)') : miRodz(o)), (o.nm && o.type === 1 && !(w.spec.cat && w.spec.cat.g) ? miRodz(o) + ' · ' : '') + fkm(o.d) + miOd());
+      b.append(z.nodeType ? z : (x => ((x.innerHTML = ico(EMI[z] || 'pin', 22)), x))(h('span')), s);
+      l.append(b);
+    });
+    c.append(l);
+    l.scrollTop = top;
+  }
+}
+function wynRuch() {
+  // mapa przesunięta o ćwierć ekranu albo zmienione zbliżenie → można poszukać tutaj
+  if (!WYN || WYN.card.hidden) return;
+  const s = map.getSize(),
+    d = map.latLngToContainerPoint(WYN.sr.c).distanceTo(s.divideBy(2));
+  if (d > Math.min(s.x, s.y) * 0.25 || Math.abs(map.getZoom() - WYN.sr.z) > 0.7) WYN.bar.hidden = false;
+}
+async function wynTutaj() {
+  // to samo szukanie w tym, co teraz widać
+  const me = WYN;
+  if (!me) return;
+  const {spec} = me,
+    b = me.bar.querySelector('button'),
+    ile = 150;
+  let L0 = null,
+    cut = false;
+  b.disabled = true;
+  try {
+    await miSpis();
+    if (miTuJest() && !(spec.cat && (spec.cat.nix || spec.cat.g))) {
+      L0 = miSzukaj({...spec, b: map.getBounds(), ile: ile + 1});
+      cut = L0.length > ile;
+      L0 = L0.slice(0, ile).sort((a, b) => a.d - b.d);
+    } else if (spec.cat) ({list: L0, cut} = await vtCatSearch(spec.cat));
+    else {
+      // poza pobraną mapą: nazwy z kafli tego widoku, a bez trafień – serwer adresów
+      const w = norm(spec.q).split(/\s+/).filter(Boolean);
+      ({list: L0, cut} = await vtCatSearch({n: spec.q, m: (l, t) => !!t.name && w.every(x => (' ' + norm(t.name)).includes(' ' + x))}));
+      if (!L0.length && navigator.onLine !== false) {
+        const g = map.getBounds(),
+          r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=20&bounded=1&viewbox=' + [g.getWest(), g.getNorth(), g.getEast(), g.getSouth()].map(v => v.toFixed(5)).join() + '&accept-language=' + LANG + '&q=' + encodeURIComponent(spec.q)),
+          {c} = miSkad();
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        L0 = (await r.json()).map(p => ({nm: p.name || p.display_name.split(',')[0], c: [+p.lat, +p.lon], l: 'poi', type: 1, t: {class: p.type, subclass: p.type, name: p.name}})).map(o => ({...o, d: hav(c, o.c)}));
+        L0.sort((a, b) => a.d - b.d);
+      }
+    }
+  } catch (e) {
+    diag('mapa', 'Szukaj w tej okolicy: ' + ((e && e.message) || e), '');
+    toastMsg(_t('Nie udało się szukać w tej okolicy – spróbuj za chwilę'));
+  } finally {
+    b.disabled = false;
+  }
+  if (WYN !== me || !L0) return;
+  wynPokaz(spec, L0, cut);
+}
+function wynNaMape(spec, L0) {
+  // „Pokaż wszystkie na mapie”: widok na najbliższe i wszystko, co się w nim mieści
+  const {c, ja} = miSkad(),
+    P = L0.slice(0, 12).map(o => o.c);
+  closePops();
+  obClose();
+  map.fitBounds(L.latLngBounds(ja ? [...P, c] : P), {paddingTopLeft: [30, 90], paddingBottomRight: [30, 290], maxZoom: 16, animate: false});
+  const V = miSzukaj({...spec, b: map.getBounds(), ile: 151});
+  wynPokaz(spec, V.slice(0, 150).sort((a, b) => a.d - b.d), V.length > 150);
+}
+function wynOtworz(o, cat, stoi) {
+  // karta miejsca; stoi – mapa zostaje tam, gdzie jest (dotknięta pinezka)
+  if (cat && (cat.g || o.type !== 1)) {
+    if (!stoi && o.type !== 1) map.fitBounds(L.latLngBounds(o.parts.flat()), {padding: [40, 60], maxZoom: 16});
+    else if (!stoi) map.setView(o.c, Math.max(map.getZoom(), 15));
+    return void setTimeout(() => catPopup(cat, o, L.latLng(o.c)), stoi ? 0 : 350);
+  }
+  const nm = o.nm || miRodz(o),
+    e = {k: 'p', ll: o.c, nm};
+  if (!stoi) map.setView(o.c, Math.max(map.getZoom(), o.l === 'place' ? 13.5 : o.l === 'poi' ? 16 : 14.5));
+  if (GT && GT.faza === 'zaz') return void gtPrzelacz(e, gtTenPkt(o.c));
+  obMiejsce({typ: o.l === 'poi' ? 'poi' : 'mie', ll: o.c, nm: o.nm, p: o.t, rodz: miRodz(o)}).then(() => {
+    if (!OBK) return;
+    if (stoi) obNadKarta({latlng: L.latLng(o.c)});
+    else map.panBy([0, Math.round(OBK.el.offsetHeight / 2) - 20], {animate: false});
+  });
 }
 function catPopup(cat, o, ll) {
   const el = h('div', 'tpop');
@@ -62130,20 +63208,6 @@ function catToMap(cat, o) {
   save();
   render();
   toastMsg(_t('Dodano do warstwy „') + a.l.name + '”' + (its.length > 1 ? ' (' + its.length + ')' : ''));
-}
-function catShow(o) {
-  // podświetla całą rzekę / park i pokazuje okienko współrzędnych w najbliższym miejscu
-  if (CAT_HL) map.removeLayer(CAT_HL);
-  CAT_HL = null;
-  const big = o.parts.length > 1 || (o.parts[0] && o.parts[0].length > 1);
-  if (big) {
-    CAT_HL = L.featureGroup(o.parts.map(p => (o.type === 3 ? L.polygon(p, {color: '#e07b2a', weight: 3, fillOpacity: 0.12, interactive: false}) : L.polyline(p, {color: '#e07b2a', weight: 5, opacity: 0.85, interactive: false})))).addTo(map);
-    map.fitBounds(CAT_HL.getBounds(), {padding: [40, 40], maxZoom: 17});
-    setTimeout(() => {
-      if (CAT_HL) map.removeLayer(CAT_HL), (CAT_HL = null);
-    }, 30000);
-  }
-  coordGo(o.c, o.nm || _t('Miejsce'));
 }
 // v132 (pkt 441): ostatnie wyszukiwane miejsca i cele nawigacji – od razu po otwarciu Szukaj (bez wpisywania)
 const SRCH_K = 'omm-szukaj-ostatnie';
@@ -62208,10 +63272,11 @@ function searchDlg(pick, sopt) {
   if (pick) box.classList.add('pick'); // v122: przy wyborze punktu trasy nagłówek widać (np. „Trasa stąd – dokąd?”)
   box.append(h('div', 'dt', sopt.title || (pick ? _t('Wybierz punkt trasy') : _t('Szukaj'))), inp, bt, res);
   const fin = () => back.remove();
+  miSpis().then(S => S.length && back.isConnected && inp.value.trim() && !online && local()); // spis miejsc z pobranej mapy – gotowy, zanim zaczniesz pisać
   const row = (ic, a, b, fn) => {
     const r = h('div', 'trow'),
       em = EMI[ic];
-    r.append(em ? (x => ((x.innerHTML = ico(em, 20)), x))(h('span', 'ti')) : h('span', 'ti', ic));
+    r.append(ic && ic.nodeType ? (x => (x.append(ic), x))(h('span', 'ti')) : em ? (x => ((x.innerHTML = ico(em, 20)), x))(h('span', 'ti')) : h('span', 'ti', ic));
     const c = h('div', 'tx');
     c.append(h('b', null, a), ...(b ? [h('span', null, b)] : []));
     r.append(c);
@@ -62238,9 +63303,10 @@ function searchDlg(pick, sopt) {
     res.innerHTML = '';
     res.append(h('div', 'sklb', _t(cat.n) + (r.cut ? _t(' · tylko środek mapy – przybliż, by szukać dokładniej') : _t(' · widoczny obszar mapy'))));
     if (!r.list.length) return res.append(h('div', 'empty', _t('Nic takiego w widocznym obszarze. Odsuń mapę albo przesuń ją i spróbuj ponownie.')));
-    if (!pick) catAll(cat, r.list); // v127 (pkt 403): od razu wszystkie zaznaczone na mapie (obszar, linia albo ikona)
+    // v127 (pkt 403): od razu wszystkie zaznaczone na mapie (obszar, linia albo ikona)
+    if (!pick && !GT) wynPokaz({cat}, r.list, r.cut);
     r.list.forEach(o =>
-      row(o.type === 2 ? '〰️' : o.type === 3 ? '⬠' : '📍', o.nm || _t('(bez nazwy)'), fkm(o.d) + (me ? _t(' od Ciebie') : _t(' od środka mapy')), () => (pick ? pick(o.c, o.nm) : catShow(o)))
+      row(o.type === 2 ? '〰️' : o.type === 3 ? '⬠' : cat.g ? '📍' : obZnakM(o.t), o.nm || _t('(bez nazwy)'), fkm(o.d) + miOd(), () => (pick ? pick(o.c, o.nm) : wynOtworz(o, cat)))
     );
   };
   // v143 (pkt 491): wzdłuż ustalanej trasy – rodzaj miejsca albo nazwa (marka), od startu, z km trasy i objazdem
@@ -62278,8 +63344,21 @@ function searchDlg(pick, sopt) {
     return algShow({...sopt.along, cat: spec.cat && spec.cat.n}, (spec.cat ? _t(spec.cat.n) : '„' + spec.text + '”') + _t(' wzdłuż trasy'), r.list, pick);
   };
   let histAll = false;
+  const zMapy = (L0, nag, spec, ile) => {
+    // v1.71 (pkt 625): miejsca z pobranej mapy – bez internetu, od najbliższego
+    if (!L0.length) return;
+    if (!pick && !GT && L0.length > 1) res.append(BI('map', _t('Pokaż wszystkie na mapie'), () => (fin(), wynNaMape(spec, L0)), 'omb srchall'));
+    res.append(h('div', 'sklb', nag));
+    L0.slice(0, ile).forEach(o =>
+      row(miZnak(o), o.nm || miRodz(o), (o.nm ? miRodz(o) + ' · ' : '') + fkm(o.d) + miOd(), () => {
+        srchAdd(o.c, o.nm || miRodz(o), miRodz(o), inp.value);
+        pick ? pick(o.c, o.nm || miRodz(o)) : wynOtworz(o);
+      })
+    );
+  };
   const local = () => {
     const q = norm(inp.value.trim());
+    box.classList.toggle('pisze', !!q);
     res.innerHTML = '';
     if (!q && sopt.along) {
       res.append(h('div', 'sklb', _t('Wzdłuż trasy')));
@@ -62319,12 +63398,16 @@ function searchDlg(pick, sopt) {
           res.append(mo);
         }
       }
-      res.append(h('p', 'muted', _t('Szukam w mapach bieżącego trybu i w śladach GPS. Miejscowości i adresy – przyciskiem „Szukaj adresu” (albo Enter). Rodzaj miejsca (np. park, wiata, źródło) – w widocznym obszarze mapy.')));
+      res.append(h('p', 'muted', _t('Szukam w Twoich mapach i śladach oraz wśród miejsc na pobranej mapie (sklep, paczkomat, szczyt, miejscowość) – bez internetu. Ulice i adresy – przyciskiem „Szukaj adresu” albo Enter.')));
       const cs = h('div', 'scats');
       VT_CAT_POP.forEach(n => {
         const c = VT_CATS.find(x => x.n === n),
           b = h('button', null, _t(n));
-        b.onclick = () => catRun(c);
+        b.onclick = () => {
+          if (c.nix || !miTuJest()) return void catRun(c);
+          inp.value = _t(n);
+          local();
+        };
         cs.append(b);
       });
       return res.append(cs);
@@ -62334,7 +63417,9 @@ function searchDlg(pick, sopt) {
       if (cat && !cat.g) row('🛣', _t(cat.n) + _t(' wzdłuż trasy'), _t('od startu, z odległością od trasy'), () => (back.isConnected || document.body.append(back), alongRun({cat})));
       row('🛣', '„' + inp.value.trim() + '”' + _t(' wzdłuż trasy'), _t('nazwa albo marka, np. McDonald’s, Orlen, Biedronka'), () => (back.isConnected || document.body.append(back), alongRun({text: inp.value.trim()})));
     }
-    if (cat) {
+    // rodzaj miejsca ze spisu – od razu lista; inne rodzaje (parki, rzeki, ochrona przyrody) – z widocznego obszaru
+    const spisK = cat && !cat.nix && !cat.g && !sopt.along && miTuJest() ? miSzukaj({cat, ile: 60}) : null;
+    if (cat && !(spisK && spisK.length)) {
       const r = h('div', 'trow');
       r.append(h('span', 'ti', '🔎'));
       const cx = h('div', 'tx');
@@ -62351,6 +63436,7 @@ function searchDlg(pick, sopt) {
         pick ? pick(x.c, x.nm) : coordGo(x.c, x.nm);
       })
     );
+    if (spisK && spisK.length) zMapy(spisK, _t(cat.n) + _t(' · od najbliższego'), {cat}, 12);
     let c = parseCoords(inp.value);
     if (c) row('🎯', c[0].toFixed(6) + ', ' + c[1].toFixed(6), _t('Współrzędne – pokaż na mapie'), () => (pick ? pick(c, '') : coordGo(c, _t('Współrzędne'))));
     else {
@@ -62427,6 +63513,9 @@ function searchDlg(pick, sopt) {
         trkFocus(t);
       });
     });
+    const naz = !c && q.length > 1 && inp.value.trim().length <= 60 && !(spisK && spisK.length && !/\s/.test(q)) ? miSzukaj({q: inp.value, ile: 60}) : [];
+    zMapy(naz, _t('Na mapie · od najbliższego'), {q: inp.value.trim()}, 12);
+    n += naz.length;
     if (online && online.q === inp.value.trim())
       online.list.forEach(p => row('🌐', p.name || p.display_name.split(',')[0], p.display_name, () => (srchAdd([+p.lat, +p.lon], p.name || p.display_name.split(',')[0], p.display_name, inp.value), pick ? pick([+p.lat, +p.lon], p.name || p.display_name.split(',')[0]) : coordGo([+p.lat, +p.lon], p.display_name.split(',').slice(0, 2).join(',')))));
     else if (!c && q.length > 2 && inp.value.trim().length <= 150)
@@ -62452,7 +63541,13 @@ function searchDlg(pick, sopt) {
       const r = await fetch(
         'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=' + LANG + '&q=' + encodeURIComponent(q)
       );
-      online = {q, list: r.ok ? await r.json() : []};
+      if (!r.ok) {
+        // v1.71: odmowa serwera to nie „nic nie znaleziono”
+        diag('mapa', 'Szukanie adresu: HTTP ' + r.status, '');
+        local();
+        return res.append(h('div', 'empty', _t('Serwer adresów odmówił odpowiedzi (kod ') + r.status + _t('). Spróbuj za chwilę.')));
+      }
+      online = {q, list: await r.json()};
       local();
       if (!online.list.length) res.append(h('div', 'empty', _t('W internecie nic nie znaleziono.')));
     } catch (e) {
@@ -62504,6 +63599,7 @@ function searchDlg(pick, sopt) {
       }, 'omb'),
       BI('route', _t('Wycieczka'), () => (fin(), gtStart()), 'omb')
     );
+  bt.classList.toggle('omb4', bt.children.length > 3);
   back.append(box);
   back.addEventListener('click', e => {
     if (e.target === back) fin();
@@ -63164,7 +64260,7 @@ const TUT_SK = [
   {sel: '#sklchips .sklchip', t: _t('Układ poleceń'), x: _t('Przytrzymaj kroplę i przeciągnij: w inne miejsce, obok innej (łączą się w kapsułkę), na inną kroplę (powstaje folder) albo na języczek Dziś (do schowka). Przytrzymanie bez ruchu – menu: Schowaj, Rozdziel folder, Zmień nazwę. Układ fabryczny: Ustawienia → Wygląd i język.')},
   {sel: '#skgb', t: _t('Dół – dziś i w pobliżu'), x: _t('Ile dziś przejechałeś lub przeszedłeś, pogoda (dotknij – prognoza), najbliższe Twoje punkty, słońce, Księżyc z fazą i GPS. Na dole schowek z poleceniami, a ⚙ ustawia, co i w jakiej kolejności widać. Przytrzymaj języczek, żeby przesunąć go wzdłuż dołu.')},
   {sel: '#sklchips .sklrec', t: _t('Nagraj'), x: _t('Kropla z czerwoną kropką (fabrycznie w prawym dolnym rogu) – przesuwasz ją jak inne krople. W trakcie nagrywania kropka zmienia się w ■ (zakończ), a obok jest pauza; u góry jeden wąski wiersz: czas, dystans, prędkość i dokładność.')},
-  {sel: '#sklchips .sklchip.sksz', t: _t('Szukaj'), x: _t('Kropla z lupą – jak każde polecenie możesz ją przesunąć, wrzucić do folderu albo do schowka. Twoje punkty, ślady, adresy, współrzędne – i rodzaje miejsc w widocznym obszarze mapy, np. park, rzeka, wiata, źródło, a z rejestru GDOŚ: pomnik przyrody, rezerwat, park krajobrazowy, Natura 2000.')},
+  {sel: '#sklchips .sklchip.sksz', t: _t('Szukaj'), x: _t('Kropla z lupą – jak każde polecenie możesz ją przesunąć, wrzucić do folderu albo do schowka. Twoje punkty, ślady, adresy, współrzędne, miejsca z pobranej mapy (sklep, paczkomat, szczyt) – i rodzaje miejsc, np. park, rzeka, wiata, źródło, a z rejestru GDOŚ: pomnik przyrody, rezerwat, park krajobrazowy, Natura 2000.')},
   {sel: null, t: _t('Okienka i pytania'), x: _t('Okienka punktów, pytania i listy wyboru wysuwają się z dołu ekranu. Dotknięcie mapy albo „Anuluj” zamyka.')},
   {sel: '#sktlm', t: _t('Ustawienia'), x: _t('Dotknij nazwy trybu i wybierz Ustawienia. Na górze „O aplikacji” z pomocą i tym samouczkiem oraz wyszukiwarka, niżej kategorie z bieżącą wartością. Najszybciej wpisać, czego szukasz, np. „głos” albo „kopia”.')}
 ];

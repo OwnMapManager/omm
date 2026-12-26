@@ -194,7 +194,7 @@ const g = await p.evaluate(async () => {
   const t = performance.now();
   await gtLicz();
   gtPokaz();
-  return {ms: Math.round(performance.now() - t), km: Math.round(GT.prof.len / 100) / 10, up: Math.round(GT.prof.up), seg: GT.seg.length};
+  return {ms: Math.round(performance.now() - t), km: Math.round(GT.prof.len / 100) / 10, up: Math.round(GT.prof.up), seg: GT.seg.length, zTel: GT.seg.filter(q => q.t === 'x').every(q => q.tel === 1)};
 });
 ok(g.km > 11 && g.km < 17 && g.up > 650 && g.up < 950, 'trasa po szlakach bez sieci: ' + JSON.stringify(g));
 const st = await p.evaluate(async () => {
@@ -238,11 +238,24 @@ const gest = async (a, b) => {
   sh(`input motionevent UP ${e[0]} ${e[1]}`);
   await czekaj(1500);
 };
+// v1.71 (pkt 625, 626): bez internetu – odcinki liczy telefon, a Szukaj zna miejsca z pobranej mapy
+const sz = await p.evaluate(async () => {
+  let t = performance.now();
+  const S = await miSpis(),
+    wczyt = Math.round(performance.now() - t);
+  t = performance.now();
+  const a = miSzukaj({q: 'skrzyczne', ile: 3}),
+    b = miSzukaj({cat: vtCatFind('paczkomat'), ile: 5});
+  const szuk = Math.round(performance.now() - t);
+  SI_K.clear();
+  t = performance.now();
+  const r = await siTrasa([49.7158, 19.0318], [49.6845, 19.0302]);
+  return {ile: S.map(q => q.n), wczyt, szuk, a: a.map(q => q.nm), b: b.map(q => q.nm), trasa: r && [r.kaf, r.wez, Math.round(performance.now() - t)], zTel: GT.seg.filter(q => q.t === 'x').every(q => q.tel === 1)};
+});
+ok(sz.ile[0] > 50000 && sz.a.length && sz.b.length === 5 && sz.trasa && sz.zTel, 'spis miejsc i trasa w telefonie bez internetu: ' + JSON.stringify(sz));
 const cel = await p.evaluate(() => {
   const q = GT.seg.find(q => q.w === 'powrot') || GT.seg[0],
-    a = q.p[0],
-    b = q.p[q.p.length - 1],
-    c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    c = q.p[q.p.length >> 1]; // v1.71: odcinek biegnie prawdziwą ścieżką, nie prosto
   GT.mini = true;
   gtKarta();
   map.setView([c[0] - 0.006, c[1]], 14, {animate: false});

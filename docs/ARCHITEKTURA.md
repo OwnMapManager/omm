@@ -126,11 +126,30 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 - Kolejność: `gtKolej` – do 6 rzeczy wszystkie ustawienia, więcej: wstawianie i poprawki. Koszt jak w `gtUklad`: metr po szlaku 0,3,
   poza nim 1,7; `gtNaSzlaku` – dotknięcie wskazuje szlak, nie miejsce (500 m luzu; bez luzu, gdy zaznaczone są same szlaki albo szlak
   upuszczono palcem – `tw`).
-- Odcinki: `gtDoj` (BRouter `hiking-mountain`, rowerem własny profil `tur`, zapasowo Valhalla, po kolei). Potem `gtWejscia` (wejście na
+- Odcinki: `gtDoj` – pamięć `GT_LEG`, potem `gtTel` (telefon, niżej), na końcu serwer: `gtRazem` jednym zapytaniem o wszystkie odcinki
+  (`gtPotnij` dzieli trasę), a gdy się nie uda, `gtDoj1` po kolei (BRouter `hiking-mountain` / profil `tur`, zapasowo Valhalla). Potem `gtWejscia` (wejście na
   szlak po prawdziwych ścieżkach) i `gtOmijaj` (odcinek po już zajętej drodze liczony drugi raz z `nogos` o wadze 4).
 - Palcem: `gtUchwyt` (kółka na szlaku), `gtCiagnij` / `gtUpusc` (przytrzymany odcinek). `gtHist` – cofanie zmian trasy, szkic
   `omm-gt-szkic` (`v: 2`, 7 dni). Zaznaczanie napisów wyłączone na mapie i kartach (pkt 623) – Android przerywał nim przeciąganie.
 - Zapis: ślad bez czasu w Śladach; „Nawiguj” – `routeNavDlg` jak po linii. Test: 16-trasa-po-szlakach.
+
+### Trasy liczone w telefonie (v1.71, pkt 626)
+- `siKaf` – sieć z warstwy `transportation` kafla z14 (`siBuduj`), po jednym kaflu, dopiero gdy szukanie do niego dojdzie; `SI_K` do 140
+  kafli. Skrzyżowania w kaflach nie zawsze mają wspólny wierzchołek, więc dokładane są styki: koniec linii na cudzej linii (2,6 jednostki,
+  ok. 1 m) i przecięcia na tym samym poziomie (`brunnel` + `layer`). Kafle łączą się przez węzły na brzegu (do 6 jednostek).
+- Koszt = metry × mnożnik: `siPieszo`, `siRower`; po szlaku × `SI_SZ` (0,8); rower dopłaca za strome ścieżki od 8%, drogi od 10%.
+  `siTrasa(A, B, {r, om, zyje})` – A*, do 8 najbliższych miejsc na drogach przy każdym końcu (na przełaj × 3), `om` – zajęta droga (× 5).
+- `K.nie` – kafel niepełny (skraj mapy bez internetu): przy działającym internecie liczy wtedy serwer. Dalej niż 30 km – serwer.
+- Próba 26.12: 60 losowych odcinków 0,6–9 km (Łagiewniki, Łódź, Jaworzno, Beskidy, Spała, Jura, Katowice) pieszo i rowerem: wszystkie
+  znalezione, mediana 32 ms; przy tych samych końcach długość jak w BRouterze `shortest` (sprawdzone 12 najbardziej podejrzanych).
+
+### Szukanie miejsc z mapy (v1.71, pkt 625)
+- `scripts/nazwy.py` (zadanie `opublikuj` w mapa-offline.yml) czyta kafle z14 gotowej mapy i dopisuje do `-tur` wpisy `3e13 + 0…3`: rodzaje,
+  nazwy, numery rodzajów, położenie (0,5 MB na 50 tys. miejsc). Starsze wersje aplikacji ich nie widzą.
+- `miSpis` wczytuje spis przy otwarciu Szukaj (zwalnia po 3 min), `miSzukaj({q | cat, b, ile})` – słowa od początku słów, od najbliższego
+  (`miSkad`: Twoja pozycja, gdy ją widać, inaczej środek mapy). Rodzaje `VT_CATS` z `nix` (parki, rzeki, parkingi) idą po staremu z kafli widoku.
+- `WYN` – wyniki na mapie: `wynPokaz` (pinezki, karta z listą), `wynRuch` (przycisk po przesunięciu), `wynTutaj` (szukanie w widoku; poza mapą
+  kafle z sieci, potem Nominatim w granicach widoku), `wynOtworz` (karta miejsca). Test: 17-w-telefonie.
 
 ## Kafle bez odpowiedzi (v1.67, pkt 614)
 - `kafPilnuj` co 4 s: kafel podkładu lub nakładki bez odpowiedzi od 8 s albo z błędem jest pobierany ponownie, a warstwa,

@@ -160,12 +160,29 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Pobierz kod
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Odbierz pliki
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           pattern: mapa-*
           path: /tmp/mapy
           merge-multiple: true
+      - name: Spis miejsc do szukania
+        # v1.71 (pkt 625): z gotowych kafli podkładu; przy samych szlakach podkład jest w wydaniu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TYLKO_TUR: ${{ inputs.tylko_tur }}
+        run: |
+          mkdir -p /tmp/baza
+          for t in /tmp/mapy/*-tur.pmtiles; do
+            id="$(basename "$t" -tur.pmtiles)"; b="/tmp/mapy/$id.pmtiles"
+            if [ "$TYLKO_TUR" = true ]; then gh release download mapy-offline -p "$id.pmtiles" -D /tmp/baza; b="/tmp/baza/$id.pmtiles"; fi
+            python3 scripts/nazwy.py "$b" "$t"
+          done
       - name: Sprawdź pliki i zrób spis
         env:
           GH_TOKEN: ${{ github.token }}

@@ -8,6 +8,7 @@
 #                                 z12 od v1.69 także p: [[x, y, {t: rodzaj, n: nazwa, h: godziny, f: telefon, w: strona, c: miejsca, l: noclegi}]…] – miejsca}
 #   1e13 + numer kafla z8/10/12 – wysokości 264×264 (4 px zapasu z każdej strony), co 0,5 m, różnice, dwie płaszczyzny bajtów, gzip
 #   2e13 + id                   – obiekt (JSON, gzip): szlak albo rzeka z całym przebiegiem i profilem
+#   3e13 + 0…3                  – spis nazwanych miejsc do szukania, dopisuje go scripts/nazwy.py (v1.71)
 # Dane: OpenStreetMap (ODbL), wysokości GEDTM30 v1.2 (OpenLandMap / OpenGeoHub, CC BY 4.0) – teren bez drzew i budynków.
 import collections, gzip, heapq, json, math, pickle, re, struct, sys
 import numpy as np

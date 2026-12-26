@@ -28,9 +28,9 @@ idzie natywnie (CapacitorHttp) i CSP ich nie widzi – dlatego pełny spis jest 
 | overpass.kumi.systems | trzeci serwer Overpass (v149, pkt 528) – tylko gdy overpass-api.de i overpass.private.coffee zawiodą | zapytanie Overpass (okolica punktu / trasy) | natywnie albo fetch |
 | valhalla1.openstreetmap.de | trasy (Nawiguj), dociąganie śladów do ścieżek, wysokości poza Polską i zapasowo (v121) | punkty trasy / punkty śladu / punkty profilu | fetch |
 | uldk.gugik.gov.pl | numer i obrys działki ewidencyjnej w okienku miejsca (v148, na żądanie „Pokaż działkę” / „Geoportal”) | współrzędne punktu | natywnie albo fetch |
-| brouter.de | trasy przez zieleń, pętle, od v147 trasy rowerowe (własne profile OMM wgrywane POST /brouter/profile) | punkty trasy, tekst profilu | natywnie albo fetch |
+| brouter.de | trasy przez zieleń, pętle, od v147 trasy rowerowe (własne profile OMM wgrywane POST /brouter/profile); wycieczki tylko poza pobraną mapą (v1.71) | punkty trasy, tekst profilu | natywnie albo fetch |
 | routing.openstreetmap.de | trasy zapasowo (OSRM), „wzdłuż dróg” przy rysowaniu | punkty trasy | fetch |
-| nominatim.openstreetmap.org | wyszukiwanie miejsc, nazwy miejsc śladów i pogody | tekst wyszukiwania / punkt | fetch |
+| nominatim.openstreetmap.org | wyszukiwanie adresów, „Szukaj w tej okolicy” poza pobraną mapą (v1.71), nazwy miejsc śladów i pogody | tekst wyszukiwania (i granice widoku) / punkt | fetch |
 | api.met.no | pogoda | punkt (zaokrąglony) | natywnie albo fetch |
 | raw.githubusercontent.com | informacja o nowej wersji; od v159 baza fotoradarów Polski (gałąź `dane`, fotoradary-pl.json, raz w tygodniu) | — | fetch |
 | sdi.gdos.gov.pl (WFS) | v127: Szukaj po rodzaju – formy ochrony przyrody w widocznym obszarze | prostokąt oglądanej mapy | fetch, w razie błędu natywnie |
