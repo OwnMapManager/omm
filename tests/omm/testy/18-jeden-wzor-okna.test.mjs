@@ -192,5 +192,21 @@ export const testy = {
       return o;
     });
     sprawdz(r.us.join() === '0,1' && r.wr.join() === '1,0,Brama' && r.nazwa && r.auto && r.st.join() === 'true,false,true', JSON.stringify(r));
+  },
+  async 'w widoku Ślady punkt dotknięciem mapy trafia do otwartego śladu; zapisany szlak i wycieczka punktów nie zbierają'({page, url}) {
+    await start(page, url);
+    const r = await page.evaluate(async () => {
+      const t = __trasa({nm: 'Spacer', a: 'pieszo'});
+      delete t.noTime;
+      t.pts.forEach((q, i) => (q[3] = i * 20));
+      viewSetKind('trk');
+      trkPopup(t, __ll);
+      await __w(200);
+      map.closePopup();
+      setMode('pin', true);
+      await placePoint([51.83, 19.474]);
+      return [(t.wp || []).length, t.wp && t.wp[0].p.join()];
+    });
+    sprawdz(r[0] === 1 && r[1] === '51.83,19.474', JSON.stringify(r));
   }
 };

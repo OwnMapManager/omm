@@ -10853,6 +10853,9 @@ html.sk-krawedzie .leaflet-popup.skpop.zw .leaflet-popup-content > * > :not(:fir
 html.sk-krawedzie body.obon:not(.navon) #skhud > :not(#sktab-t), html.sk-krawedzie body.obon:not(.navon) #skrec > :not(#skrect):not(.skfog), html.sk-krawedzie body.gton #skhud > :not(#sktab-t) { visibility: hidden; }
 body.skpopo .trnt, body.skpopo #trnbar, body.obon .trnt, body.obon #trnbar { visibility: hidden; }
 body.trnon #fcchip { display: none !important; }
+.rpick:not(#plcard) .rpx { order: 9; margin-right: -10px !important; }
+.rpick:not(#plcard) .rpgo { min-height: 44px; border-radius: 14px !important; background: var(--okzi) !important; color: #fff !important; font: 600 14px var(--ff), sans-serif !important; }
+body.ptwyb #plnui { display: none !important; }
 body.fcon .tipb { top: calc(62px + env(safe-area-inset-top, 0px)) !important; }
 /* pytania i okna wyboru */
 html.sk-krawedzie .dback:not(:has(.setdlg)):not(:has(.srchdlg)) > .dbox { padding: 16px 16px calc(16px + var(--sa)) !important; border-radius: 18px 18px 0 0 !important; box-shadow: 0 -1px 0 var(--line), 0 -6px 22px rgba(0, 0, 0, 0.1) !important; }
@@ -10878,6 +10881,8 @@ html.sk-krawedzie .leaflet-popup.skpop .wyc .tstg span { font-size: 13px; margin
 .gtet svg { width: 18px; height: 18px; opacity: 0.6; transform: rotate(-90deg); transition: transform 0.15s; }
 .gtet.open svg { transform: none; }
 .npw .obk > *, .npw .leaflet-popup.skpop .leaflet-popup-content > *, .npw .dbox:not(.setdlg) > *, .npw .setdlg > .abody, .npw #plcard:not(.hid) > *, .npw #skinfo > *, .npw .rmenu > * { zoom: var(--npz); }
+html.npw .leaflet-popup.skpop .tbt .bic span { font-size: 11px !important; }
+html.npw .leaflet-popup.skpop .tph .ibt { zoom: calc(1 / var(--npz)); }
 html.npw .wyc .tstg, html.npw .leaflet-popup.skpop .tstg { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 22px; }
 html.sk-krawedzie .leaflet-popup.skpop .tph, html.sk-krawedzie .leaflet-popup.skpop .cph { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 html.sk-krawedzie .leaflet-popup.skpop .leaflet-popup-content-wrapper { padding: 0 !important; }
@@ -10987,6 +10992,9 @@ const LANG = (() => {
 const LOC = LANG === 'pl' ? 'pl-PL' : /^en-/i.test(navigator.language || '') ? navigator.language : 'en-GB';
 // prettier-ignore
 const EN = {
+  "Szlak": "Trail",
+  "W przeciwną": "The other way",
+  "W tę stronę": "This way",
   "✓ działa": "✓ working",
   "śr. w ruchu": "moving avg.",
   "ok. tyle czasu": "approx. time",
@@ -22390,7 +22398,7 @@ function describe(it) {
   );
 }
 async function itemRename(it, latlng) {
-  const v = await askText(_t('Nazwa:'), it.nm || '');
+  const v = await askText(_t('Nazwa:'), nameOf(it) || '');
   if (v === null) return;
   const t = v.trim();
   if (t) it.nm = t.slice(0, 200);
@@ -30691,8 +30699,9 @@ const ASKL = new Set(); // v100 (Q3): mapy, na których przy pierwszym punkcie p
 var TRK_OPEN = null, // {t, at} – ostatnio otwarty ślad (okienko śladu)
   PIN_DEST = null; // na czas jednego wstawiania: {k: 'trk', t} | {k: 'map'}
 async function placePointTrk(p) {
+  if (Array.isArray(p)) p = {lat: p[0], lng: p[1]}; // v1.72: dotknięcie mapy podaje parę liczb – punkt do śladu nie dawał się postawić
   let dst = PIN_DEST;
-  if (!dst && TRK_OPEN && Date.now() - TRK_OPEN.at < 15 * 60000 && TRK.items.includes(TRK_OPEN.t)) dst = {k: 'trk', t: TRK_OPEN.t};
+  if (!dst && TRK_OPEN && Date.now() - TRK_OPEN.at < 15 * 60000 && TRK.items.includes(TRK_OPEN.t) && !isTrasa(TRK_OPEN.t)) dst = {k: 'trk', t: TRK_OPEN.t};
   if (!dst) {
     const ts = trkOfCat(trkCur())
       .filter(t => t.pts && t.pts.length > 1)
@@ -40409,6 +40418,7 @@ function trkPopup(t, ll) {
         ['split', _t('Podziel ślad'), () => (map.closePopup(), trkSplit(t))],
         t.mm && !(t.mm.g && !t.mm.f) ? ['fundo', _t('Cofnij dopasowanie do ścieżek'), () => (map.closePopup(), trkMatchUndo(t))] : ['snap', _t('Dopasuj do ścieżek'), () => (map.closePopup(), trkMatch(t))],
         ['tag', _t('Rodzaj aktywności') + (t.a && ACTS[t.a] ? ' (' + ACTS[t.a][1] + ')' : ''), actW(() => trkSetAct([t]))],
+        ['tag', _t('Zmień nazwę'), actW(() => trkRename(t))],
         ['note', t.ds ? _t('Zmień opis') : _t('Dodaj opis'), actW(() => trkDesc(t))],
         ['photo', _t('Dobierz zdjęcia z galerii (wg godziny)'), () => (map.closePopup(), trkAddPhotos(t))],
         ['link', _t('Dodaj punkty i zdjęcia z mapy'), () => (map.closePopup(), trkAddFromMap(t))],
@@ -40497,7 +40507,7 @@ function trasaPopup(t, ll, el, act, actW) {
     },
     pasek = x => x.len + ' · ' + x.czas + (x.up ? ' · ↑ ' + x.up + (x.dn ? ' ↓ ' + x.dn : '') : '');
   liczby(d);
-  const rodz = r ? (pf ? _t(pf.n) : _t('Trasa prosto, bez dróg')) : d.typ === 'r' ? _t('Wycieczka rowerem') : d.typ === 'p' ? _t('Wycieczka pieszo') : _t('Wycieczka');
+  const rodz = t.wyc && t.wyc.sz ? _t('Szlak') : r ? (pf ? _t(pf.n) : _t('Trasa prosto, bez dróg')) : d.typ === 'r' ? _t('Wycieczka rowerem') : d.typ === 'p' ? _t('Wycieczka pieszo') : _t('Wycieczka');
   el.append(hd, h('div', 'tsub', rodz + ' · ' + _t('zapisana ') + new Date(t.st).toLocaleDateString(LOC) + ' · ' + trkLayer(t).name), g);
   const pr = h('div', 'wycp');
   el.append(pr);
@@ -40509,6 +40519,7 @@ function trasaPopup(t, ll, el, act, actW) {
     BI('share', _t('Udostępnij'), act(() => trkShare(t))),
     BI('more', _t('Więcej'), b =>
       rowMenu(b, [
+        ['edit', _t('Zmień nazwę'), actW(() => trkRename(t))],
         ['note', trasaOpis(t) ? _t('Zmień opis') : _t('Dodaj opis'), actW(() => trkDesc(t))],
         ...(r ? [] : [['color', _t('Kolor linii na mapie'), () => trkColorDlg(t).then(() => trkPopup(t, ll))]]),
         ['profile', _t('Duży profil wysokości'), () => (map.closePopup(), profile(t.pts.map(q => [q[0], q[1]])))],
@@ -40803,7 +40814,7 @@ const trkFile = t => {
   );
 };
 async function trkRename(t) {
-  const n = await askText(_t('Nazwa śladu:'), t.nm || '');
+  const n = await askText(isTrasa(t) ? _t('Nazwa trasy:') : _t('Nazwa śladu:'), t.nm || '');
   if (n == null) return;
   t.nm = n.trim().slice(0, 200);
   t.up = Date.now();
@@ -51672,6 +51683,7 @@ async function obZapiszSzlak(d, pts, nm) {
       l: lid,
       nm: nm.replace(' → ', ' – ').slice(0, 200),
       ds: obRodzaj(d) + (d.n && d.n !== nm ? ' · ' + d.n : ''),
+      wyc: {typ: d.r === 'r' ? 'r' : 'p', sz: 1, len: Math.round(all), ...(d.u != null ? {up: Math.round(d.u), dn: Math.round(d.d || 0)} : {})}, // v1.72: te same liczby co na karcie szlaku
       c: /^#/.test(omKol(d.c || '?')) ? omKol(d.c || '?') : undefined,
       st: Date.now(),
       pts: pts.map((q, i) => [q[0], q[1], wys(C[i]), 0]),
@@ -54013,7 +54025,8 @@ function gtRysuj() {
   if (GT.faza !== 'trasa') return gtRysujZ();
   const g = GT.g;
   g.clearLayers();
-  const ln = (p, o) => L.polyline(p, {interactive: false, ...o}).addTo(g);
+  if (!map.getPane('gtL')) ((map.createPane('gtL').style.zIndex = 445), (map.getPane('gtL').style.pointerEvents = 'none')); // v1.72: nad zapisanymi śladami
+  const ln = (p, o) => L.polyline(p, {pane: 'gtL', interactive: false, ...o}).addTo(g);
   GT.seg.forEach(q => ln(q.p, {color: '#fff', weight: 10, opacity: 0.9}));
   GT.seg.forEach(q => {
     if (q.t === 'x') return ln(q.p, {color: q.ok === 0 ? '#c25a00' : '#3a3a3a', weight: 4.5, dashArray: '1 8', lineCap: 'round', className: GT.busy ? 'gtleci' : ''});
@@ -54162,7 +54175,7 @@ function gtKarta() {
       GT.busy
         ? _t('Układam trasę…')
         : ma
-          ? (pr && pr.e ? '↑ ' + fel(pr.up) + '  ↓ ' + fel(pr.dn) + '  ·  ' : '') + (GT.back ? _t('powrót do startu') : _t('w jedną stronę'))
+          ? (GT.edit ? (GT.edit.nm || _t('Trasa')) + '  ·  ' : '') + (pr && pr.e ? '↑ ' + fel(pr.up) + '  ↓ ' + fel(pr.dn) + '  ·  ' : '') + (GT.back ? _t('powrót do startu') : _t('w jedną stronę'))
           : _t('Dodaj szlak, szczyt albo miejsce')
     )
   );
@@ -62422,6 +62435,7 @@ async function routeSeg(a, b, opt = {}) {
 }
 function toastAct(t, bl, fn, ms = 7000) {
   // komunikat z przyciskiem (np. „Cofnij”)
+  document.querySelectorAll('.tipb').forEach(x => x.remove());
   document.querySelectorAll('.toast').forEach(x => x.remove());
   const d = h('div', 'toast tact2'),
     b = B(bl, () => {
@@ -64932,6 +64946,11 @@ function hintOnce(key, txt, cls) {
     localStorage.setItem('omm-tip-' + key, '1');
   } catch (e) {
     return;
+  }
+  if (document.querySelector('.toast')) {
+    // v1.72: najpierw komunikat, potem podpowiedź – nie jedno na drugim
+    localStorage.removeItem('omm-tip-' + key);
+    return void setTimeout(() => !document.querySelector('.dback') && !mode && hintOnce(key, txt, cls), 3000);
   }
   document.querySelectorAll('.tipb').forEach(x => x.remove());
   const d = h('div', 'tipb' + (cls ? ' ' + cls : '')),
@@ -67692,7 +67711,7 @@ function planExit() {
   PLN = null;
   if (ed) trkRender();
   mode = null;
-  document.body.classList.remove('planon', 'rtpick');
+  document.body.classList.remove('planon', 'rtpick', 'ptwyb');
   const c = $('plcard');
   if (c) c.innerHTML = '';
   clearAll();
@@ -68312,6 +68331,7 @@ async function trasaDlg() {
 }
 async function petlaStart() {
   planStart(null);
+  document.body.classList.add('ptwyb'); // pusta karta „Trasa” nie pokazuje się pod wyborem pętli
   await loopDlg();
 }
 function planMore(e) {
@@ -68747,6 +68767,7 @@ async function loopDlg(from) {
     localStorage.setItem('omm-petla-poi', poi ? '1' : '0');
   } catch (e) {}
   if (navigator.onLine === false) return tell(_t('Pętla potrzebuje internetu (trasy po drogach).'));
+  document.body.classList.remove('ptwyb');
   loopEnd();
   LOOP = {S: S.map(x => +(+x).toFixed(6)), nm: stNm, L: len, prof, plan: LOOP_PLAN[prof] || LOOP_ACT[act].plan, dir, d0: Math.floor(Math.random() * 360), wantPoi: poi, pois: null, g: null};
   loopNext(true);
@@ -69268,8 +69289,9 @@ async function routeNavDlg(o) {
       }
       return {k, d};
     };
+  const kolko = o.kind === 'line' && hav(o.pts[0], o.pts[N - 1]) < 150; // v1.72: pętla – „od końca” i „od razu do mety” nic nie znaczą
   if (o.kind !== 'plan') {
-    const lb = o.kind === 'trk' ? [_t('Do mety'), _t('Do startu (powrót)')] : [_t('Od początku (A→B)'), _t('Od końca (B→A)')];
+    const lb = kolko ? [_t('W tę stronę'), _t('W przeciwną')] : o.kind === 'trk' ? [_t('Do mety'), _t('Do startu (powrót)')] : [_t('Od początku (A→B)'), _t('Od końca (B→A)')];
     lb.forEach((t, j) => {
       const b = B(t, () => {
         rev = !!j;
@@ -69316,7 +69338,7 @@ async function routeNavDlg(o) {
       const cala = dist(p),
         zost = dist(p.slice(nr.k));
       opt('join', 'join', _t('Dołącz do trasy najbliżej'), _t('Do najbliższego miejsca na trasie i dalej do mety.') + (zost < cala * 0.97 ? ' ' + _t('Zostanie ') + fkm(zost) + _t(' z ') + fkm(cala) + '.' : ''), fkm(nr.d));
-      opt('meta', 'ffin', _t('Od razu do mety'), o.via && o.via.length ? _t('Nowa trasa z Twojego miejsca przez pozostałe punkty.') : _t('Nowa trasa z Twojego miejsca prosto do celu.'), fkm(dE));
+      if (!kolko) opt('meta', 'ffin', _t('Od razu do mety'), o.via && o.via.length ? _t('Nowa trasa z Twojego miejsca przez pozostałe punkty.') : _t('Nowa trasa z Twojego miejsca prosto do celu.'), fkm(dE));
     }
     const showHow = !at && me && !(pick === 'meta' && o.prof);
     howL.style.display = hows.style.display = showHow ? '' : 'none';
@@ -73177,7 +73199,10 @@ function settingsDlg(keep, old) {
     ['note', _t('Zgłoś'), () => (fin(), reportDlg())],
   ].forEach(([ik, t, fn]) => ar.append(BI(ik, t, fn)));
   ab.append(ah, ar);
+  let gdzie = 0; // v1.72: miejsce na liście, do którego się wraca
   const idz = (k, top) => {
+    if (!cur && k) gdzie = body.scrollTop;
+    if (cur && !k && !top) top = gdzie;
     cur = PG[k] ? k : '';
     try {
       cur ? localStorage.setItem('omm-set-open', cur) : localStorage.removeItem('omm-set-open');
