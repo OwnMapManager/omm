@@ -10538,7 +10538,7 @@ body.gton #fin, body.gton #info, body.gton #tools { display: none !important; }
 @keyframes gtpas { from { transform: translateX(-105%); } to { transform: translateX(270%); } }
 @keyframes gtleci { to { stroke-dashoffset: -9; } }
 .gtk[hidden] { display: none; }
-body:has(.dback) .obk { visibility: hidden; } /* okno pytania na szkle – karta nie prześwituje pod nim */
+body:has(.dback) .obk, body:has(.dback) .leaflet-popup.skpop { visibility: hidden; } /* okno pytania na szkle – karta nie prześwituje pod nim */
 .gtk .gtu { flex: none; width: 40px; height: 44px; margin: -11px -4px -8px 0; padding: 9px; border: 0; background: none; box-shadow: none; color: inherit; }
 .gtk .gtu:disabled { opacity: 0.3; }
 .gtk .gtc svg { transition: transform 0.15s; }
@@ -10853,6 +10853,7 @@ html.sk-krawedzie .leaflet-popup.skpop.zw .leaflet-popup-content > * > :not(:fir
 html.sk-krawedzie body.obon:not(.navon) #skhud > :not(#sktab-t), html.sk-krawedzie body.obon:not(.navon) #skrec > :not(#skrect):not(.skfog), html.sk-krawedzie body.gton #skhud > :not(#sktab-t) { visibility: hidden; }
 body.skpopo .trnt, body.skpopo #trnbar, body.obon .trnt, body.obon #trnbar { visibility: hidden; }
 body.trnon #fcchip { display: none !important; }
+body.fcon .tipb { top: calc(62px + env(safe-area-inset-top, 0px)) !important; }
 /* pytania i okna wyboru */
 html.sk-krawedzie .dback:not(:has(.setdlg)):not(:has(.srchdlg)) > .dbox { padding: 16px 16px calc(16px + var(--sa)) !important; border-radius: 18px 18px 0 0 !important; box-shadow: 0 -1px 0 var(--line), 0 -6px 22px rgba(0, 0, 0, 0.1) !important; }
 html .dbox.tstats > button.dokx, html .dbox.about > button.dokx { align-self: flex-end; margin-bottom: -32px !important; }
@@ -10986,6 +10987,7 @@ const LANG = (() => {
 const LOC = LANG === 'pl' ? 'pl-PL' : /^en-/i.test(navigator.language || '') ? navigator.language : 'en-GB';
 // prettier-ignore
 const EN = {
+  "✓ działa": "✓ working",
   "śr. w ruchu": "moving avg.",
   "ok. tyle czasu": "approx. time",
   "ok. rowerem": "by bike approx.",
@@ -11085,7 +11087,7 @@ const EN = {
   "Karta otwiera się obok dotkniętego przycisku i nie zasłania mapy. Panel z dołu – jak w poprzednich wersjach, w dwóch kolumnach.": "The card opens next to the tapped button and does not cover the map. Bottom panel – as in earlier versions, in two columns.",
   "Karta przy przycisku": "Card by the button",
   "Kropla z małymi ikonami 2×2 to folder. Fabrycznie są dwa: Menu (Mapy, Ślady, Zdjęcia, Trening, Ustawienia, Gry) i Narzędzia (Podkład, Północ, Zdjęcie, Punkt, Rysuj, Zmierz). Dotknij – obok kropli otworzy się karta z podpisami.": "A drop with small 2×2 icons is a folder. By default there are two: Menu (Maps, Tracks, Photos, Workout, Settings, Games) and Tools (Base map, North, Photo, Point, Draw, Measure). Tap it – a card with labels opens next to the drop.",
-  "Model terenu ~30 m (serwer tras Valhalla) – poza Polską, mniej dokładny niż NMT": "Terrain model ~30 m (Valhalla routing server) – outside Poland, less accurate than the DTM",
+  "Wysokości z modelu terenu co ok. 30 m – mniej dokładne niż pomiary GUGiK": "Heights from a terrain model with ~30 m spacing – less accurate than the GUGiK survey",
   "NMT": "DTM",
   "NMT GUGiK, układ PL-KRON86-NH": "DTM GUGiK, PL-KRON86-NH datum",
   "Panel z dołu ekranu": "Panel at the bottom of the screen",
@@ -12641,7 +12643,7 @@ const EN = {
   "Tu zapiszą się nowe ślady: ": "New tracks will be saved here: ",
   "Aktywna warstwa – tu zapisują się nowe ślady": "Active layer – new tracks are saved here",
   // v99
-  "Ołówek przy nazwie i opisie zmienia tekst. „Więcej” – pozostałe działania, np. kolor, przeniesienie, usunięcie.": "The pencil next to the name and description changes the text. “More” – other actions, e.g. colour, moving, deleting.",
+  "Dotknij nazwy, żeby ją zmienić. „Więcej” – pozostałe działania, np. kolor, przeniesienie, usunięcie.": "Tap the name to change it. “More” has the other actions, e.g. colour, move, delete.",
   "W wybranych plikach nie znaleziono obiektów do zaimportowania.": "No objects to import were found in the selected files.",
   "plik": "file",
   "pliki": "files",
@@ -19018,8 +19020,9 @@ new MutationObserver(L0 =>
     m.addedNodes.forEach(n => {
       const b = n.classList && n.classList.contains('dback') && n.firstElementChild;
       if (!b || !b.classList.contains('dbox') || b.classList.contains('setdlg') || b.querySelector(':scope > .dokx, .shx, .ombx')) return;
-      const D = b.querySelector(':scope > .db'),
-        z = D && [...D.children].find(q => q.tagName === 'BUTTON' && q.textContent.trim() === _t('Zamknij'));
+      const D = b.querySelector(':scope > .db');
+      if (b.dataset.pyt || (D && [...D.children].some(q => q.textContent.trim() === _t('Anuluj')))) return void (b.dataset.pyt || b.prepend(IB('x', () => [...D.children].find(q => q.textContent.trim() === _t('Anuluj')).click(), 'dokx', _t('Zamknij')))); // pytanie – oba przyciski zostają, ✕ = Anuluj
+      const z = D && [...D.children].find(q => q.tagName === 'BUTTON' && q.textContent.trim() === _t('Zamknij'));
       if (!z) return;
       z.hidden = true;
       z.classList.add('dzam');
@@ -19059,14 +19062,15 @@ function dlg(o) {
       box = h('div', 'dbox'),
       t = h('div', 'dt'),
       bt = h('div', 'db');
+    box.dataset.pyt = 1; // o ✕ decyduje dlg
     const [t1, ...t2] = String(o.title == null ? '' : o.title).split(/\n+/); // v1.72: pierwszy wiersz to tytuł, reszta zwykłym pismem
     emiEl(t, t1, 20); // v116: emoji na początku tytułu → ikona
     if (t2.length) t.append(h('span', 'dt2', t2.join('\n')));
-    // v1.72 (pkt 628): ✕ w prawym górnym rogu wszędzie poza prostym pytaniem „Anuluj | Tak”; „Zamknij” na dole wtedy zbędne
-    const xz = o.btns && o.btns.find(b => b.v == null),
-      pyt = !o.btns || (o.btns.length === 2 && xz && xz.t === _t('Anuluj'));
-    if (xz && !pyt) {
-      box.append(IB('x', () => fin(null), 'dokx', _t('Zamknij')));
+    // v1.72 (pkt 628): ✕ w prawym górnym rogu każdego okna, z którego można się wycofać (zawsze znaczy „Anuluj”);
+    // „Zamknij” na dole i „Anuluj” pod listą wyboru są wtedy zbędne
+    const xz = o.btns && o.btns.find(b => b.v == null);
+    if (xz || (!o.btns && o.cancel !== null)) box.append(IB('x', () => fin(o.btns || o.input ? null : false), 'dokx', _t('Zamknij')));
+    if (xz) {
       if (xz.t === _t('Zamknij') || (xz.t === _t('Anuluj') && o.btns.length !== 2)) o = {...o, btns: o.btns.filter(b => b !== xz), nul: 1};
     }
     box.append(t);
@@ -21164,7 +21168,7 @@ const statTxt = l => {
     : s.msg
       ? s.msg
       : s.ok
-        ? _t('✓ wczytano ') + s.ok + (s.err ? _t(' · błędy ') + s.err : '')
+        ? s.err ? _t('✓ wczytano ') + s.ok + _t(' · błędy ') + s.err : _t('✓ działa')
         : s.err
           ? _t('✗ błąd: ') + s.host + _t(' – dotknij: szczegóły')
           : _t('… ładowanie');
@@ -22386,7 +22390,7 @@ function describe(it) {
   );
 }
 async function itemRename(it, latlng) {
-  const v = await askText(_t('Nazwa obiektu (puste = nazwa automatyczna):'), it.nm || '');
+  const v = await askText(_t('Nazwa:'), it.nm || '');
   if (v === null) return;
   const t = v.trim();
   if (t) it.nm = t.slice(0, 200);
@@ -22829,7 +22833,7 @@ function openItemPopup(it, latlng, fresh) {
     map.on('zoomend moveend', boki);
     pop.once('remove', () => (map.off('zoomend moveend', boki), mode || SIDES.clearLayers()));
   }
-  hintOnce('obiekt', _t('Ołówek przy nazwie i opisie zmienia tekst. „Więcej” – pozostałe działania, np. kolor, przeniesienie, usunięcie.'));
+  hintOnce('obiekt', _t('Dotknij nazwy, żeby ją zmienić. „Więcej” – pozostałe działania, np. kolor, przeniesienie, usunięcie.'));
 }
 // v98 (Q5): wspólna belka akcji w okienkach – jeden rząd, równe szerokości, ikona nad krótkim podpisem; pierwsze
 // `n - 1` przycisków widoczne, reszta w „Więcej” (menu z ikonami). Przyciski zachowują swoje działanie (klik).
@@ -25961,7 +25965,12 @@ function sklChips() {
       box.append(lb);
     }
   });
-  if (sklLbOn()) box.append(h('span', 'skllb skllm', _t('▴ tryb i ustawienia')));
+  if (sklLbOn()) {
+    const tu = h('span', 'skllb skllm', _t('▴ tryb i ustawienia'));
+    tu.onclick = e => (e.stopPropagation(), modeSwitch($('sktlm'))); // v1.72: podpis też działa
+    tu.style.pointerEvents = 'auto';
+    box.append(tu);
+  }
   $('skhud').append(box);
   gpsUi();
 }
@@ -30625,7 +30634,7 @@ function preview() {
       _t('Długość: ') +
       fm(dist(cur)) +
       _t(' | azymut: ') +
-      brg(cur[cur.length - 2], cur[cur.length - 1]).toFixed(1) +
+      nf(brg(cur[cur.length - 2], cur[cur.length - 1]), 1) +
       '°';
   } else info.textContent = mode === 'circle' ? _t('Środek jest. Dotknij brzegu okręgu albo wpisz promień') : _t('Punktów: 1');
   vtx();
@@ -32655,7 +32664,7 @@ function niceStep(total, target) {
     m = raw / p;
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
 }
-const fdk = d => (IMP ? fm(d) : d >= 1000 ? +(d / 1000).toFixed(2) + ' km' : +d.toFixed(1) + ' m');
+const fdk = d => (IMP ? fm(d) : d >= 1000 ? String(+(d / 1000).toFixed(2)).replace('.', DEC) + ' km' : String(+d.toFixed(1)).replace('.', DEC) + ' m');
 async function profile(pts) {
   pts = pts.slice();
   const total = pts.length > 1 ? dist(pts) : 0;
@@ -32917,7 +32926,7 @@ async function profile(pts) {
     _t(' m, zejścia −') +
     dn.toFixed(0) +
     ' m<br><span style="opacity:.6">' +
-    (H_SRC === 'dem' ? _t('Model terenu ~30 m (serwer tras Valhalla) – poza Polską, mniej dokładny niż NMT') : _t('NMT GUGiK, układ PL-KRON86-NH')) +
+    (H_SRC === 'dem' ? _t('Wysokości z modelu terenu co ok. 30 m – mniej dokładne niż pomiary GUGiK') : _t('NMT GUGiK, układ PL-KRON86-NH')) +
     '</span>';
   requestAnimationFrame(pfit);
 }
@@ -40572,6 +40581,7 @@ async function planTrkMove(t) {
 // v98 (pkt 245): statystyki pod nazwą – dystans, czas w ruchu (gdy są postoje), czas całkowity, średnia prędkość
 // całkowita, podjazdy – z podpisami
 function trkStatLine(t, s) {
+  t = t || {};
   const g = h('div', 'tstg'),
     c = (v, l) => {
       const d = h('div');
@@ -44747,10 +44757,25 @@ function recSaveDlg(quick) {
       back.remove();
       res(v);
     };
+    let stl = trkStatLine(null, s);
+    // v1.72 (pkt 633): te same liczby, które będą w zapisanym śladzie (liczone z surowych pomiarów, jak przy zapisie)
+    setTimeout(async () => {
+      try {
+        if (!REC) return;
+        recRawFlush();
+        if (recRawMem.length < 10) return;
+        const rows = recRows(),
+          np = rows.length > 10 && rows.length < 30000 ? trkProcess(rows, {eco: !recPrecise(), act: REC.a}) : null;
+        if (!REC || !back.isConnected || !trkProcessOk(REC.pts, np)) return;
+        const n = trkStatLine(null, trkStats({pts: np, sg: trkProcessSg(REC.pts, REC.sg, np), pa: REC.pa, st: REC.st}));
+        stl.replaceWith(n);
+        stl = n;
+      } catch (e) {}
+    }, 60);
     box.append(
       h('div', 'dt', _t('Zapisz ślad')),
       // v99 (Q9): jeden zestaw liczb z podpisami (jak w okienku śladu) + wyjaśnienie różnicy z licznikiem nagrywania
-      trkStatLine(null, s),
+      stl,
       h('div', 'muted', _t('Po oczyszczeniu śladu z błędów GPS i bez pauz – dlatego liczby mogą się trochę różnić od licznika nagrywania.'))
     );
     inp.type = 'text';
@@ -67985,7 +68010,7 @@ function planAltDraw() {
     if (!c) return;
     const on = k === av.sel,
       dt = Math.round((planAltSecs(c) - s0) / 60),
-      tt = on ? c.nm.split(' · ')[0] + ' · ' + feta(planAltSecs(c)) : (dt >= 0 ? '+' : '−') + Math.abs(dt) + ' min · ' + fkm(c.r.len);
+      tt = on ? c.nm.split(' · ')[0] + ' · ' + feta(planAltSecs(c)) : (dt >= 0 ? '+' : '−') + Math.abs(dt) + ' min · ' + fkm(dist(c.r.p));
     // v144 (pkt 494): bez nakładania – kolejne miejsca na własnym kawałku wariantu, a gdy brak miejsca, etykieta tylko przy wybranym
     const cand = planAltLab(av.C, k) || (on ? [c.r.p[Math.floor(c.r.p.length / 2)]] : []),
       w = tt.length * 7.5 + 20;
@@ -68233,7 +68258,7 @@ function planPanel() {
     av.C.forEach((x, k) => {
       const more = x !== b0 && x.r.len > b0.r.len + 20 ? ' · +' + Math.round((x.r.len / b0.r.len - 1) * 100) + '%' : '',
         b = B('', () => planAltPick(k), 'rpli' + (k === av.sel ? ' on' : ''));
-      b.append(h('b', null, x.nm), h('span', null, feta(planAltSecs(x)) + ' · ' + fkm(x.r.len) + more + (x.legs && x.legs.some(lg => lg.toll) ? ' · ' + _t('płatna') : '') + (x.gs != null ? ' · 🌳 ' + Math.round(x.gs * 100) + '%' : x.gm >= 100 ? ' · 🌳 ' + fkm(x.gm) : '')));
+      b.append(h('b', null, x.nm), h('span', null, feta(planAltSecs(x)) + ' · ' + fkm(dist(x.r.p)) + more + (x.legs && x.legs.some(lg => lg.toll) ? ' · ' + _t('płatna') : '') + (x.gs != null ? ' · 🌳 ' + Math.round(x.gs * 100) + '%' : x.gm >= 100 ? ' · 🌳 ' + fkm(x.gm) : '')));
       ls.append(b);
     });
     c.append(ls);

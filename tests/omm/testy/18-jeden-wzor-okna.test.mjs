@@ -118,9 +118,16 @@ export const testy = {
       askYes('Usunąć?\n\nTrafi do kosza.', 'Usuń', true);
       o.pyt = [document.querySelectorAll('.dback .dokx').length, [...document.querySelectorAll('.dback .db button')].map(b => b.textContent).join(), document.querySelector('.dback .dt2').textContent];
       document.querySelector('.dback').remove();
+      // potwierdzenie nazwane „Zamknij” nie może zniknąć, a ✕ znaczy „nie” (błąd z próby przed v1.72)
+      const q = askYes('Zamknąć trasę bez zapisu?', 'Zamknij');
+      await __w(50);
+      o.zam = [...document.querySelectorAll('.dback .db button')].filter(b => b.offsetWidth).map(b => b.textContent).join();
+      document.querySelector('.dback .dokx').click();
+      o.zam += '|' + (await q);
       return o;
     });
-    sprawdz(r.btn && r.sposoby === 'Dojedź do celu,Wycieczka,Pętla' && r.x.join() === '1,none' && /Twoja pozycja/.test(r.start) && r.po === 'false,false,0' && r.pyt.join('|') === '0|Anuluj,Usuń|Trafi do kosza.', JSON.stringify(r));
+    sprawdz(r.zam === 'Anuluj,Zamknij|false', JSON.stringify(r));
+    sprawdz(r.btn && r.sposoby === 'Dojedź do celu,Wycieczka,Pętla' && r.x.join() === '1,none' && /Twoja pozycja/.test(r.start) && r.po === 'false,false,0' && r.pyt.join('|') === '1|Anuluj,Usuń|Trafi do kosza.', JSON.stringify(r));
   },
   async 'zapisany przebieg trasy z planera zostaje taki sam; w czasie liczenia Zapisz i Nawiguj nieczynne'({page, url}) {
     await start(page, url);
