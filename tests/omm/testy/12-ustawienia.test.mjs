@@ -91,10 +91,10 @@ export const testy = {
     const dl = await page.evaluate(() => Math.max(...HELP_PL.flatMap(x => x[2].map(y => y[1].length))));
     sprawdz(dl < 450, 'najdłuższy punkt pomocy: ' + dl);
   },
-  async 'podpisy przycisków tylko na początku albo na życzenie'({page, url}) {
+  async 'podpisy pod ikonami zawsze, chyba że wyłączone (v1.73)'({page, url}) {
     await otworz(page, url);
     const r = await page.evaluate(() => {
-      const n = () => (sklChips(), document.querySelectorAll('.skllb:not(.skllm)').length),
+      const n = () => (sklChips(), document.querySelectorAll('.sklchip .skcn').length),
         u = useAll(),
         o = {start: n()};
       localStorage.setItem('omm-uzycie', JSON.stringify({...u, dni: 10}));
@@ -105,7 +105,7 @@ export const testy = {
       o.nigdy = n();
       return o;
     });
-    sprawdz(r.start >= 8 && r.potem === 0 && r.zawsze >= 8 && r.nigdy === 0, 'podpisy: ' + JSON.stringify(r));
+    sprawdz(r.start >= 8 && r.potem >= 8 && r.zawsze >= 8 && r.nigdy === 0, 'podpisy: ' + JSON.stringify(r));
   },
   async '„Moje”: nazwy zakładek i pola co najmniej 34 × 44'({page, url}) {
     await otworz(page, url);
