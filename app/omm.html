@@ -11637,6 +11637,20 @@ const EN = {
   "W trakcie nawigacji zmieniasz żarówką w karcie u góry i tak zostaje na następny raz. Przyciemnianie oszczędza baterię i nie oślepia w nocy; ekran nie gaśnie całkiem.": "During navigation change it with the bulb on the card at the top, and it stays that way next time. Dimming saves battery and does not dazzle at night; the screen does not turn off completely.",
   "Pozycja": "Position",
   "Pod ikonami": "Under the icons",
+  "boki się krzyżują": "sides cross",
+  "Boki się krzyżują – popraw narożniki w Edytuj": "Sides cross – fix the corners in Edit",
+  "Porzucić zmiany?": "Discard changes?",
+  "Porzucić pomiar?": "Discard the measurement?",
+  "Usunąć to, co właśnie dodano?": "Delete what you just added?",
+  "Porzucić rysunek?": "Discard the drawing?",
+  "Mierz dalej": "Keep measuring",
+  "Rysuj dalej": "Keep drawing",
+  "Pokaż wynik": "Show result",
+  "Porzuć": "Discard",
+  "Ostatnia zmiana na mapie nie zapisała się – brak miejsca w pamięci. Zrób teraz pełną kopię do pliku.": "The last change on the map was not saved – no storage left. Make a full backup to a file now.",
+  "Ślady nie zapisały się – brak miejsca w pamięci. Zrób teraz pełną kopię do pliku.": "Tracks were not saved – no storage left. Make a full backup to a file now.",
+  "Nie udało się odczytać śladów z pamięci telefonu.": "Tracks could not be read from phone storage.",
+  "Zamknij OMM i uruchom ponownie. Nie czyść danych aplikacji.": "Close OMM and start it again. Do not clear the app data.",
   "Bez podpisów": "No labels",
   "Usunąć to zdjęcie?": "Delete this photo?",
   "Szukaj w pomocy": "Search help",
@@ -13952,8 +13966,6 @@ const EN = {
   "Borówka czarna (jagoda)": "Bilberry (blueberry)",
   "Brak GPS w tym urządzeniu.": "No GPS in this device.",
   "Brak dodatkowych informacji w OpenStreetMap.": "No additional information in OpenStreetMap.",
-  "Brak miejsca na zapis śladów. Zrób pełną kopię 💾 do pliku.": "No space to save tracks. Make a full backup 💾 to a file.",
-  "Brak miejsca w pamięci przeglądarki – ostatnia zmiana mogła się nie zapisać. Zrób pełną kopię 💾 do pliku.": "Out of browser storage – the last change may not have been saved. Make a full backup 💾 to a file.",
   "Brak pozycji GPS – poczekaj, aż GPS ustali położenie.": "No GPS position – wait until GPS finds your location.",
   "Brak połączenia z internetem – adresów nie da się teraz wyszukać.": "No internet connection – addresses cannot be searched right now.",
   "Brak warstwy na mapie – dodaj warstwę w panelu.": "No layer on the map – add a layer in the panel.",
@@ -15758,7 +15770,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v1.73'; // v1.73 = numer wewnętrzny 173 (scripts/prepare-www.mjs); po 1.99 jest 2.00
+const APP_VER = 'v1.74'; // v1.74 = numer wewnętrzny 174 (scripts/prepare-www.mjs); po 1.99 jest 2.00
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -22066,7 +22078,18 @@ function pickMap() {
   setCur(P.id);
 }
 pickMap();
-let saveWarned = false;
+// v1.74 (pkt 637): nieudany zapis zgłaszany za każdym razem – okno najwyżej co 2 minuty, poza tym (i zawsze w czasie
+// nagrywania, treningu i nawigacji) krótki komunikat; po udanym zapisie licznik od nowa
+let zapZle = 0;
+function zapisZle(txt) {
+  let cicho = false;
+  try {
+    cicho = !!(REC || NAV || TRN);
+  } catch (e) {}
+  if (cicho || Date.now() - zapZle < 120000) return toastMsg('⚠ ' + txt);
+  zapZle = Date.now();
+  tell(txt);
+}
 function save() {
   try {
     lkSync(); // v89: zmiany obiektu przechodzą na jego odnośniki na innych mapach
@@ -22079,6 +22102,7 @@ function save() {
     try {
       localStorage.setItem('mapa-v2', txt);
       abTouch();
+      zapZle = 0;
       return true;
     } catch (e) {
       const ks = Object.keys(localStorage)
@@ -22088,12 +22112,7 @@ function save() {
       localStorage.removeItem(ks[0]);
     }
   }
-  if (!saveWarned) {
-    saveWarned = true;
-    tell(
-      _t('Brak miejsca w pamięci przeglądarki – ostatnia zmiana mogła się nie zapisać. Zrób pełną kopię 💾 do pliku.')
-    );
-  }
+  zapisZle(_t('Ostatnia zmiana na mapie nie zapisała się – brak miejsca w pamięci. Zrób teraz pełną kopię do pliku.'));
   return false;
 }
 const touch = it => {
@@ -22189,7 +22208,46 @@ const brg = (a, b) => {
   );
 };
 const dist = p => p.reduce((s, a, i) => (i ? s + map.distance(p[i - 1], a) : 0), 0);
-function area(p) {
+// v1.74 (pkt 637): gdy boki się krzyżują, zwykły wzór odejmuje części od siebie (ósemka = 0 m²) – taki kształt dzielimy
+// w miejscach przecięcia na pętle i dodajemy ich pola. Bardzo gęste obrysy (ponad 300 punktów) liczone po staremu.
+function petle(p) {
+  const out = [],
+    q = p.map(a => (Array.isArray(a) ? [a[0], a[1]] : [a.lat, a.lng]));
+  let st = [],
+    ile = 0;
+  const dodaj = c => {
+    // c = kolejny narożnik; odcinek (ostatni → c) może przeciąć wcześniejsze boki bieżącej ścieżki
+    for (;;) {
+      const a = st[st.length - 1];
+      let naj = null;
+      for (let i = 0; i < st.length - 2; i++) {
+        const u = st[i],
+          v = st[i + 1],
+          d = (c[1] - a[1]) * (v[0] - u[0]) - (c[0] - a[0]) * (v[1] - u[1]);
+        if (!d) continue;
+        const t = ((u[1] - a[1]) * (v[0] - u[0]) - (u[0] - a[0]) * (v[1] - u[1])) / d,
+          w = ((u[1] - a[1]) * (c[0] - a[0]) - (u[0] - a[0]) * (c[1] - a[1])) / d;
+        if (t > 1e-9 && t < 1 - 1e-9 && w > 1e-9 && w < 1 - 1e-9 && (!naj || t < naj.t)) naj = {t, i};
+      }
+      if (!naj) break;
+      const x = [a[0] + (c[0] - a[0]) * naj.t, a[1] + (c[1] - a[1]) * naj.t];
+      out.push([x, ...st.slice(naj.i + 1)]);
+      st = [...st.slice(0, naj.i + 1), x];
+      if (++ile > 500) break;
+    }
+    st.push(c);
+  };
+  q.forEach((c, i) => (i ? dodaj(c) : st.push(c)));
+  if (q.length > 3) {
+    dodaj(q[0]);
+    st.pop();
+  }
+  out.push(st);
+  return out;
+}
+const area = p => (p.length < 4 || p.length > 300 ? area1(p) : petle(p).reduce((s, q) => s + area1(q), 0));
+const krzyzuje = p => p.length > 3 && area(p) > area1(p) * 1.01 + 0.01; // wyraźnie, a nie drobna pętelka ze śladu GPS
+function area1(p) {
   let s = 0;
   for (let i = 0; i < p.length; i++) {
     const a = p[i],
@@ -22407,6 +22465,7 @@ function describe(it) {
     return (
       _t('Powierzchnia: ') +
       fa(area(it.p)) +
+      (krzyzuje(it.p) ? '<br>⚠ ' + _t('Boki się krzyżują – popraw narożniki w Edytuj') : '') +
       _t('<br>Obwód: ') +
       fm(dist([...it.p, it.p[0]])) +
       (it.p.length <= 12 ? _t('<br>Boki: ') + it.p.map((q, i) => fmS(map.distance(q, it.p[(i + 1) % it.p.length]))).join(' · ') : '')
@@ -29653,6 +29712,7 @@ async function modeSwitch(anchor, pick) {
   ]);
   if (to === 'set') return settingsDlg();
   if (!to || to === curM) return;
+  if (rysCo()) return void rysPyt(() => (setMode(null), modeSwitch(anchor, to))); // v1.74: najpierw pytanie o rysunek
   if (mode) setMode(null);
   selMode = false;
   SEL.clear();
@@ -30411,7 +30471,7 @@ function openMenu(g, btn) {
           pinIcon = e;
           localStorage.setItem('mapa-pin', e);
           m.style.display = 'none';
-          setMode('pin', true);
+          rysPyt(() => setMode('pin', true));
         },
         place
       )
@@ -30430,12 +30490,12 @@ function openMenu(g, btn) {
             ['🎯', _t('Zrób zdjęcie w wybranym miejscu'), () => setMode('fotoc', true)],
             ['🖼', _t('Z galerii – z lokalizacją ze zdjęć'), () => fotoImportPick()],
             ['🖼', _t('Z galerii – w wybrane miejsce'), () => setMode('fotog', true)]
-          ].map(([ic, t, fn]) => ({ic: EMI[ic] ? ico(EMI[ic], 20) : ic, t, fn: () => ((mode && mode !== 'fotoc' && mode !== 'fotog' ? $('cancel').click() : 0), fn())}))
+          ].map(([ic, t, fn]) => ({ic: EMI[ic] ? ico(EMI[ic], 20) : ic, t, fn: () => rysPyt(() => ((mode && mode !== 'fotoc' && mode !== 'fotog' ? setMode(null) : 0), fn()))}))
         : (g === 'draw' ? drawList() : GROUPS[g]).map(k => ({
             ic: ICON[k],
             t: LABEL[k],
             on: k === mode,
-            fn: () => (k === 'azgo' ? azGoDlg() : k === 'print' ? $('prnb').onclick() : k === 'plan' ? planStart() : setMode(k))
+            fn: () => (k === 'azgo' ? azGoDlg() : rysPyt(() => (k === 'print' ? $('prnb').onclick() : k === 'plan' ? planStart() : setMode(k))))
           }));
     return sklCard(g === 'draw' ? (isW() ? _t('Rysuj – tryb Praca') : _t('Rysuj')) : g === 'data' ? _t('Zmierz') : _t('Zdjęcie'), items, btn && btn.isConnected ? btn : null);
   }
@@ -30449,8 +30509,10 @@ function openMenu(g, btn) {
     ].forEach(([ic, t, fn]) => {
       const b = B('', () => {
         m.style.display = 'none';
-        if (mode && mode !== 'fotoc' && mode !== 'fotog') $('cancel').click();
-        fn();
+        rysPyt(() => {
+          if (mode && mode !== 'fotoc' && mode !== 'fotog') setMode(null);
+          fn();
+        });
       });
       b.innerHTML = '<span class="mi">' + (EMI[ic] ? ico(EMI[ic], 20) : ic) + '</span>' + esc(t);
       m.append(b);
@@ -30466,9 +30528,7 @@ function openMenu(g, btn) {
       () => {
         m.style.display = 'none';
         if (k === 'azgo') return azGoDlg(); // okno, nie tryb rysowania
-        if (k === 'print') return $('prnb').onclick(); // v72: wydruk przeniesiony z prawego górnego rogu
-        if (k === 'plan') return planStart();
-        setMode(k);
+        rysPyt(() => (k === 'print' ? $('prnb').onclick() : k === 'plan' ? planStart() : setMode(k))); // v72: wydruk przeniesiony z prawego górnego rogu
       },
       k === mode ? 'on' : ''
     );
@@ -30488,8 +30548,10 @@ document.querySelectorAll('#tools button[data-g]').forEach(b => (b.onclick = () 
   let ht = null;
   pb.onclick = () => {
     closePops();
-    if (mode && mode !== 'fotoc' && mode !== 'fotog') $('cancel').click();
-    fotoHere();
+    rysPyt(() => {
+      if (mode && mode !== 'fotoc' && mode !== 'fotog') setMode(null);
+      fotoHere();
+    });
   };
   pb.title = _t('Zdjęcie tutaj (przytrzymaj: inne sposoby)');
   pb.addEventListener('pointerdown', () => (ht = setTimeout(() => ((ht = null), vibe(25), eatNextClick(), openMenu('photo', pb)), 520)));
@@ -30517,8 +30579,8 @@ function tsRun(k, b) {
   if (k === 'photo' || k === 'icons') return openMenu(k, b);
   if (k === 'plan') return $('planb').onclick();
   if (k === 'azgo') return azGoDlg();
-  if (k === 'print') return $('prnb').onclick();
-  setMode(k);
+  if (k === 'print') return rysPyt(() => $('prnb').onclick());
+  rysPyt(() => setMode(k));
 }
 function tsBuild() {
   const w = $('tshort'),
@@ -30653,7 +30715,7 @@ function preview() {
     info.textContent = _t('Promień: ') + fm(r) + _t(' | pole: ') + fa(Math.PI * r * r);
   } else if ((mode === 'poly' || mode === 'marea') && cur.length > 2) {
     L.polygon(cur, s).addTo(tmp);
-    info.textContent = _t('Pole: ') + fa(area(cur)) + _t(' | obwód: ') + fm(dist([...cur, cur[0]]));
+    info.textContent = _t('Pole: ') + fa(area(cur)) + _t(' | obwód: ') + fm(dist([...cur, cur[0]])) + (krzyzuje(cur) ? ' | ⚠ ' + _t('boki się krzyżują') : '');
   } else if (cur.length > 1) {
     L.polyline(cur, s).addTo(tmp);
     info.textContent =
@@ -32336,7 +32398,38 @@ $('undo').onclick = () => {
   preview();
   if (!cur.length) info.textContent = isDraw() && sess.length ? sessInfo() : hintTxt();
 };
-$('cancel').onclick = () => {
+// v1.74 (pkt 637): zaczęty rysunek, pomiar ani poprawki nie znikają bez pytania – ✕, Wstecz i wybór innego narzędzia.
+// ses: ✕ usuwa też kształty dodane w tym rysowaniu, więc pyta również o nie
+const rysCo = ses =>
+  mode === 'edit'
+    ? edit && edit.hist && edit.hist.length ? 'edit' : ''
+    : isDraw() && cur.length >= 2 ? 'rys'
+    : ['measure', 'marea'].includes(mode) && cur.length >= 3 ? 'pom'
+    : ses && isDraw() && sess.length ? 'ses' : '';
+function rysPyt(dalej, ses) {
+  const co = rysCo(ses);
+  if (!co) return dalej();
+  const zap = co === 'edit' || co === 'pom' || (co === 'rys' && cur.length >= ({poly: 3}[mode] || 2));
+  return dlg({
+    title:
+      co === 'edit' ? _t('Porzucić zmiany?') : co === 'pom' ? _t('Porzucić pomiar?') : co === 'ses' ? _t('Usunąć to, co właśnie dodano?') + ' (' + sess.length + ')' : _t('Porzucić rysunek?'),
+    btns: [
+      {t: co === 'pom' ? _t('Mierz dalej') : co === 'ses' ? _t('Zostaw') : _t('Rysuj dalej'), v: null},
+      ...(zap ? [{t: co === 'pom' ? _t('Pokaż wynik') : _t('Zapisz'), v: 'ok', c: 'okb'}] : []),
+      {t: co === 'ses' ? _t('Usuń') : _t('Porzuć'), v: 'x', c: 'danger'}
+    ]
+  }).then(v => {
+    if (v === 'ok') return $('done').onclick();
+    if (v !== 'x') return;
+    if (ses && co !== 'edit' && co !== 'ses') {
+      dalej(); // ✕: pierwszy krok porzuca zaczęty kształt, drugi kończy – chyba że są już dodane kształty (o nie ✕ zapyta osobno)
+      return mode && !cur.length && !sess.length ? dalej() : undefined;
+    }
+    return dalej();
+  });
+}
+$('cancel').onclick = () => rysPyt(rysAnuluj, true);
+function rysAnuluj() {
   if (mode === 'edit') {
     editDone(false);
     return;
@@ -32356,7 +32449,7 @@ $('cancel').onclick = () => {
   mode = null;
   clearAll();
   ui();
-};
+}
 $('done').onclick = () => {
   if (mode === 'plan') return planSave();
   if (mode === 'edit') {
@@ -32974,7 +33067,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Okna na mapie","Każde okno wysuwa się z dołu. Strzałka ⌄ albo pociągnięcie w dół zwija je do wąskiego paska z nazwą i najważniejszymi liczbami, dotknięcie paska rozwija z powrotem. Okno śladu i trasy zwija też dotknięcie mapy. Zamyka czerwony ✕ albo Wstecz. Większe napisy: Ustawienia → Wygląd i język."],
 ["Tryb skupienia","Po otwarciu okienka śladu, trasy albo punktu reszta danych chowa się na ten czas. „Pokaż wszystko” u góry je przywraca."]]],
 ["pin","Punkty, rysunki i pomiary",[["Okienko obiektu","Dotknij punktu lub kształtu: nazwa, opis, ikona, kolor, warstwa, Nawiguj. „Więcej” ma edycję kształtu, przeniesienie i usunięcie."],
-["Rysowanie","Rysuj: wielokąt, linia, okrąg, kropka, numery, tekst, strzałka, dymek, legenda. Widać długość każdego boku. ↶ cofa, ✕ przerywa, ✓ zapisuje i pyta o nazwę. W okręgu możesz wpisać promień."],
+["Rysowanie","Rysuj: wielokąt, linia, okrąg, kropka, numery, tekst, strzałka, dymek, legenda. Widać długość każdego boku. ↶ cofa, ✕ przerywa (najpierw pyta, czy porzucić rysunek), ✓ zapisuje i pyta o nazwę. W okręgu możesz wpisać promień."],
 ["Pola i działki","Nazwa i powierzchnia mogą stać na mapie: zaznacz to przy zapisie, potem w okienku pola → Więcej, a dla całej warstwy w ⋮ przy warstwie. Obejście pola: rysuj wielokąt i w każdym narożniku dotknij „+ moja pozycja”, albo nagraj ślad dookoła i w jego menu wybierz „Zapisz ślad jako pole”. Działka: przytrzymaj mapę → Więcej informacji → Pokaż działkę → Zapisz jako pole."],
 ["Kilka takich samych punktów","Po postawieniu punktu dotknij „Postaw kolejne takie same” i dotykaj mapy; ✓ kończy."],
 ["Udostępnianie mapy","Moje → Udostępnij: obraz lub wydruk, plik do Google Earth, do zegarka albo tabela do Excela z powierzchniami."],
@@ -33057,7 +33150,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Windows on the map","Every window slides up from the bottom. The ⌄ arrow or a pull down shrinks it to a narrow bar with the name and key numbers; a tap on the bar opens it again. A track or route window also shrinks when you tap the map. The red ✕ or Back closes it. Larger text: Settings → Look and language."],
 ["Focus mode","When you open a track, route or point window, the rest of your data hides for that time. “Show all” at the top brings it back."]]],
 ["pin","Points, drawings and measurements",[["Object window","Tap a point or shape: name, description, icon, colour, layer, Navigate. “More” has shape editing, moving and deleting."],
-["Drawing","Draw: polygon, line, circle, dot, numbers, text, arrow, callout, legend. The length of every side is shown. ↶ undoes, ✕ cancels, ✓ saves and asks for a name. For a circle you can type the radius."],
+["Drawing","Draw: polygon, line, circle, dot, numbers, text, arrow, callout, legend. The length of every side is shown. ↶ undoes, ✕ cancels (it asks before discarding the drawing), ✓ saves and asks for a name. For a circle you can type the radius."],
 ["Fields and parcels","A name and area can stay on the map: tick it when saving, later in the field window → More, or for a whole layer in ⋮ next to the layer. Walking a field: draw a polygon and tap “+ my position” at each corner, or record a track around it and choose “Save the track as a field” in its menu. Parcel (Poland): hold the map → More information → Show parcel → Save as a field."],
 ["Several identical points","After placing a point tap “Place more like this” and keep tapping the map; ✓ ends."],
 ["Sharing a map","Mine → Share: image or printout, a file for Google Earth or a watch, or an Excel table with areas."],
@@ -39150,10 +39243,18 @@ const IDB = (() => {
     (dbp = new Promise((res, rej) => {
       const r = indexedDB.open('omm', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
-      r.onsuccess = () => res(r.result);
-      r.onerror = () => rej(r.error);
+      r.onsuccess = () => {
+        r.result.onclose = () => (dbp = null); // v1.74: system zamknął bazę – następny zapis otworzy ją od nowa
+        res(r.result);
+      };
+      r.onerror = () => ((dbp = null), rej(r.error));
     }));
-  const run = (mode, fn) =>
+  const run = (mode, fn) => raz(mode, fn).catch(e => {
+    if (!e || e.name !== 'InvalidStateError') throw e;
+    dbp = null;
+    return raz(mode, fn);
+  });
+  const raz = (mode, fn) =>
     open().then(
       db =>
         new Promise((res, rej) => {
@@ -39288,18 +39389,49 @@ function trkFix() {
   });
   trkCur();
 }
+// v1.74 (pkt 637): ślady leżą w IndexedDB, a gdy ona zawiedzie – w kopii zapasowej w localStorage. Przy starcie czytamy
+// oba miejsca i bierzemy nowsze (znacznik zap); cz = kopia z uruchomienia, w którym IndexedDB nie dała się odczytać
+// (bez dawnych śladów), więc ją dołączamy, zamiast zastępować. Dawne kopie bez znacznika: tylko ślady nowsze od wszystkich w bazie
+function trkScal(d, k) {
+  const ok = x => x && Array.isArray(x.layers) && Array.isArray(x.items);
+  if (!ok(k)) return ok(d) || (d && Array.isArray(d.layers)) ? d : null;
+  if (!ok(d)) return k;
+  const a = +d.zap || 0,
+    b = +k.zap || 0,
+    kiedy = t => +t.up || +t.cr || +t.st || 0;
+  if (b > a && !k.cz) return k;
+  if (b && b <= a) return d;
+  const ma = new Map(d.items.map(t => [t.id, t])),
+    od = b ? 0 : d.items.reduce((m, t) => Math.max(m, kiedy(t)), 0);
+  k.items.forEach(t => {
+    if (!ma.has(t.id) ? kiedy(t) > od : b && kiedy(t) > kiedy(ma.get(t.id))) ma.set(t.id, t);
+  });
+  const items = [...ma.values()],
+    L0 = new Set(d.layers.map(l => l.id));
+  return {...d, items, layers: [...d.layers, ...k.layers.filter(l => !L0.has(l.id) && items.some(t => t.l === l.id))]};
+}
 async function trkLoad() {
-  let d = null;
-  try {
-    d = await IDB.get('slady');
-  } catch (e) {
-    trkStore = 'ls'; // IndexedDB niedostępna (np. plik otwarty w nietypowej przeglądarce)
-  }
-  if (!d)
+  let d = null,
+    k = null,
+    zle = false;
+  for (let i = 0; i < 3; i++)
     try {
-      d = JSON.parse(localStorage.getItem('omm-slady') || 'null');
-    } catch (e) {}
-  if (d && Array.isArray(d.layers)) TRK = d;
+      d = await IDB.get('slady');
+      zle = false;
+      break;
+    } catch (e) {
+      zle = true;
+      if (i < 2) await new Promise(r => setTimeout(r, 200));
+    }
+  if (zle) trkStore = 'ls'; // IndexedDB niedostępna (np. plik otwarty w nietypowej przeglądarce)
+  try {
+    k = JSON.parse(localStorage.getItem('omm-slady') || 'null');
+  } catch (e) {}
+  const w = trkScal(d, k);
+  if (w) TRK = w;
+  if (k && !zle) setTimeout(trkSave, 1500); // kopia dołączona – po udanym zapisie w bazie znika
+  if (zle && !k && window.indexedDB)
+    tell(_t('Nie udało się odczytać śladów z pamięci telefonu.') + '\n' + _t('Zamknij OMM i uruchom ponownie. Nie czyść danych aplikacji.'));
   trkFix();
   try {
     planMigrate(); // v126 (pkt 386/397): trasy z map i z „Planowania” → Ślady
@@ -39319,20 +39451,24 @@ let trkQueue = Promise.resolve();
 function trkSave() {
   // zapisy idą po kolei, żeby starszy nie nadpisał nowszego; wynik: true = zapisane (v66)
   const p = trkQueue.then(async () => {
-    if (trkStore === 'idb')
+    TRK.zap = Date.now();
+    if (trkStore === 'idb') {
+      delete TRK.cz;
       try {
         await IDB.set('slady', TRK);
+        localStorage.removeItem('omm-slady');
         abTouch();
+        zapZle = 0;
         return true;
-      } catch (e) {
-        trkStore = 'ls';
-      }
+      } catch (e) {} // tym razem do localStorage; przy następnym zapisie znów próbujemy bazy
+    } else TRK.cz = 1; // bez odczytanej bazy nie wolno jej nadpisać
     try {
       localStorage.setItem('omm-slady', JSON.stringify(TRK));
       abTouch();
+      zapZle = 0;
       return true;
     } catch (e) {
-      tell(_t('Brak miejsca na zapis śladów. Zrób pełną kopię 💾 do pliku.'));
+      zapisZle(_t('Ślady nie zapisały się – brak miejsca w pamięci. Zrób teraz pełną kopię do pliku.'));
       return false;
     }
   });
@@ -73366,7 +73502,7 @@ if (plug('App'))
     if ($('recpan').style.display === 'block') return $('rectx').click();
     if (mode === 'plan' && PLN && PLN.showL) return (PLN.showL = false), planPanel(); // v1.72: najpierw lista wariantów
     if (mode === 'plan' && PLN) return PLN.menu ? planMenuClose() : planClose(); // v69: planer pyta przed porzuceniem trasy
-    if (mode) return setMode(null);
+    if (mode) return void rysPyt(() => setMode(null));
     plug('App').minimizeApp();
   });
 // v119 (pkt 348): trening trwał przy zamknięciu aplikacji – kafelki wracają; licznik bez śladu łapie GPS w tle od nowa,
