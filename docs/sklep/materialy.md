@@ -11,14 +11,14 @@ nie będą się nawzajem aktualizować. Android 7–8: APK z GitHuba jest tam po
 Zrzuty z telefonu (1080×1920): `docs/sklep/zrzuty/pl-*.png` i `en-*.png`, po 5 na język, w kolejności z nazwy.
 
 ## Karta w sklepie – polski
-**Nazwa (≤ 30):** OMM – Twój notes na mapie
+**Nazwa (≤ 30):** OMM – Own Map Manager
 
 **Krótki opis (≤ 80):** Rysuj, mierz, zapisuj miejsca i ślady GPS. Dane zostają w telefonie.
 
 **Pełny opis:**
-OMM (Own Map Manager) to prywatny notes na mapie. Zapisujesz miejsca, rysujesz pola i linie, mierzysz, nagrywasz ślady i prowadzisz się do celu. Bez konta, bez reklam i bez śledzenia.
+OMM (Own Map Manager) to Twoja prywatna mapa. Zapisujesz miejsca, rysujesz pola i linie, mierzysz, nagrywasz ślady i prowadzisz się do celu. Bez konta, bez reklam i bez śledzenia.
 
-NOTES NA MAPIE
+RYSOWANIE I POMIARY
 • Punkty z ikoną, opisem i zdjęciami, ułożone w mapy i warstwy
 • Rysowanie pól, linii i okręgów z podpisem powierzchni i długości
 • Pomiar odległości i powierzchni, także z narożników z GPS
@@ -48,14 +48,14 @@ TWOJE DANE SĄ TWOJE
 Mapy internetowe, trasy, wyszukiwanie i pogoda wymagają internetu. Dane map pochodzą od społeczności OpenStreetMap i urzędów i mogą zawierać błędy. W drodze pierwszeństwo mają znaki i przepisy.
 
 ## Karta w sklepie – angielski
-**Title:** OMM – Your notes on a map
+**Title:** OMM – Own Map Manager
 
 **Short description:** Draw, measure, save places and record GPS tracks. Data stays on your phone.
 
 **Full description:**
-OMM (Own Map Manager) is a private notebook on a map. Save places, draw areas and lines, measure, record tracks and navigate. No account, no ads, no tracking.
+OMM (Own Map Manager) is your own private map. Save places, draw areas and lines, measure, record tracks and navigate. No account, no ads, no tracking.
 
-NOTES ON A MAP
+DRAWING AND MEASURING
 • Points with icons, descriptions and photos, organised in maps and layers
 • Areas, lines and circles labelled with size and length
 • Distance and area measurement, also from GPS corners
