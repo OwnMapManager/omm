@@ -1,5 +1,5 @@
 # Jednorazowo (31.12.2026): klucz podpisu „omm2” zaszyfrowany kluczem publicznym Google (narzędzie PEPK) do wgrania w Konsoli Play.
-# Wynik jest dodatkowo zaszyfrowany certyfikatem odbiorcy, bo artefakty publicznego repozytorium może pobrać każdy.
+# Wynik jest dodatkowo zaszyfrowany certyfikatem odbiorcy, bo dzienniki publicznego repozytorium może czytać każdy.
 name: Klucz do Google Play
 on:
   workflow_dispatch:
@@ -31,9 +31,4 @@ jobs:
           FP=$(unzip -p o.zip certificate.pem | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
           [ "$FP" = "$NEWFP" ] || { echo "::error::Inny klucz niż oczekiwany"; exit 1; }
           openssl cms -encrypt -binary -aes-256-cbc -outform DER -in o.zip -out koperta.cms "$GITHUB_WORKSPACE/.github/klucz/odbiorca.crt"
-          chmod 644 koperta.cms
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: koperta
-          path: ${{ runner.temp }}/koperta.cms
-          retention-days: 1
+          base64 -w 100 koperta.cms | sed 's/^/KOP:/'
