@@ -47,6 +47,8 @@ TWOJE DANE SĄ TWOJE
 
 Mapy internetowe, trasy, wyszukiwanie i pogoda wymagają internetu. Dane map pochodzą od społeczności OpenStreetMap i urzędów i mogą zawierać błędy. W drodze pierwszeństwo mają znaki i przepisy.
 
+OMM nie jest aplikacją urzędową i nie reprezentuje żadnej instytucji państwowej. Źródła danych urzędowych: https://www.geoportal.gov.pl, https://www.bdl.lasy.gov.pl, https://www.gov.pl/web/gdos
+
 ## Karta w sklepie – angielski
 **Title:** OMM – Own Map Manager
 
@@ -83,6 +85,8 @@ YOUR DATA IS YOURS
 • Open source
 
 Online maps, routing, search and weather need internet access. Map data comes from the OpenStreetMap community and public offices and may contain errors. Road signs and traffic law always take precedence.
+
+OMM is not a government app and does not represent any public institution. Sources of official data: https://www.geoportal.gov.pl, https://www.bdl.lasy.gov.pl, https://www.gov.pl/web/gdos
 
 ## Ustawienia aplikacji w konsoli
 - Kategoria: Mapy i nawigacja. Bezpłatna, bez reklam, bez zakupów w aplikacji.
