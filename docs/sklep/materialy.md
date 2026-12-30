@@ -51,6 +51,8 @@ TWOJE DANE SĄ TWOJE
 • Eksport i import GPX, KML i GeoJSON
 • Otwarty kod źródłowy
 
+Dla ciekawskich: w OMM ukryliśmy kilka małych gier.
+
 Mapy internetowe, trasy, wyszukiwanie i pogoda wymagają internetu. Dane map pochodzą od społeczności OpenStreetMap i urzędów i mogą zawierać błędy. W drodze pierwszeństwo mają znaki i przepisy.
 
 OMM nie jest aplikacją urzędową i nie reprezentuje żadnej instytucji państwowej. Źródła danych urzędowych: https://www.geoportal.gov.pl, https://www.bdl.lasy.gov.pl, https://www.gov.pl/web/gdos
@@ -95,6 +97,8 @@ YOUR DATA IS YOURS
 • Backup wherever you choose, optionally encrypted
 • GPX, KML and GeoJSON import and export
 • Open source
+
+For the curious: a few small games are hidden in OMM.
 
 Online maps, routing, search and weather need internet access. Map data comes from the OpenStreetMap community and public offices and may contain errors. Road signs and traffic law always take precedence.
 
