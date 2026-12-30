@@ -43,7 +43,7 @@ NAWIGACJA I TRASY
 MAPY
 • OpenStreetMap, mapy turystyczne, ortofotomapa i mapy Geoportalu
 • Szlaki, ochrona przyrody, mapy leśne
-• Mapa bez internetu dla wybranych województw
+• Mapa bez internetu dla całej Polski, pobierasz tylko potrzebne województwa
 
 TWOJE DANE SĄ TWOJE
 • Wszystko zapisuje się w telefonie
@@ -90,7 +90,7 @@ NAVIGATION AND ROUTES
 MAPS
 • OpenStreetMap, tourist maps and Polish Geoportal imagery
 • Trails, nature protection and forest maps
-• Offline map for selected Polish regions
+• Offline map of all of Poland, download only the provinces you need
 
 YOUR DATA IS YOURS
 • Everything is stored on your phone

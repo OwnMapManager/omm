@@ -230,6 +230,37 @@ export const testy = {
     sprawdz(/^Dociągnij szlaki i poziomice \(6 MB\)\|Usuń$/.test(r.tur) && r.q1 === 'lodzkie-tur' && r.poTur === 'Usuń' && /113 MB/.test(r.ile), JSON.stringify(r));
     sprawdz(r.q2 === 'lodzkie,lodzkie-tur' && r.meta2 === 'd' && r.us === 'lodzkie,lodzkie-tur', JSON.stringify(r));
   },
+  // v1.75: cała Polska – lista w aplikacji taka sama jak w budowaniu map; najpierw miejsce, w którym jesteś, potem pobrane
+  async '16 województw: zgodność z budowaniem map, kolejność na liście, wąski ekran, pomoc'({page, url}) {
+    const yml = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../.github/workflows/mapa-offline.yml'), 'utf8'),
+      listy = [...yml.matchAll(/woj: \[([^\]]+)\]/g)].map(m => m[1].split(',').map(x => x.trim()).sort().join());
+    await page.setViewportSize({width: 360, height: 740});
+    await otworz(page, url);
+    const r = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)),
+        o = {ids: Object.keys(OM_N).sort().join()},
+        kw = (a, b) => [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1], [a, b]];
+      omSpis = async () => Object.keys(OM_N).map((id, i) => ({id, bajty: 1e8 + i * 1e6, sha256: 'b'.repeat(64), data: '2026-12-30', granica: id === 'podlaskie' ? kw(22.5, 53) : kw(1, 1 + i), tur: {bajty: 1e7, sha256: 'd'.repeat(64)}}));
+      OM_P = {list: async () => ({maps: [{id: 'slaskie', bytes: 1e8}, {id: 'slaskie-tur', bytes: 1e7}]}), addListener: async () => ({remove() {}})};
+      map.setView([53.4, 23], 12, {animate: false});
+      omDlg();
+      await w(150);
+      const naz = () => [...document.querySelectorAll('.omreg b')].map(b => b.textContent);
+      o.n = naz();
+      o.szer = [...document.querySelectorAll('.omreg')].every(e => e.scrollWidth <= e.clientWidth + 1);
+      o.wys = document.querySelector('.omreg.omk').offsetHeight;
+      me = L.marker([53.4, 23]);
+      OM_DRAW();
+      await w(80);
+      o.gps = naz()[0];
+      me = null;
+      o.pom = [HELP_PL, HELP_EN].map(H => H.flatMap(t => t[2]).filter(q => /7 razy|7 times/.test(q[1])).length).join();
+      return o;
+    });
+    sprawdz(listy.length === 2 && listy.every(l => l === r.ids) && r.ids.split(',').length === 16, JSON.stringify({listy, ids: r.ids}));
+    sprawdz(r.n.length === 16 && r.n[0] === 'Podlaskie · na środku mapy' && r.n[1] === 'Śląskie' && r.n[2] === 'Dolnośląskie' && r.n[6] === 'Łódzkie' && r.n[15] === 'Zachodniopomorskie', JSON.stringify(r.n));
+    sprawdz(r.gps === 'Podlaskie · tu jesteś' && r.szer && r.wys <= 84 && r.pom === '1,1', JSON.stringify(r));
+  },
   async 'podkład się nie wczytuje, a mapa jest w telefonie – podpowiedź raz, nie w nawigacji'({page, url}) {
     await otworz(page, url);
     const r = await page.evaluate(() => {

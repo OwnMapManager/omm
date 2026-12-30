@@ -103,8 +103,9 @@ OmmGnss, OmmSys). Serwery: `docs/serwery.md`. CSP: `scripts/prepare-www.mjs`.
 
 ## Mapa offline (v164)
 - Plik: PMTiles v3, zoom 0–14, schemat OpenMapTiles; `.github/workflows/mapa-offline.yml` (co miesiąc, 2. dnia) → wydanie
-  `mapy-offline`: `<id>.pmtiles` + `spis.json` (`{id, bajty, sha256, data}`). Kolejne województwo: dopisać do `matrix.woj`
-  (nazwa z Geofabrik) i do `OM_N` w aplikacji.
+  `mapy-offline`: `<id>.pmtiles` + `spis.json` (`{id, bajty, sha256, data}`). Od v1.75 wszystkie 16 województw: lista w obu
+  `matrix.woj` (nazwa z Geofabrik) i w `OM_N` musi być taka sama (test 14). Nieudane zadania
+  ponawia `mapa-ponow.yml` na nowych maszynach (Geofabrik odrzuca część adresów GitHuba).
 - Odczyt: `omOpen` (nagłówek), `pmDir`, `pmId` (krzywa Hilberta), `omLocal`; poza plikiem `omNet` (OpenFreeMap). Zoom < 9 – najpierw
   sieć (plik zna tylko swoje województwo). `omData` trzyma 40 kafli danych.
 - Rysowanie: `OmLayer` (podkład `Mapa offline`, `_om`), `omTile` → `omPaint` + `omLabels` (napisy liczone raz na kafel danych i mieszczące
