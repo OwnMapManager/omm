@@ -86,19 +86,20 @@ Online maps, routing, search and weather need internet access. Map data comes fr
 
 ## Ustawienia aplikacji w konsoli
 - Kategoria: Mapy i nawigacja. Bezpłatna, bez reklam, bez zakupów w aplikacji.
-- Grupa docelowa: 18+ (albo 16+); nie jest kierowana do dzieci.
+- Grupa docelowa: 18+ (albo 16+); nie jest kierowana do dzieci. Ocena treści przesłana 30.12.2026: PEGI 3, USK 6.
 - Dostęp do aplikacji: wszystko dostępne bez logowania.
 - Polityka prywatności: https://github.com/OwnMapManager/omm/blob/main/docs/prywatnosc.md
 - Kraje na start: Polska (test zamknięty). Ostrzeganie o fotoradarach jest w części krajów zabronione, więc kraje dodawać świadomie.
 
 ## Bezpieczeństwo danych (Data safety) – propozycja odpowiedzi
 Zatwierdza Paweł; przed wysłaniem porównać z aktualnymi definicjami w formularzu.
-- Czy aplikacja zbiera lub udostępnia dane: **tak** (Google liczy jako zbieranie także wysłanie punktu trasy do serwera).
-- **Lokalizacja dokładna i przybliżona**: wysyłana do serwerów map, tras, adresów i pogody, tylko do działania funkcji;
-  opcjonalna; przetwarzana doraźnie z punktu widzenia OMM. Autor jej nie otrzymuje.
-- **Historia wyszukiwania w aplikacji**: wpisany adres trafia do Nominatim, tylko do działania funkcji.
-- Zdjęcia, pliki, kontakty, identyfikatory urządzenia, diagnostyka: nie są zbierane.
-- Szyfrowanie podczas przesyłania: tak (tylko https). Usuwanie danych: w aplikacji (Reset aplikacji); kont nie ma.
+- Czy aplikacja zbiera lub udostępnia dane: **tak** (Google liczy jako zbieranie także wysłanie punktu do serwera).
+- **Lokalizacja przybliżona i dokładna**: zbierana i udostępniana (pogoda i nazwa miejsca pytają obce serwery także bez osobnej czynności użytkownika),
+  nie „efemerycznie” (nie mamy wpływu na dzienniki tych serwerów), opcjonalna, cel: działanie aplikacji. Autor jej nie otrzymuje.
+- **Historia wyszukiwania w aplikacji**: jak wyżej (wpisany adres trafia do Nominatim).
+- Zdjęcia, pliki, kontakty, identyfikatory urządzenia, diagnostyka, zdrowie i fitness: nie są zbierane.
+- Szyfrowanie podczas przesyłania: tak (tylko https). Konta: nie ma. Prośba o usunięcie danych: **nie** (autor nic nie przechowuje,
+  a danych z obcych serwerów usunąć nie może; dane w telefonie usuwa Reset aplikacji).
 
 ## Usługa na pierwszym planie – typ „location”
 **Opis:** Użytkownik sam uruchamia nagrywanie śladu, trening albo nawigację przyciskiem w aplikacji. Aplikacja musi wtedy odczytywać
