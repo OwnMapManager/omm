@@ -29,6 +29,12 @@ RYSOWANIE I POMIARY
 • Długość, czas, prędkość i profil wysokości
 • Bieg, marsz, rower i inne aktywności
 
+WYCIECZKI PO SZLAKACH, TAKŻE BEZ INTERNETU
+• Wygodne planowanie: dotykasz szlaków i miejsc na mapie, a OMM układa z nich trasę
+• Pieszo i rowerem trasę liczy sam telefon z pobranej mapy, nawet bez zasięgu
+• Przebieg poprawisz, przeciągając linię palcem
+• Długość i czas widzisz jeszcze przed wyjściem
+
 NAWIGACJA I TRASY
 • Pieszo, rowerem i autem, z komunikatami głosowymi
 • Własne profile rowerowe i pętle po okolicy
@@ -67,6 +73,12 @@ TRACKS AND WORKOUTS
 • Recording also with the screen off
 • Distance, time, speed and elevation profile
 • Running, walking, cycling and more
+
+TRAIL TRIPS, ALSO OFFLINE
+• Easy planning: tap trails and places on the map and OMM builds a route from them
+• Walking and cycling trips are computed on your phone from the downloaded map, even with no signal
+• Adjust the route by dragging the line with your finger
+• See distance and time before you set off
 
 NAVIGATION AND ROUTES
 • On foot, by bike and by car, with voice prompts
