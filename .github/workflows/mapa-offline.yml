@@ -38,8 +38,11 @@ jobs:
     permissions:
       contents: read
     strategy:
+      # v1.75: cała Polska; po kilka naraz, żeby nie obciążać Geofabrik. Zmiana listy = zmiana w obu zadaniach i w OM_N
+      fail-fast: false
+      max-parallel: 6
       matrix:
-        woj: [lodzkie, slaskie]
+        woj: [dolnoslaskie, kujawsko-pomorskie, lodzkie, lubelskie, lubuskie, malopolskie, mazowieckie, opolskie, podkarpackie, podlaskie, pomorskie, slaskie, swietokrzyskie, warminsko-mazurskie, wielkopolskie, zachodniopomorskie]
     steps:
       - name: Pobierz kod
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -119,8 +122,11 @@ jobs:
     permissions:
       contents: read
     strategy:
+      # v1.75: cała Polska; po kilka naraz, żeby nie obciążać Geofabrik. Zmiana listy = zmiana w obu zadaniach i w OM_N
+      fail-fast: false
+      max-parallel: 6
       matrix:
-        woj: [lodzkie, slaskie]
+        woj: [dolnoslaskie, kujawsko-pomorskie, lodzkie, lubelskie, lubuskie, malopolskie, mazowieckie, opolskie, podkarpackie, podlaskie, pomorskie, slaskie, swietokrzyskie, warminsko-mazurskie, wielkopolskie, zachodniopomorskie]
     steps:
       - name: Pobierz kod
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -156,7 +162,7 @@ jobs:
     needs: [zrob, tur]
     if: ${{ !cancelled() && needs.tur.result == 'success' && (needs.zrob.result == 'success' || inputs.tylko_tur) && (github.event_name == 'schedule' || inputs.publikuj) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
