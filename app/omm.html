@@ -10580,6 +10580,7 @@ html.dark .gtn0 { background: #f3f1e6; color: #1a1a1a; }
 .omreg.omk { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; row-gap: 2px; }
 .omreg.omk .ombts { grid-column: 2; grid-row: 1 / 3; }
 .omreg .ombts { display: flex; flex-wrap: wrap; gap: 8px; }
+.omreg.omall { border-color: var(--acc); }
 .omreg .ombts button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin: 0; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--txt); font: 600 14px var(--ff), sans-serif; }
 .omreg .ombts button.okb { background: var(--acc); color: var(--bg); border-color: transparent; }
 .omreg .ombts button.danger { color: #d93025; }
@@ -11501,6 +11502,22 @@ const EN = {
   "Turystyczna": "Hiking",
   "W telefonie · ": "On the phone · ",
   "W trakcie pobierania nie zamykaj OMM. Przerwane pobieranie ruszy później od tego samego miejsca. Adresy, nawigacja i trasy samochodem nadal wymagają internetu.": "Do not close OMM while downloading. A stopped download continues later from the same point. Addresses, navigation and car routes still need internet.",
+  "Za mało miejsca w telefonie. Potrzeba ": "Not enough space on the phone. Needed: ",
+  ", a wolne jest ": ", free: ",
+  " Pobrane mapy zostają, resztę dokończysz później.": " The downloaded maps stay; you can finish the rest later.",
+  "Pobrane mapy: ": "Maps downloaded: ",
+  "Przerwij wszystko": "Stop all",
+  "Zaktualizuj pobrane": "Update downloaded",
+  "Pobierz całą Polskę": "Download all of Poland",
+  "Pobierz resztę Polski": "Download the rest of Poland",
+  "Telefon korzysta z internetu komórkowego! ": "The phone is using mobile data! ",
+  "Do pobrania: ": "To download: ",
+  ". To potrwa kilka–kilkanaście minut. Zostaw OMM otwarte, ekran nie zgaśnie. Możesz przerwać i dokończyć później.": ". This takes from a few to a dozen or so minutes. Leave OMM open, the screen will stay on. You can stop and finish later.",
+  "Cała Polska": "All of Poland",
+  "Pobieram ": "Downloading ",
+  "Razem ": "Total ",
+  "Czeka w kolejce · ": "Queued · ",
+  "Wyjmij": "Remove",
   " · tu jesteś": " · you are here",
   " · na środku mapy": " · map centre",
   "Włącz mapę": "Turn on the map",
@@ -15774,7 +15791,7 @@ let curColor = localStorage.getItem('mapa-col') || '#e53935',
   // v124 (pkt 378): wypełnienie i obrys kształtów (wielokąt, okrąg) – włączone / wyłączone, nie oba naraz wyłączone
   curNf = localStorage.getItem('mapa-nf') === '1',
   curNs = localStorage.getItem('mapa-ns') === '1';
-const APP_VER = 'v1.75'; // v1.75 = numer wewnętrzny 175 (scripts/prepare-www.mjs); po 1.99 jest 2.00
+const APP_VER = 'v1.76'; // v1.76 = numer wewnętrzny 176 (scripts/prepare-www.mjs); po 1.99 jest 2.00
 // tryb ciemny (v58): Ustawienia → Wygląd; „auto” – jak telefon
 function themeWant() {
   // v132: czy motyw z Ustawień chce teraz ciemnego wyglądu (bez nocnej nawigacji)
@@ -33063,7 +33080,7 @@ const HELP_PL = [["play","Pierwsze kroki",[["Do czego jest OMM","Prywatny notes 
 ["Nagraj spacer","Czerwona kropka REC w prawym dolnym rogu zaczyna, ■ kończy i zapisuje. Działa przy zgaszonym ekranie."],
 ["Przyciski","Z lewej Punkt, Rysuj, Zmierz i Zdjęcie. Z prawej Trening, Trasa (dojazd, wycieczka, pętla), Moje i Podkład, u góry Szukaj i Pozycja. „PRYWATNY ▾” to tryb pracy i Ustawienia. Podpisy pod ikonami wyłączysz w Ustawieniach → Wygląd i język."]]],
 ["basemap","Mapa",[["Podkład i nakładki","Przycisk warstw po prawej: mapa zwykła, lotnicza, satelitarna, terenowa, rowerowa. Niżej nakładki w grupach: teren, działki i sieci, las i turystyka (szlaki, wiaty, „Zanocuj w lesie”), ochrona przyrody. Oko włącza i wyłącza. Działki i budynki widać dopiero po przybliżeniu."],
-["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (cała Polska, osobno każde województwo, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu, ze szlakami, poziomicami i rzeźbą terenu (do starszej mapy: „Dociągnij szlaki i poziomice”). Wygląd: Turystyczna, Topograficzna albo Zwykła (bez szlaków). Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie miejsc i wycieczki działają bez internetu; adresy i nawigacja nadal go wymagają."],["Dotknięcie szlaku, szczytu, rzeki","Na mapie offline dotknij kolorowego szlaku: zobaczysz skąd dokąd prowadzi, długość, czas, podejścia, zejścia i profil, a cały szlak się podświetli. Możesz go odwrócić, zapisać w Śladach albo ruszyć z nawigacją. Szczyt pokazuje wysokość i swoje szlaki, a rzeka – cały bieg i długość. Czas jest szacunkowy, bez odpoczynków."],["Dotknięcie miejsca, drogi, lasu","Mapa offline: dotknij ikony albo nazwy miejscowości – karta z rodzajem miejsca, godzinami, telefonem i liczbą miejsc (jeśli są w OpenStreetMap) oraz Zapisz i Nawiguj. Droga lub ścieżka pokaże numer, nawierzchnię i zakazy. Budynek, las, łąka, staw, jezioro i rezerwat – powierzchnię i obwód, a „Zapisz jako pole” doda kształt do Twojej mapy. Przy otwartej karcie dotknięcie drogi lub obszaru tylko ją zamyka."],["Szukanie miejsc", "Szukaj → wpisz nazwę albo rodzaj: „lidl”, „apteka”, „paczkomat”, „lod63m”, szczyt, wieś. Miejsca z pobranej mapy pojawiają się od razu, od najbliższego, bez internetu. „Pokaż wszystkie na mapie” stawia pinezki i listę na dole. Gdy przesuniesz mapę, dotknij „Szukaj w tej okolicy”. Dotknięcie pinezki otwiera kartę: Zapisz, Nawiguj."],["Zaplanuj wycieczkę","Trasa → Wycieczka (jest też na karcie szlaku i miejsca). Dotykaj szlaków, miejsc i swoich obiektów w dowolnej kolejności; ponowne dotknięcie odznacza, przytrzymanie mapy dodaje punkt pośredni. „Ułóż trasę” – pieszo albo rower, start i meta – a kolejność, dojścia i powrót dobierze OMM (na pobranej mapie bez internetu). Gotową trasę poprawisz, przytrzymując ją i ciągnąc."],["Poprawianie trasy po szlakach","Kółko na szlaku to miejsce wejścia albo zejścia: przesuń je wzdłuż szlaku, a dotknięciem przywrócisz propozycję OMM. Przytrzymaj kropkowany odcinek i przeciągnij, żeby trasa poszła tamtędy. Przytrzymany kolorowy odcinek upuść na innym szlaku, żeby się na niego przenieść. Dotknięcie etapu na liście: kolejność i usuwanie."],
+["Mapa offline","Podkład → Mapa offline → Pobrane obszary → Pobierz (województwo albo cała Polska, najlepiej przez Wi‑Fi). Potem mapa działa bez internetu, ze szlakami, poziomicami i rzeźbą terenu (do starszej mapy: „Dociągnij szlaki i poziomice”). Wygląd: Turystyczna, Topograficzna albo Zwykła (bez szlaków). Miejsca spoza pobranego obszaru doczytują się z sieci. Szukanie miejsc i wycieczki działają bez internetu; adresy i nawigacja nadal go wymagają."],["Dotknięcie szlaku, szczytu, rzeki","Na mapie offline dotknij kolorowego szlaku: zobaczysz skąd dokąd prowadzi, długość, czas, podejścia, zejścia i profil, a cały szlak się podświetli. Możesz go odwrócić, zapisać w Śladach albo ruszyć z nawigacją. Szczyt pokazuje wysokość i swoje szlaki, a rzeka – cały bieg i długość. Czas jest szacunkowy, bez odpoczynków."],["Dotknięcie miejsca, drogi, lasu","Mapa offline: dotknij ikony albo nazwy miejscowości – karta z rodzajem miejsca, godzinami, telefonem i liczbą miejsc (jeśli są w OpenStreetMap) oraz Zapisz i Nawiguj. Droga lub ścieżka pokaże numer, nawierzchnię i zakazy. Budynek, las, łąka, staw, jezioro i rezerwat – powierzchnię i obwód, a „Zapisz jako pole” doda kształt do Twojej mapy. Przy otwartej karcie dotknięcie drogi lub obszaru tylko ją zamyka."],["Szukanie miejsc", "Szukaj → wpisz nazwę albo rodzaj: „lidl”, „apteka”, „paczkomat”, „lod63m”, szczyt, wieś. Miejsca z pobranej mapy pojawiają się od razu, od najbliższego, bez internetu. „Pokaż wszystkie na mapie” stawia pinezki i listę na dole. Gdy przesuniesz mapę, dotknij „Szukaj w tej okolicy”. Dotknięcie pinezki otwiera kartę: Zapisz, Nawiguj."],["Zaplanuj wycieczkę","Trasa → Wycieczka (jest też na karcie szlaku i miejsca). Dotykaj szlaków, miejsc i swoich obiektów w dowolnej kolejności; ponowne dotknięcie odznacza, przytrzymanie mapy dodaje punkt pośredni. „Ułóż trasę” – pieszo albo rower, start i meta – a kolejność, dojścia i powrót dobierze OMM (na pobranej mapie bez internetu). Gotową trasę poprawisz, przytrzymując ją i ciągnąc."],["Poprawianie trasy po szlakach","Kółko na szlaku to miejsce wejścia albo zejścia: przesuń je wzdłuż szlaku, a dotknięciem przywrócisz propozycję OMM. Przytrzymaj kropkowany odcinek i przeciągnij, żeby trasa poszła tamtędy. Przytrzymany kolorowy odcinek upuść na innym szlaku, żeby się na niego przenieść. Dotknięcie etapu na liście: kolejność i usuwanie."],
 ["Pozycja","Dotknięcie przenosi mapę do Ciebie. Zielona, bursztynowa lub czerwona plakietka ±N to dokładność GPS w metrach, jej dotknięcie otwiera Informacje GPS. Gdy mapa jest obrócona, na przycisku widać czerwoną strzałkę N – dotknięcie ustawia północ u góry."],
 ["Obracanie","Przekręć mapę wyraźnie dwoma palcami. Wyłączysz to w Ustawieniach → Mapa."],
 ["Informacje o miejscu","Przytrzymaj palec na mapie: adres, odległość, pogoda i słońce. „Więcej informacji” daje współrzędne w kilku układach, działkę ewidencyjną oraz Geoportal, Google Maps i Street View."],
@@ -33147,7 +33164,7 @@ const HELP_EN = [["play","First steps",[["What OMM is for","A private notebook o
 ["Record a walk","The red REC dot in the bottom-right corner starts, ■ finishes and saves. It works with the screen off."],
 ["Buttons","On the left Point, Draw, Measure and Photo. On the right Workout, Route (to a place, trip, loop), Mine and Base map; Search and Position at the top. “PRIVATE ▾” holds the work mode and Settings. To hide the labels under the icons, go to Settings → Look and language."]]],
 ["basemap","Map",[["Base map and overlays","The layers button on the right: standard, aerial, satellite, terrain and cycling maps. Below are overlays in groups: terrain, parcels and utilities, forest and tourism (trails, shelters, forest camping), nature protection. The eye turns them on and off. Parcels and buildings appear only when zoomed in."],
-["Offline map","Base map → Offline map → Downloaded areas → Download (all of Poland, each province separately, best over Wi‑Fi). The map then works without internet, with trails, contours and relief (for an older map: “Add trails and contours”). Look: Hiking, Topographic or Standard (no trails). Places outside the downloaded area load from the network. Place search and trips work without internet; addresses and navigation still need it."],["Tapping a trail, peak or river","On the offline map tap a coloured trail to see where it leads, its length, time, ascent, descent and profile, with the whole trail highlighted. You can reverse it, save it in Tracks or start navigation. A tapped peak shows its height and the trails over it, a river its whole course and length. The time is an estimate without breaks."],["Tapping a place, road, forest","Offline map: tap an icon or a place name – a card with the kind of place, opening hours, phone and capacity (if OpenStreetMap has them) plus Save and Navigate. A road or path shows its number, surface and bans. A building, forest, meadow, pond, lake or reserve shows its area and perimeter, and “Save as a field” adds the shape to your map. With a card open, tapping a road or area only closes it."],["Finding places", "Search → type a name or a kind: “lidl”, “apteka”, “paczkomat”, “lod63m”, a peak, a village. Places from the downloaded map appear at once, nearest first, without internet. “Show all on the map” adds pins and a list at the bottom. After moving the map tap “Search this area”. Tapping a pin opens its card: Save, Navigate."],["Plan a trip","Route → Trip (also on trail and place cards). Tap trails, places and your own objects in any order; tap again to deselect, hold the map to add a waypoint. “Build route” – on foot or by bike, start and finish – and OMM picks the order, approaches and the way back (offline on a downloaded map). Hold and drag the finished route to correct it."],["Adjusting a trail route","A circle on a trail marks where you join or leave it: slide it along the trail, or tap it to restore OMM’s suggestion. Press and hold a dotted part and drag it to send the route that way. Drop a held coloured part on another trail to switch to it. Tap a stage on the list to reorder or remove it."],
+["Offline map","Base map → Offline map → Downloaded areas → Download (a province or all of Poland, best over Wi‑Fi). The map then works without internet, with trails, contours and relief (for an older map: “Add trails and contours”). Look: Hiking, Topographic or Standard (no trails). Places outside the downloaded area load from the network. Place search and trips work without internet; addresses and navigation still need it."],["Tapping a trail, peak or river","On the offline map tap a coloured trail to see where it leads, its length, time, ascent, descent and profile, with the whole trail highlighted. You can reverse it, save it in Tracks or start navigation. A tapped peak shows its height and the trails over it, a river its whole course and length. The time is an estimate without breaks."],["Tapping a place, road, forest","Offline map: tap an icon or a place name – a card with the kind of place, opening hours, phone and capacity (if OpenStreetMap has them) plus Save and Navigate. A road or path shows its number, surface and bans. A building, forest, meadow, pond, lake or reserve shows its area and perimeter, and “Save as a field” adds the shape to your map. With a card open, tapping a road or area only closes it."],["Finding places", "Search → type a name or a kind: “lidl”, “apteka”, “paczkomat”, “lod63m”, a peak, a village. Places from the downloaded map appear at once, nearest first, without internet. “Show all on the map” adds pins and a list at the bottom. After moving the map tap “Search this area”. Tapping a pin opens its card: Save, Navigate."],["Plan a trip","Route → Trip (also on trail and place cards). Tap trails, places and your own objects in any order; tap again to deselect, hold the map to add a waypoint. “Build route” – on foot or by bike, start and finish – and OMM picks the order, approaches and the way back (offline on a downloaded map). Hold and drag the finished route to correct it."],["Adjusting a trail route","A circle on a trail marks where you join or leave it: slide it along the trail, or tap it to restore OMM’s suggestion. Press and hold a dotted part and drag it to send the route that way. Drop a held coloured part on another trail to switch to it. Tap a stage on the list to reorder or remove it."],
 ["Position","A tap moves the map to you. The green, amber or red ±N badge is GPS accuracy in metres; tap it for GPS information. When the map is rotated the button shows a red N arrow – a tap puts north up."],
 ["Rotating","Turn the map clearly with two fingers. Switch it off in Settings → Map."],
 ["About a place","Press and hold the map: address, distance, weather and sun. “More information” gives coordinates in several systems, the land parcel, Geoportal, Google Maps and Street View."],
@@ -50060,6 +50077,9 @@ const OM_N = {
 let OM_R = null, // otwarte pliki map: [{id, h, root, leaf}]
   OM_RT = [], // v1.67: otwarte części „szlaki i teren” (pliki <id>-tur)
   OM_DL = null, // trwające pobieranie: {id, done, total, check}
+  OM_KO = [], // v1.76 (pkt 650): kolejka map do pobrania (wpisy ze spisu)
+  OM_RAZ = null, // cała kolejka: {n: która, ile, done, total, stop, zle}
+  OM_BIEG = null, // obietnica trwającej kolejki
   OM_DRAW = null; // odświeżenie otwartego okna map
 var OM_P = null; // zastępstwo wtyczki w testach
 const omPlug = () => OM_P || plug('OmmMapy');
@@ -54981,7 +55001,7 @@ function omRow() {
   w.append(BI('dl', bez ? _t('Pobierz szlaki i poziomice…') : _t('Pobrane obszary…'), () => (($('bmenu').style.display = 'none'), omDlg())));
   return w;
 }
-const omMB = b => Math.max(1, Math.round(b / 1048576)) + ' MB';
+const omMB = b => (b >= 1000 * 1048576 ? (b / 1073741824).toLocaleString(LOC, {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB');
 async function omSpis() {
   // spis map do pobrania (wydanie na GitHubie – tylko natywnie, przeglądarka nie dostałaby zgody serwera)
   const H = plug('CapacitorHttp');
@@ -54999,21 +55019,128 @@ function omBrak(m, inst) {
     tur = !!tu && (!inst[m.id + '-tur'] || mt.tur !== tu.sha256);
   return {base, tur, bajty: (base ? m.bajty : 0) + (tur ? tu.bajty : 0)};
 }
-async function omGet(m) {
-  // pobranie mapy w tle – okno można zamknąć, postęp zostaje w oknie i na dole ekranu
+async function omInst() {
+  // pliki map w telefonie: {id: {id, bytes}}, wolne miejsce (null – nie wiadomo)
+  const inst = {};
+  let free = null;
+  try {
+    const r = await omPlug().list();
+    (r.maps || []).forEach(q => (inst[q.id] = q));
+    if (r.free > 0) free = r.free;
+  } catch (e) {}
+  return {inst, free};
+}
+async function omGet(q, zgoda) {
+  // pobranie jednej mapy albo listy (v1.76: kolejka – kolejne czekają na swoją kolej); okno można zamknąć, postęp zostaje
   // v1.67: mapa ma dwie części (podkład; szlaki i teren) – pobierane po kolei, tylko te, których brakuje albo są nowsze
   const P0 = omPlug();
-  if (!P0 || OM_DL) return;
-  const inst = {};
-  try {
-    ((await P0.list()).maps || []).forEach(q => (inst[q.id] = q));
-  } catch (e) {}
-  const br = omBrak(m, inst);
-  if (!br.bajty) return;
+  if (!P0) return;
+  const {inst, free} = await omInst(),
+    wol = m => !(OM_DL && OM_DL.id === m.id) && !OM_KO.some(k => k.id === m.id),
+    waga = m => omBrak(m, inst).bajty,
+    L = [].concat(q).filter(m => wol(m) && waga(m) > 0),
+    suma = L.reduce((a, m) => a + waga(m), 0);
+  if (!L.length) return;
+  // miejsce: nowe mapy się sumują, a przy odświeżaniu stary plik znika zaraz po pobraniu nowego
+  const czeka = OM_RAZ ? OM_RAZ.total - OM_RAZ.done : 0,
+    nowe = L.filter(m => !inst[m.id]).reduce((a, m) => a + waga(m), 0),
+    odsw = Math.max(0, ...L.filter(m => inst[m.id]).map(waga));
+  if (free !== null && czeka + nowe + odsw > free - 100 * 1048576) return tell(_t('Za mało miejsca w telefonie. Potrzeba ') + omMB(czeka + nowe + odsw + 100 * 1048576) + _t(', a wolne jest ') + omMB(free) + '.');
   try {
     const c = navigator.connection;
-    if (c && c.type === 'cellular' && !(await askYes(_t('Telefon korzysta z internetu komórkowego. Pobrać ') + omMB(br.bajty) + '?', _t('Pobierz')))) return;
+    if (!zgoda && c && c.type === 'cellular' && !(await askYes(_t('Telefon korzysta z internetu komórkowego. Pobrać ') + omMB(suma) + '?', _t('Pobierz')))) return;
   } catch (e) {}
+  const D = L.filter(wol); // w czasie pytania coś mogło już trafić do kolejki
+  if (!D.length) return OM_BIEG;
+  OM_KO.push(...D);
+  if (!OM_RAZ) OM_RAZ = {n: 0, ile: 0, ok: 0, done: 0, total: 0, stop: false};
+  OM_RAZ.ile += D.length;
+  OM_RAZ.total += D.reduce((a, m) => a + waga(m), 0);
+  if (!OM_BIEG) {
+    OM_BIEG = omBieg().finally(() => {
+      OM_BIEG = OM_RAZ = OM_DL = null;
+      OM_KO = [];
+      wlSync();
+      if (OM_DRAW) OM_DRAW();
+    });
+    wlSync();
+  } else if (OM_DRAW) OM_DRAW();
+  return OM_BIEG;
+}
+function omZKolejki(id) {
+  // wyjęcie z kolejki mapy, która jeszcze czeka
+  const m = OM_KO.find(k => k.id === id);
+  if (!m || !OM_RAZ) return;
+  OM_KO = OM_KO.filter(k => k !== m);
+  OM_RAZ.ile--;
+  omInst().then(({inst}) => {
+    if (OM_RAZ) OM_RAZ.total = Math.max(OM_RAZ.done, OM_RAZ.total - omBrak(m, inst).bajty);
+    if (OM_DRAW) OM_DRAW();
+  });
+}
+function omStop() {
+  // „Przerwij wszystko”: bieżąca i cała kolejka
+  if (OM_RAZ) OM_RAZ.stop = true;
+  OM_KO = [];
+  const P0 = omPlug();
+  if (P0 && P0.cancel) P0.cancel();
+}
+const omPrzerwa = e => /PRZERWANO/.test((e && e.code) || '');
+async function omBieg() {
+  const R = OM_RAZ;
+  let blad = null,
+    ost = null,
+    przerw = false;
+  while (OM_KO.length && !R.stop) {
+    const m = OM_KO.shift();
+    R.n++;
+    const przed = R.done,
+      br = omBrak(m, (await omInst()).inst);
+    try {
+      for (let pr = 1; ; pr++)
+        try {
+          await omJedna(m);
+          break;
+        } catch (e) {
+          // zerwane połączenie albo aplikacja w tle: kilka prób, plik rusza od tego samego miejsca
+          if (omPrzerwa(e) || R.stop || pr >= 4 || /miejsca|sumy? kontroln|suma kontroln/i.test(String((e && e.message) || e))) throw e;
+          diag('mapa', 'Mapa offline – ponawiam (' + pr + '): ' + ((e && e.message) || e), m.id);
+          for (let i = 0; i < 600 && !R.stop && (document.hidden || i < OM_PAUZA * pr); i++) await sleepMs(1000);
+          if (R.stop) throw Object.assign(new Error('stop'), {code: 'PRZERWANO'});
+        }
+      R.ok++;
+      R.done = przed + br.bajty;
+      ost = m;
+    } catch (e) {
+      if (omPrzerwa(e)) {
+        // „Przerwij” przy jednej mapie – reszta kolejki idzie dalej
+        przerw = true;
+        R.done = przed;
+        R.total = Math.max(R.done, R.total - br.bajty);
+        R.ile--;
+        R.n--;
+      } else {
+        blad = String((e && e.message) || e);
+        diag('mapa', 'Mapa offline – pobieranie: ' + blad, m.id);
+        break;
+      }
+    }
+    OM_DL = null;
+    if (OM_DRAW) OM_DRAW();
+  }
+  if (blad) toastMsg(_t('Nie udało się pobrać mapy: ') + blad + (R.ok ? _t(' Pobrane mapy zostają, resztę dokończysz później.') : ''));
+  else if (przerw && !R.ok) toastMsg(_t('Przerwano. Następnym razem pobieranie ruszy od tego miejsca.'));
+  else if (ost) {
+    const t = R.ok > 1 ? _t('Pobrane mapy: ') + R.ok : _t('Mapa pobrana: ') + OM_N[ost.id];
+    if (curBase && curBase._om) toastMsg(t + _t('. Działa już bez internetu.'));
+    else toastAct(t, _t('Pokaż ją'), () => setBase('Mapa offline'));
+  }
+}
+let OM_PAUZA = 5; // sekundy przed ponowną próbą (razy numer próby)
+async function omJedna(m) {
+  const P0 = omPlug(),
+    br = omBrak(m, (await omInst()).inst);
+  if (!br.bajty) return;
   OM_DL = {id: m.id, done: 0, total: br.bajty};
   if (OM_DRAW) OM_DRAW();
   let ls = null,
@@ -55038,17 +55165,43 @@ async function omGet(m) {
     }
     omReset();
     diag('mapa', 'Mapa offline pobrana: ' + m.id + (br.base ? '' : ' (szlaki i teren)'), omMB(br.bajty) + ' · ' + m.data);
-    if (curBase && curBase._om) toastMsg(_t('Mapa pobrana: ') + OM_N[m.id] + _t('. Działa już bez internetu.'));
-    else toastAct(_t('Mapa pobrana: ') + OM_N[m.id], _t('Pokaż ją'), () => setBase('Mapa offline'));
-  } catch (e) {
-    const t = String((e && e.message) || e);
-    diag('mapa', 'Mapa offline – pobieranie: ' + t, m.id);
-    toastMsg(/PRZERWANO/.test((e && e.code) || '') ? _t('Przerwano. Następnym razem pobieranie ruszy od tego miejsca.') : _t('Nie udało się pobrać mapy: ') + t);
   } finally {
     if (ls && ls.remove) ls.remove();
-    OM_DL = null;
-    if (OM_DRAW) OM_DRAW();
   }
+}
+function omRazem(L, inst) {
+  // ramka u góry okna (v1.76): postęp całej kolejki albo „Pobierz całą Polskę” / „Zaktualizuj pobrane”
+  const c = h('div', 'omreg omall'),
+    bs = h('div', 'ombts');
+  if (OM_RAZ) {
+    if (OM_RAZ.ile < 2) return null;
+    const pr = h('div', 'ompr');
+    pr.append(h('i'));
+    c.append(h('b', 'omrn'), h('small', 'omrs'), pr);
+    bs.append(BI('x', _t('Przerwij wszystko'), omStop));
+    c.append(bs);
+    return c;
+  }
+  const brak = (L || []).filter(m => omBrak(m, inst).bajty > 0),
+    stare = brak.filter(m => inst[m.id]),
+    kol = omKolej(brak.map(m => m.id), inst, L).ids, // najpierw województwo, w którym jesteś
+    nowe = brak.filter(m => !inst[m.id]).sort((a, b) => kol.indexOf(a.id) - kol.indexOf(b.id)),
+    ile = A => A.reduce((a, m) => a + omBrak(m, inst).bajty, 0);
+  if (stare.length > 1) bs.append(BI('restore', _t('Zaktualizuj pobrane') + ' (' + omMB(ile(stare)) + ')', () => omGet(stare)));
+  if (nowe.length > 1) {
+    const cala = !Object.keys(inst).length,
+      t = cala ? _t('Pobierz całą Polskę') : _t('Pobierz resztę Polski');
+    bs.append(
+      BI('dl', t + ' (' + omMB(ile(nowe)) + ')', async () => {
+        const kom = navigator.connection && navigator.connection.type === 'cellular';
+        if (!(await askYes((kom ? _t('Telefon korzysta z internetu komórkowego! ') : '') + _t('Do pobrania: ') + omMB(ile(nowe)) + _t('. To potrwa kilka–kilkanaście minut. Zostaw OMM otwarte, ekran nie zgaśnie. Możesz przerwać i dokończyć później.'), _t('Pobierz')))) return;
+        omGet(nowe, true);
+      })
+    );
+  }
+  if (!bs.children.length) return null;
+  c.append(h('b', null, _t('Cała Polska')), bs);
+  return c;
 }
 function omKolej(ids, inst, L) {
   // kolejność w oknie (v1.75): województwo, w którym jesteś (bez GPS – to na środku mapy), potem pobrane, reszta alfabetycznie
@@ -55072,8 +55225,15 @@ async function omDlg() {
   const draw = step => {
     if (step && OM_DL) {
       // sam postęp – bez przebudowy przycisków pod palcem
-      const i = w.querySelector('.ompr i'),
-        s = w.querySelector('.omps');
+      const i = w.querySelector('.omreg:not(.omall) .ompr i'),
+        s = w.querySelector('.omps'),
+        ra = w.querySelector('.omall .ompr i');
+      if (ra && OM_RAZ) {
+        const d = Math.min(OM_RAZ.total, OM_RAZ.done + OM_DL.done);
+        ra.style.width = ((d / (OM_RAZ.total || 1)) * 100).toFixed(1) + '%';
+        w.querySelector('.omrn').textContent = _t('Pobieram ') + Math.max(1, OM_RAZ.n) + _t(' z ') + OM_RAZ.ile + ' · ' + (OM_N[OM_DL.id] || OM_DL.id);
+        w.querySelector('.omrs').textContent = _t('Razem ') + omMB(d) + ' / ' + omMB(OM_RAZ.total);
+      }
       if (i && s) {
         i.style.width = ((OM_DL.done / OM_DL.total) * 100).toFixed(1) + '%';
         s.textContent = OM_DL.check ? _t('Sprawdzam plik…') : _t('Pobieram: ') + omMB(OM_DL.done) + ' / ' + omMB(OM_DL.total);
@@ -55084,6 +55244,8 @@ async function omDlg() {
     w.append(h('p', null, _t('Mapa zapisana w telefonie działa bez internetu – ze szlakami, poziomicami i rzeźbą terenu. Miejsca spoza pobranego obszaru doczytują się z sieci (bez szlaków i poziomic).')));
     if (!P0) return void w.append(h('p', null, _t('Pobieranie działa w aplikacji na telefonie (od wersji v164).')));
     const {ids, tu: tutaj, gps} = omKolej([...new Set([...(L0 || []).map(m => m.id), ...Object.keys(inst).filter(k => !/-tur$/.test(k))])], inst, L0);
+    const ram = omRazem(L0, inst);
+    if (ram) w.append(ram);
     ids.forEach(id => {
       const m = (L0 || []).find(q => q.id === id),
         on = inst[id],
@@ -55099,6 +55261,10 @@ async function omDlg() {
         pr.append(h('i'));
         c.append(h('small', 'omps'), pr);
         bs.append(BI('x', _t('Przerwij'), () => P0.cancel()));
+      } else if (OM_KO.some(k => k.id === id)) {
+        c.classList.add('omk');
+        c.append(h('small', null, _t('Czeka w kolejce · ') + omMB(br ? br.bajty : 0)));
+        bs.append(BI('x', _t('Wyjmij'), () => omZKolejki(id)));
       } else if (on) {
         c.append(h('small', null, _t('W telefonie · ') + omMB(on.bytes + (tu ? tu.bytes : 0)) + (mt && mt.data ? _t(' · dane z ') + new Date(mt.data).toLocaleDateString(LOC) : '')));
         if (fresh) bs.append(BI(tu || br.base ? 'restore' : 'dl', (tu || !br.tur ? _t('Pobierz nowszą') : br.base ? _t('Pobierz nowszą ze szlakami') : _t('Dociągnij szlaki i poziomice')) + ' (' + omMB(br.bajty) + ')', () => omGet(m), 'okb'));
@@ -59481,7 +59647,7 @@ const wlWant = () =>
 let WL = null;
 async function wlSync() {
   // trzyma albo zwalnia blokadę wygaszania zgodnie z ustawieniem i tym, co się dzieje (nagrywanie, prowadzenie)
-  const want = wlWant() && document.visibilityState === 'visible';
+  const want = (wlWant() || !!OM_BIEG) && document.visibilityState === 'visible'; // v1.76: także pobieranie map (Android wstrzymuje aplikację w tle)
   document.querySelectorAll('.wlb').forEach(b => b.classList.toggle('on', wlWant()));
 
   if (want && !WL && navigator.wakeLock) {

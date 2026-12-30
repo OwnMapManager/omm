@@ -246,13 +246,13 @@ export const testy = {
       omDlg();
       await w(150);
       const naz = () => [...document.querySelectorAll('.omreg b')].map(b => b.textContent);
-      o.n = naz();
+      o.n = naz().filter(t => t !== 'Cała Polska');
       o.szer = [...document.querySelectorAll('.omreg')].every(e => e.scrollWidth <= e.clientWidth + 1);
       o.wys = document.querySelector('.omreg.omk').offsetHeight;
       me = L.marker([53.4, 23]);
       OM_DRAW();
       await w(80);
-      o.gps = naz()[0];
+      o.gps = naz()[1];
       me = null;
       o.pom = [HELP_PL, HELP_EN].map(H => H.flatMap(t => t[2]).filter(q => /7 razy|7 times/.test(q[1])).length).join();
       return o;
@@ -260,6 +260,80 @@ export const testy = {
     sprawdz(listy.length === 2 && listy.every(l => l === r.ids) && r.ids.split(',').length === 16, JSON.stringify({listy, ids: r.ids}));
     sprawdz(r.n.length === 16 && r.n[0] === 'Podlaskie · na środku mapy' && r.n[1] === 'Śląskie' && r.n[2] === 'Dolnośląskie' && r.n[6] === 'Łódzkie' && r.n[15] === 'Zachodniopomorskie', JSON.stringify(r.n));
     sprawdz(r.gps === 'Podlaskie · tu jesteś' && r.szer && r.wys <= 84 && r.pom === '1,1', JSON.stringify(r));
+  },
+  // v1.76 (pkt 650): kolejka i „Pobierz całą Polskę”
+  async 'kolejka map: cała Polska, wyjęcie, przerwanie jednej i wszystkich, ponowienie po zerwaniu, brak miejsca'({page, url}) {
+    await page.setViewportSize({width: 360, height: 740});
+    await otworz(page, url);
+    const r = await page.evaluate(async () => {
+      const w = ms => new Promise(r => setTimeout(r, ms)),
+        o = {},
+        X = ['opolskie', 'lubuskie', 'podlaskie', 'pomorskie'],
+        J = {},
+        q = [],
+        prz = t => [...document.querySelectorAll('.omd button')].find(b => b.textContent.trim().startsWith(t)),
+        tak = async t => ((await w(60)), [...document.querySelectorAll('.dback .db button')].filter(b => b.textContent.trim() === t).pop().click(), await w(80)),
+        karta = id => [...document.querySelectorAll('.omreg')].find(e => e.querySelector('b').textContent.startsWith(OM_N[id]));
+      let ok = null,
+        nie = null,
+        em = null,
+        free = 9e9;
+      OM_PAUZA = 0;
+      omSpis = async () => X.map(id => ({id, bajty: 5e8, sha256: 'b'.repeat(64), data: '2026-12-30'}));
+      OM_P = {
+        list: async () => ({maps: Object.keys(J).map(id => ({id, bytes: 5e8})), free}),
+        addListener: async (n, f) => ((em = f), {remove() {}}),
+        download: d => (q.push(d.id), new Promise((a, b) => ((ok = () => ((J[d.id] = 1), a({}))), (nie = b)))),
+        cancel: async () => nie(Object.assign(new Error('Przerwano pobieranie.'), {code: 'PRZERWANO'})),
+        remove: async () => {}
+      };
+      omDlg();
+      await w(150);
+      o.napis = document.querySelector('.omall button').textContent.trim();
+      // za mało miejsca – nic nie rusza
+      free = 1e9;
+      document.querySelector('.omall button').click();
+      await tak('Pobierz');
+      o.malo = [...document.querySelectorAll('.dback')].pop().textContent.includes('Za mało miejsca') && !q.length && !OM_BIEG;
+      [...document.querySelectorAll('.dback')].pop().querySelector('.db button').click();
+      await w(80);
+      free = 9e9;
+      document.querySelector('.omall button').click();
+      await tak('Pobierz');
+      em({id: q[0], done: 25e7, total: 5e8, check: false});
+      await w(20);
+      o.razem = document.querySelector('.omrn').textContent + '|' + document.querySelector('.omall .ompr i').style.width + '|' + document.querySelector('.omreg:not(.omall) .ompr i').style.width;
+      o.czeka = [...document.querySelectorAll('.omreg small')].filter(e => /^Czeka w kolejce/.test(e.textContent)).length;
+      o.szer = [...document.querySelectorAll('.omreg')].every(e => e.scrollWidth <= e.clientWidth + 1);
+      // zerwane połączenie: ta sama mapa jeszcze raz
+      nie(new Error('Połączenie zerwane – pobieranie można wznowić.'));
+      await w(120);
+      o.pon = q.join();
+      ok();
+      await w(120);
+      // „Wyjmij” z kolejki ostatniej, „Przerwij” bieżącej – rusza następna
+      const ost = OM_KO[OM_KO.length - 1].id;
+      karta(ost).querySelector('button').click();
+      await w(80);
+      o.ile = OM_RAZ.ile + '/' + OM_KO.length;
+      const bie = OM_DL.id;
+      karta(bie).querySelector('button').click();
+      await w(120);
+      o.nast = OM_DL && OM_DL.id !== bie && OM_DL.id !== ost && OM_RAZ.ile === 2;
+      // ponowne „Pobierz” dokłada do kolejki, „Przerwij wszystko” kończy
+      karta(ost).querySelector('button').click();
+      await w(100);
+      o.dolozone = OM_KO.map(m => m.id).join() === ost;
+      prz('Przerwij wszystko').click();
+      await w(150);
+      o.kon = !OM_BIEG && !OM_RAZ && !OM_DL && !OM_KO.length && Object.keys(J).length === 1 && Object.keys(omMeta()).length === 1;
+      o.reszta = document.querySelector('.omall button').textContent.trim();
+      o.q = q.length;
+      return o;
+    });
+    sprawdz(r.napis === 'Pobierz całą Polskę (1,9 GB)' && r.malo, JSON.stringify(r));
+    sprawdz(r.razem === 'Pobieram 1 z 4 · Lubuskie|12.5%|50%' && r.czeka === 3 && r.szer && r.pon === 'lubuskie,lubuskie', JSON.stringify(r));
+    sprawdz(r.ile === '3/1' && r.nast && r.dolozone && r.kon && /^Pobierz resztę Polski \(1,4 GB\)$/.test(r.reszta) && r.q === 4, JSON.stringify(r));
   },
   async 'podkład się nie wczytuje, a mapa jest w telefonie – podpowiedź raz, nie w nawigacji'({page, url}) {
     await otworz(page, url);
