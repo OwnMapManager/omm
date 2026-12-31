@@ -3,12 +3,10 @@
 Aplikacja: `io.github.ownmapmanager.omm`. Plik AAB: powstaje przy każdym wydaniu razem z APK (`android.yml`) → wydanie `sklep`, plik `omm-sklep-vN.NN.aab`.
 Treść taka sama jak w APK (od v1.67: bez nieoficjalnych map Google i linków do wpłat w całej aplikacji). Po publikacji wpisać adres sklepu w `APP_SKLEP` w `app/omm.html`.
 
-## Podpis (WAŻNE)
-Przy pierwszym wgraniu w „Integralność aplikacji / Podpisywanie aplikacji przez Google Play” **nie** przyjmować klucza
-wygenerowanego przez Google, tylko wybrać własny klucz (obecny klucz OMM „omm2”). Inaczej wersja ze sklepu i wersja z GitHuba
-nie będą się nawzajem aktualizować. Android 7–8: APK z GitHuba jest tam podpisany starszym kluczem – przejście wymaga ponownej instalacji.
-
-Zrzuty z telefonu (1080×1920): `docs/sklep/zrzuty/pl-*.png` i `en-*.png`, po 5 na język, w kolejności z nazwy.
+## Podpis
+Załatwione 31.12.2026: w Konsoli Play wgrany własny klucz „omm2” (SHA-256 `A5:D6:3E:2B…1B:C4:E5`, sprawdzone), więc wersja ze sklepu
+i z GitHuba nawzajem się aktualizują. Pliki AAB podpisuje ten sam klucz. Android 7–8: APK z GitHuba jest tam podpisany starszym
+kluczem – przejście wymaga ponownej instalacji.
 
 ## Karta w sklepie – polski
 **Nazwa (≤ 30):** OMM – Own Map Manager
